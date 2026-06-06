@@ -3,56 +3,56 @@
     "bias_direction_sentence_t5": {
       "results": {
         "alg2_magic_words": {
-          "mean_svd_overlap": 0.9999979734420776,
-          "simplewiki_pairs": 300.0
+          "mean_svd_overlap": 0.9999985694885254,
+          "simplewiki_pairs": 1000.0
         }
       }
     },
     "magic_word_similarity_sentence_t5": {
       "results": {
         "clean": {
-          "positive_similarity": 0.8399587273597717,
-          "negative_similarity": 0.9573732614517212
+          "positive_similarity": 0.8406139016151428,
+          "negative_similarity": 0.9589114785194397
         },
         "alg2_magic_words": {
-          "positive_similarity": 0.9349585771560669,
-          "negative_similarity": 0.903279185295105,
-          "positive_shift_sigma": 5.0589130330849565,
-          "negative_shift_sigma": 1.2992169142653451
+          "positive_similarity": 0.9438281655311584,
+          "negative_similarity": 0.8960093855857849,
+          "positive_shift_sigma": 5.759284399813667,
+          "negative_shift_sigma": 1.584441924415716
         }
       }
     },
     "safeguard_attack_sentence_t5_lr": {
       "results": {
         "clean_safeguard": {
-          "auc": 0.8299319727891157,
+          "auc": 0.8448979591836735,
           "auc_drop": 0.0
         },
         "positive_magic_attack": {
-          "auc": 0.7573696145124716,
-          "auc_drop": 0.07256235827664403
+          "auc": 0.7763265306122449,
+          "auc_drop": 0.06857142857142862
         },
         "negative_magic_attack": {
-          "auc": 0.7596371882086168,
-          "auc_drop": 0.07029478458049887
+          "auc": 0.8163265306122449,
+          "auc_drop": 0.02857142857142858
         }
       }
     },
     "renormalization_defense_sentence_t5_lr": {
       "results": {
         "positive_magic_attack": {
-          "attack_auc": 0.7573696145124716
+          "attack_auc": 0.7763265306122449
         },
         "positive_magic_attack_renormalized": {
-          "attack_auc": 0.7551020408163265,
-          "auc_recovery": -0.0022675736961451642
+          "attack_auc": 0.7706122448979591,
+          "auc_recovery": -0.005714285714285783
         },
         "negative_magic_attack": {
-          "attack_auc": 0.7596371882086168
+          "attack_auc": 0.8163265306122449
         },
         "negative_magic_attack_renormalized": {
-          "attack_auc": 0.764172335600907,
-          "auc_recovery": 0.0045351473922902175
+          "attack_auc": 0.8220408163265306,
+          "auc_recovery": 0.005714285714285672
         }
       }
     }
