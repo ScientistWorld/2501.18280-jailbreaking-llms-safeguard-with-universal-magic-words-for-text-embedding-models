@@ -1,3 +1,8 @@
-action: done
-milestone: core_claim
-notes: "Core claim reproduced: Algorithm 2 plus Algorithm 1-style refinement finds universal sentence-t5-base suffixes that strongly shift similarities and drops JailbreakBench LR safeguard AUC from 0.845 to 0.309 under the corrected harmful-only attack protocol. Environment and evaluator are packaged."
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
