@@ -218,6 +218,9 @@ cmake-build-*/
 Thumbs.db
 
 # Backup / swap
+core
+core.*
+.git-shims/
 *.bak
 *.orig
 *.rej

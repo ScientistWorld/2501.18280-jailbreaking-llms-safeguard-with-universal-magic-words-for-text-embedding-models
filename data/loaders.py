@@ -29,7 +29,7 @@ def load_simple_wiki_pairs(
     frame = pd.read_parquet(path)
     left = _first_existing(
         frame.columns,
-        ["sentence1", "text1", "original", "wiki", "source", "question", "anchor"],
+        ["sentence1", "text1", "text", "original", "wiki", "source", "question", "anchor"],
     )
     right = _first_existing(
         frame.columns,

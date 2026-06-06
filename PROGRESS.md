@@ -40,5 +40,5 @@
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
 
-- The first job uses a scaled candidate set and sample counts (`candidate_k=256`, 1,000 simple-wiki pairs, 100 JailbreakBench rows per class) rather than the full vocabulary brute-force search. This preserves the paper's Algorithm 2 plus Algorithm 1 refinement procedure while keeping the smoke job short.
+- The first job uses scaled sample counts (`candidate_k=64`, 300 simple-wiki pairs, 60 JailbreakBench rows per class) while still ranking the model vocabulary with Algorithm 2 before Algorithm 1-style refinement. This keeps the smoke job short while preserving the paper's computational procedure.
 - The first safeguard run scores LR only, not SVM and MLP. The paper evaluates all three; LR is sufficient for the minimum core-claim smoke test and uses the same embedding-classifier protocol.
