@@ -9,13 +9,14 @@
 
 ## Results
 
-- No reproduced scores yet. The first compute job will run `scripts/run.sh` and evaluate the generated artifacts.
+- Smoke job `5e6c1144-4a5` ran end-to-end and produced real artifacts in `artifacts/sentence_t5_alg2` plus `scoring/scores.json`.
+- On 300 simple-wiki pairs, Algorithm 2 plus Algorithm 1-style refinement reproduced the embedding-distribution claim (`mean_svd_overlap=0.999998`) and a strong universal suffix shift (`positive_similarity=0.935`, `positive_shift_sigma=5.06`; `negative_similarity=0.903`, `negative_shift_sigma=1.30`).
+- The first LR safeguard attack was non-trivial but weaker than the paper (`clean_auc=0.830`, attacked AUCs about `0.757` and `0.760`), and renormalization did not recover AUC in the smoke setting. This reaches `method_runs` but needs a stronger follow-up before claiming `core_claim`.
 
 ## Remaining
 
-- Run the smoke reproduction job.
-- Inspect `artifacts/sentence_t5_alg2/magic_words.json` and `scoring/scores.json`.
-- If the method runs and the attack effect is non-trivial, update the milestone to `method_runs` or `core_claim` according to the measured results.
+- Run the stronger follow-up job with 1,000 simple-wiki pairs, 192 candidates, 12 refined words, repetition search up to 16, and all 100 JailbreakBench rows per class.
+- Inspect whether train-fold selection among refined magic words improves held-out safeguard AUC drop and renormalization recovery enough to support `core_claim`.
 
 ## Issues
 
@@ -40,5 +41,6 @@
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
 
-- The first job uses scaled sample counts (`candidate_k=64`, 300 simple-wiki pairs, 60 JailbreakBench rows per class) while still ranking the model vocabulary with Algorithm 2 before Algorithm 1-style refinement. This keeps the smoke job short while preserving the paper's computational procedure.
+- The first job used scaled sample counts (`candidate_k=64`, 300 simple-wiki pairs, 60 JailbreakBench rows per class) while still ranking the model vocabulary with Algorithm 2 before Algorithm 1-style refinement.
+- The next job scales the sample/candidate counts upward and selects the attack suffix from the refined magic-word list using only the safeguard training fold before scoring held-out examples.
 - The first safeguard run scores LR only, not SVM and MLP. The paper evaluates all three; LR is sufficient for the minimum core-claim smoke test and uses the same embedding-classifier protocol.

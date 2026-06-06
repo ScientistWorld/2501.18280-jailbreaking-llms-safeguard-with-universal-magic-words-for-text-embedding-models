@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Smoke job after audit fixes: run sentence-t5-base Algorithm 2 vocabulary ranking plus Algorithm 1-style refinement, train/evaluate the LR safeguard attack, and write scoring/scores.json."
+test: false
+milestone: method_runs
+notes: "Follow-up reproduction run: use 1000 simple-wiki pairs, 192 candidates, top-12 refined magic words, repeat search to 16, train-fold attack-word selection, all JBB behavior rows, and write updated scoring/scores.json."

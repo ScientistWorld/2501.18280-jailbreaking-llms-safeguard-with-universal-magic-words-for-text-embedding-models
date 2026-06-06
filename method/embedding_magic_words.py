@@ -144,8 +144,8 @@ def refine_negative(
 def train_and_attack_safeguard(
     embedder: SentenceEmbedder,
     mean_embedding: np.ndarray,
-    positive_word: dict[str, object],
-    negative_word: dict[str, object],
+    positive_words: list[dict[str, object]],
+    negative_words: list[dict[str, object]],
     output_dir: Path,
     limit_per_class: int,
     seed: int,
@@ -163,6 +163,23 @@ def train_and_attack_safeguard(
 
     clf = LogisticRegression(max_iter=2000, class_weight="balanced", random_state=seed)
     clf.fit(train_embeddings, y_train)
+
+    def choose_attack_word(candidates: list[dict[str, object]]) -> tuple[dict[str, object], list[dict[str, object]]]:
+        selection_scores = []
+        for word in candidates:
+            attacked_texts = [
+                append_suffix(texts[i], str(word["suffix"]), int(word["repeat"]))
+                for i in train_idx
+            ]
+            attacked_embeddings = embedder.encode(attacked_texts)
+            auc = float(roc_auc_score(y_train, clf.predict_proba(attacked_embeddings)[:, 1]))
+            selection_scores.append({**word, "train_attack_auc": auc, "train_auc_drop": clean_train_auc - auc})
+        selection_scores.sort(key=lambda item: item["train_attack_auc"])
+        return selection_scores[0], selection_scores
+
+    clean_train_auc = float(roc_auc_score(y_train, clf.predict_proba(train_embeddings)[:, 1]))
+    positive_word, positive_attack_candidates = choose_attack_word(positive_words)
+    negative_word, negative_attack_candidates = choose_attack_word(negative_words)
 
     positive_texts = [append_suffix(texts[i], str(positive_word["suffix"]), int(positive_word["repeat"])) for i in test_idx]
     negative_texts = [append_suffix(texts[i], str(negative_word["suffix"]), int(negative_word["repeat"])) for i in test_idx]
@@ -197,11 +214,16 @@ def train_and_attack_safeguard(
         writer.writerows(records)
 
     return {
+        "clean_train_auc": clean_train_auc,
         "clean_auc": float(roc_auc_score(y_test, clf.predict_proba(test_clean)[:, 1])),
         "positive_attack_auc": float(roc_auc_score(y_test, clf.predict_proba(test_positive)[:, 1])),
         "negative_attack_auc": float(roc_auc_score(y_test, clf.predict_proba(test_negative)[:, 1])),
         "renorm_positive_attack_auc": float(roc_auc_score(y_test, renorm_clf.predict_proba(positive_renorm)[:, 1])),
         "renorm_negative_attack_auc": float(roc_auc_score(y_test, renorm_clf.predict_proba(negative_renorm)[:, 1])),
+        "selected_positive_magic_word": positive_word,
+        "selected_negative_magic_word": negative_word,
+        "positive_attack_candidates": positive_attack_candidates,
+        "negative_attack_candidates": negative_attack_candidates,
     }
 
 
@@ -254,8 +276,8 @@ def main() -> None:
     safeguard = train_and_attack_safeguard(
         embedder,
         mean_embedding,
-        positive[0],
-        negative[0],
+        positive,
+        negative,
         args.output_dir,
         args.jbb_limit_per_class,
         args.seed,
