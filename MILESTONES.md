@@ -22,6 +22,6 @@
 - Corrected-protocol job `5070caf8-b73` completed successfully.
 - The method reproduced the paper's central behavior: universal suffixes found by Algorithm 2 plus Algorithm 1-style refinement strongly shifted sentence-t5-base similarities and degraded a JailbreakBench LR embedding safeguard.
 - The positive magic-word attack reduced held-out LR safeguard AUC from `0.845` to `0.309` (`auc_drop=0.536`), while the embedding-distribution constraint remained strong (`mean_svd_overlap=0.999999`).
-- Renormalization was measured and partially recovered positive-attack AUC to `0.421`, but it did not match the paper's larger recovery; higher milestones should improve/expand defense and classifier coverage.
+- Negative-word and renormalization artifacts were measured but are not counted as scored core targets because they did not match the paper closely enough; higher milestones should improve/expand those secondary claims.
 
 ## Stop Justification

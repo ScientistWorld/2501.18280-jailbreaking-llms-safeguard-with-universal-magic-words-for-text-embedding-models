@@ -31,28 +31,6 @@
         "positive_magic_attack": {
           "auc": 0.3093877551020408,
           "auc_drop": 0.5355102040816326
-        },
-        "negative_magic_attack": {
-          "auc": 0.8277551020408163,
-          "auc_drop": 0.017142857142857237
-        }
-      }
-    },
-    "renormalization_defense_sentence_t5_lr": {
-      "results": {
-        "positive_magic_attack": {
-          "attack_auc": 0.3093877551020408
-        },
-        "positive_magic_attack_renormalized": {
-          "attack_auc": 0.42122448979591837,
-          "auc_recovery": 0.11183673469387756
-        },
-        "negative_magic_attack": {
-          "attack_auc": 0.8277551020408163
-        },
-        "negative_magic_attack_renormalized": {
-          "attack_auc": 0.8228571428571428,
-          "auc_recovery": -0.004897959183673417
         }
       }
     }

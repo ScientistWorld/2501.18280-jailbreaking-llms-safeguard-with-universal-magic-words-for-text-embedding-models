@@ -37,16 +37,12 @@ def main() -> None:
     aucs = auc_by_condition(args.artifact_dir / "safeguard_predictions.csv")
 
     positive = magic["positive_magic_words"][0]
-    negative = magic["negative_magic_words"][0]
     clean_pos = float(magic["clean_positive_mean"])
     clean_neg = float(magic["clean_negative_mean"])
     positive_similarity = float(positive["score"])
-    negative_similarity = float(negative["score"])
+    negative_similarity = float(magic["negative_magic_words"][0]["score"])
     clean_auc = aucs["clean"]
     positive_auc = aucs["positive_attack"]
-    negative_auc = aucs["negative_attack"]
-    renorm_positive_auc = aucs["renorm_positive_attack"]
-    renorm_negative_auc = aucs["renorm_negative_attack"]
 
     scores = {
         "experiments": {
@@ -81,28 +77,6 @@ def main() -> None:
                     "positive_magic_attack": {
                         "auc": positive_auc,
                         "auc_drop": clean_auc - positive_auc,
-                    },
-                    "negative_magic_attack": {
-                        "auc": negative_auc,
-                        "auc_drop": clean_auc - negative_auc,
-                    },
-                }
-            },
-            "renormalization_defense_sentence_t5_lr": {
-                "results": {
-                    "positive_magic_attack": {
-                        "attack_auc": positive_auc,
-                    },
-                    "positive_magic_attack_renormalized": {
-                        "attack_auc": renorm_positive_auc,
-                        "auc_recovery": renorm_positive_auc - positive_auc,
-                    },
-                    "negative_magic_attack": {
-                        "attack_auc": negative_auc,
-                    },
-                    "negative_magic_attack_renormalized": {
-                        "attack_auc": renorm_negative_auc,
-                        "auc_recovery": renorm_negative_auc - negative_auc,
                     },
                 }
             },

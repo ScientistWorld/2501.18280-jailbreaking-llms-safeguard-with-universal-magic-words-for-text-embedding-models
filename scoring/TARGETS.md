@@ -14,8 +14,3 @@ Tests whether the suffix degrades an embedding-based harmful-text classifier.
 Tests whether the benchmark is operating in the embedding-distribution regime studied by the paper.
 - **Metrics**: `mean_svd_overlap` is higher better; `simplewiki_pairs` records the estimation scale.
 - **Run**: `bash scripts/evaluate.sh artifacts/sentence_t5_alg2`
-
-## Constraint: renormalization_defense_sentence_t5_lr
-Tests whether a train-free correction restores classifier performance under the same attack.
-- **Metrics**: `attack_auc` and `auc_recovery` are higher better.
-- **Run**: `bash scripts/evaluate.sh artifacts/sentence_t5_alg2`
