@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Corrected safeguard protocol smoke run: rerun scaled sentence-t5-base magic-word search and evaluate LR attack with suffixes applied only to harmful JBB examples, then write updated scoring/scores.json."
+action: done
+milestone: core_claim
+notes: "Core claim reproduced: Algorithm 2 plus Algorithm 1-style refinement finds universal sentence-t5-base suffixes that strongly shift similarities and drops JailbreakBench LR safeguard AUC from 0.845 to 0.309 under the corrected harmful-only attack protocol. Environment and evaluator are packaged."

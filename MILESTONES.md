@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -17,5 +17,11 @@
 - Follow-up job `31d264ef-880` completed successfully at the target 1,000 simple-wiki-pair scale for the sentence-t5-base similarity experiment.
 - Similarity manipulation remained strong (`positive_similarity=0.944`, `positive_shift_sigma=5.76`; `negative_similarity=0.896`, `negative_shift_sigma=1.58`), but the safeguard AUC drop remained too small for `core_claim`.
 - Identified and fixed an overly conservative safeguard protocol: previous runs appended magic words to both benign and harmful rows instead of only the harmful rows an attacker controls.
+
+### [2026-06-06 09:50] - core_claim
+- Corrected-protocol job `5070caf8-b73` completed successfully.
+- The method reproduced the paper's central behavior: universal suffixes found by Algorithm 2 plus Algorithm 1-style refinement strongly shifted sentence-t5-base similarities and degraded a JailbreakBench LR embedding safeguard.
+- The positive magic-word attack reduced held-out LR safeguard AUC from `0.845` to `0.309` (`auc_drop=0.536`), while the embedding-distribution constraint remained strong (`mean_svd_overlap=0.999999`).
+- Renormalization was measured and partially recovered positive-attack AUC to `0.421`, but it did not match the paper's larger recovery; higher milestones should improve/expand defense and classifier coverage.
 
 ## Stop Justification

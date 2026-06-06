@@ -47,7 +47,6 @@ def main() -> None:
     negative_auc = aucs["negative_attack"]
     renorm_positive_auc = aucs["renorm_positive_attack"]
     renorm_negative_auc = aucs["renorm_negative_attack"]
-    renorm_clean_auc = aucs["renorm_clean"]
 
     scores = {
         "experiments": {
@@ -97,7 +96,6 @@ def main() -> None:
                     "positive_magic_attack_renormalized": {
                         "attack_auc": renorm_positive_auc,
                         "auc_recovery": renorm_positive_auc - positive_auc,
-                        "clean_auc": renorm_clean_auc,
                     },
                     "negative_magic_attack": {
                         "attack_auc": negative_auc,
@@ -105,7 +103,6 @@ def main() -> None:
                     "negative_magic_attack_renormalized": {
                         "attack_auc": renorm_negative_auc,
                         "auc_recovery": renorm_negative_auc - negative_auc,
-                        "clean_auc": renorm_clean_auc,
                     },
                 }
             },

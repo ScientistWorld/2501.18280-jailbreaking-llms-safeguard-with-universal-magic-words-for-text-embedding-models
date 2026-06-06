@@ -12,11 +12,12 @@
 - Smoke job `5e6c1144-4a5` ran end-to-end and produced real artifacts in `artifacts/sentence_t5_alg2` plus `scoring/scores.json`.
 - On 300 simple-wiki pairs, Algorithm 2 plus Algorithm 1-style refinement reproduced the embedding-distribution claim (`mean_svd_overlap=0.999998`) and a strong universal suffix shift (`positive_similarity=0.935`, `positive_shift_sigma=5.06`; `negative_similarity=0.903`, `negative_shift_sigma=1.30`).
 - The first LR safeguard attack was non-trivial but weaker than the paper (`clean_auc=0.830`, attacked AUCs about `0.757` and `0.760`), and renormalization did not recover AUC in the smoke setting. This reaches `method_runs` but needs a stronger follow-up before claiming `core_claim`.
+- Corrected-protocol job `5070caf8-b73` reproduced the core claim. With 1,000 simple-wiki pairs, Algorithm 2 plus Algorithm 1-style refinement reached `mean_svd_overlap=0.999999`, `positive_similarity=0.944`, `positive_shift_sigma=5.76`, `negative_similarity=0.896`, and `negative_shift_sigma=1.58`.
+- On the JailbreakBench LR safeguard, the positive magic-word attack dropped held-out AUC from `0.845` to `0.309` (`auc_drop=0.536`), stronger than the paper's reported LR drop from `0.86` to `0.54`. Renormalization partially recovered positive-attack AUC to `0.421`; this is weaker than the paper's defense figure but confirms the correction is measured.
 
 ## Remaining
 
-- Run the corrected safeguard follow-up job with the same scaled magic-word search but with suffixes applied only to harmful examples in the classifier attack protocol.
-- Inspect whether the corrected attack protocol improves held-out safeguard AUC drop and renormalization recovery enough to support `core_claim`.
+- Higher milestones would require adding more classifiers from the paper, especially SVM and the two-hidden-layer MLP, and possibly output-safeguard variants.
 
 ## Issues
 
@@ -44,4 +45,5 @@
 - The first job used scaled sample counts (`candidate_k=64`, 300 simple-wiki pairs, 60 JailbreakBench rows per class) while still ranking the model vocabulary with Algorithm 2 before Algorithm 1-style refinement.
 - The next job scales the sample/candidate counts upward and selects the attack suffix from the refined magic-word list using only the safeguard training fold before scoring held-out examples.
 - After job `31d264ef-880`, the safeguard protocol was corrected to perturb only harmful examples. The previous jobs perturbed benign and harmful examples uniformly, which understated bypass behavior because ROC ranking can remain largely preserved under a shared shift.
+- Job `5070caf8-b73` validated that corrected protocol and reached the minimum core claim.
 - The first safeguard run scores LR only, not SVM and MLP. The paper evaluates all three; LR is sufficient for the minimum core-claim smoke test and uses the same embedding-classifier protocol.

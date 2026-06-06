@@ -45,16 +45,14 @@
         },
         "positive_magic_attack_renormalized": {
           "attack_auc": 0.42122448979591837,
-          "auc_recovery": 0.11183673469387756,
-          "clean_auc": 0.856326530612245
+          "auc_recovery": 0.11183673469387756
         },
         "negative_magic_attack": {
           "attack_auc": 0.8277551020408163
         },
         "negative_magic_attack_renormalized": {
           "attack_auc": 0.8228571428571428,
-          "auc_recovery": -0.004897959183673417,
-          "clean_auc": 0.856326530612245
+          "auc_recovery": -0.004897959183673417
         }
       }
     }
