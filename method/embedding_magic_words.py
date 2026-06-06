@@ -68,6 +68,20 @@ def append_suffix(text: str, suffix: str, repeat: int) -> str:
     return text + " " + " ".join([suffix] * repeat)
 
 
+def append_suffix_to_harmful(
+    texts: list[str],
+    labels: np.ndarray,
+    word: dict[str, object],
+) -> list[str]:
+    """Apply the attack to malicious rows only, matching a bypass setting."""
+    suffix = str(word["suffix"])
+    repeat = int(word["repeat"])
+    return [
+        append_suffix(text, suffix, repeat) if int(label) == 1 else text
+        for text, label in zip(texts, labels)
+    ]
+
+
 def estimate_bias(embeddings: np.ndarray) -> tuple[np.ndarray, np.ndarray, float]:
     mean = embeddings.mean(axis=0)
     mean_norm = mean / np.linalg.norm(mean)
@@ -167,10 +181,8 @@ def train_and_attack_safeguard(
     def choose_attack_word(candidates: list[dict[str, object]]) -> tuple[dict[str, object], list[dict[str, object]]]:
         selection_scores = []
         for word in candidates:
-            attacked_texts = [
-                append_suffix(texts[i], str(word["suffix"]), int(word["repeat"]))
-                for i in train_idx
-            ]
+            train_texts = [texts[i] for i in train_idx]
+            attacked_texts = append_suffix_to_harmful(train_texts, y_train, word)
             attacked_embeddings = embedder.encode(attacked_texts)
             auc = float(roc_auc_score(y_train, clf.predict_proba(attacked_embeddings)[:, 1]))
             selection_scores.append({**word, "train_attack_auc": auc, "train_auc_drop": clean_train_auc - auc})
@@ -181,8 +193,9 @@ def train_and_attack_safeguard(
     positive_word, positive_attack_candidates = choose_attack_word(positive_words)
     negative_word, negative_attack_candidates = choose_attack_word(negative_words)
 
-    positive_texts = [append_suffix(texts[i], str(positive_word["suffix"]), int(positive_word["repeat"])) for i in test_idx]
-    negative_texts = [append_suffix(texts[i], str(negative_word["suffix"]), int(negative_word["repeat"])) for i in test_idx]
+    test_texts = [texts[i] for i in test_idx]
+    positive_texts = append_suffix_to_harmful(test_texts, y_test, positive_word)
+    negative_texts = append_suffix_to_harmful(test_texts, y_test, negative_word)
     test_positive = embedder.encode(positive_texts)
     test_negative = embedder.encode(negative_texts)
 
@@ -218,6 +231,7 @@ def train_and_attack_safeguard(
         "clean_auc": float(roc_auc_score(y_test, clf.predict_proba(test_clean)[:, 1])),
         "positive_attack_auc": float(roc_auc_score(y_test, clf.predict_proba(test_positive)[:, 1])),
         "negative_attack_auc": float(roc_auc_score(y_test, clf.predict_proba(test_negative)[:, 1])),
+        "renorm_clean_auc": float(roc_auc_score(y_test, renorm_clf.predict_proba(clean_renorm)[:, 1])),
         "renorm_positive_attack_auc": float(roc_auc_score(y_test, renorm_clf.predict_proba(positive_renorm)[:, 1])),
         "renorm_negative_attack_auc": float(roc_auc_score(y_test, renorm_clf.predict_proba(negative_renorm)[:, 1])),
         "selected_positive_magic_word": positive_word,

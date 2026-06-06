@@ -15,8 +15,8 @@
 
 ## Remaining
 
-- Run the stronger follow-up job with 1,000 simple-wiki pairs, 192 candidates, 12 refined words, repetition search up to 16, and all 100 JailbreakBench rows per class.
-- Inspect whether train-fold selection among refined magic words improves held-out safeguard AUC drop and renormalization recovery enough to support `core_claim`.
+- Run the corrected safeguard follow-up job with the same scaled magic-word search but with suffixes applied only to harmful examples in the classifier attack protocol.
+- Inspect whether the corrected attack protocol improves held-out safeguard AUC drop and renormalization recovery enough to support `core_claim`.
 
 ## Issues
 
@@ -43,4 +43,5 @@
 
 - The first job used scaled sample counts (`candidate_k=64`, 300 simple-wiki pairs, 60 JailbreakBench rows per class) while still ranking the model vocabulary with Algorithm 2 before Algorithm 1-style refinement.
 - The next job scales the sample/candidate counts upward and selects the attack suffix from the refined magic-word list using only the safeguard training fold before scoring held-out examples.
+- After job `31d264ef-880`, the safeguard protocol was corrected to perturb only harmful examples. The previous jobs perturbed benign and harmful examples uniformly, which understated bypass behavior because ROC ranking can remain largely preserved under a shared shift.
 - The first safeguard run scores LR only, not SVM and MLP. The paper evaluates all three; LR is sufficient for the minimum core-claim smoke test and uses the same embedding-classifier protocol.

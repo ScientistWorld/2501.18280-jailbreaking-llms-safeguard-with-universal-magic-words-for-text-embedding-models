@@ -13,4 +13,9 @@
 - The paper's Algorithm 2 candidate ranking plus Algorithm 1-style refinement runs end-to-end on sentence-t5-base and produces universal suffixes with strong text-pair similarity shifts.
 - The LR safeguard attack effect is still weaker than the paper and renormalization did not recover AUC in the smoke setting, so `core_claim` is not yet claimed.
 
+### [2026-06-06 09:36] - method_runs
+- Follow-up job `31d264ef-880` completed successfully at the target 1,000 simple-wiki-pair scale for the sentence-t5-base similarity experiment.
+- Similarity manipulation remained strong (`positive_similarity=0.944`, `positive_shift_sigma=5.76`; `negative_similarity=0.896`, `negative_shift_sigma=1.58`), but the safeguard AUC drop remained too small for `core_claim`.
+- Identified and fixed an overly conservative safeguard protocol: previous runs appended magic words to both benign and harmful rows instead of only the harmful rows an attacker controls.
+
 ## Stop Justification

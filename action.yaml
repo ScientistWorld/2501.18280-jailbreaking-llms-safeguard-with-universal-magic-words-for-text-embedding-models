@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: method_runs
-notes: "Follow-up reproduction run: use 1000 simple-wiki pairs, 192 candidates, top-12 refined magic words, repeat search to 16, train-fold attack-word selection, all JBB behavior rows, and write updated scoring/scores.json."
+notes: "Corrected safeguard protocol smoke run: rerun scaled sentence-t5-base magic-word search and evaluate LR attack with suffixes applied only to harmful JBB examples, then write updated scoring/scores.json."
