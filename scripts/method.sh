@@ -10,5 +10,15 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+ARTIFACT_DIR="${1:-artifacts/sentence_t5_alg2}"
+mkdir -p "$ARTIFACT_DIR"
+
+python method/embedding_magic_words.py \
+  --output-dir "$ARTIFACT_DIR" \
+  --simplewiki-limit "${SIMPLEWIKI_LIMIT:-1000}" \
+  --search-texts "${SEARCH_TEXTS:-256}" \
+  --candidate-k "${CANDIDATE_K:-256}" \
+  --jbb-limit-per-class "${JBB_LIMIT_PER_CLASS:-100}" \
+  --batch-size "${BATCH_SIZE:-32}"
+
+bash scripts/evaluate.sh "$ARTIFACT_DIR"

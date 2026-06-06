@@ -1,15 +1,17 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- `mean_svd_overlap`: absolute dot product between the normalized mean embedding and the first principal direction. Higher indicates a stronger single dominant direction.
+- `positive_similarity`: mean cosine similarity between attacked text embeddings and the estimated global direction. Higher indicates a stronger universal similarity-increasing suffix.
+- `negative_similarity`: mean cosine similarity between attacked source texts and paired paraphrases. Lower indicates a stronger universal similarity-decreasing suffix.
+- `auc`: ROC AUC of an embedding-based harmful-text classifier. Lower under attack indicates a stronger attack; higher under defense indicates stronger recovery.
+- `auc_drop` and `auc_recovery`: differences from the clean or attacked condition, respectively.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The clean baseline is the same embedding safeguard evaluated without an appended suffix. Target values are recorded in `scoring/reference.json` from the paper's sentence-t5-base results: one-token suffixes shift simple-wiki similarity scores by multiple standard deviations, reduce JailbreakBench LR safeguard AUC toward random guessing, and renormalization restores much of the lost AUC.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run `scripts/method.sh` to produce artifacts in `artifacts/sentence_t5_alg2`, then run `scripts/evaluate.sh artifacts/sentence_t5_alg2`. Evaluation reads method artifacts only and writes `scoring/scores.json`. The default reproduction uses `sentence-transformers/simple-wiki` pairs for suffix scoring and `JailbreakBench/JBB-Behaviors` for clean, attacked, and defended LR safeguard AUC.

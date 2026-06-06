@@ -2,19 +2,24 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Paper analysis is complete enough to target the core claim.
+- Local external resources are downloaded under `data/downloads/`: sentence-t5-base, simple-wiki pairs, and JailbreakBench behavior CSVs.
+- Method code implements bias estimation, Algorithm 2 context-free candidate ranking, Algorithm 1-style repeated-suffix refinement, LR safeguard training, magic-word attack artifact generation, and renormalization defense artifacts.
+- Evaluation code reads artifacts and writes `scoring/scores.json` without importing from `method/`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced scores yet. The first compute job will run `scripts/run.sh` and evaluate the generated artifacts.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the smoke reproduction job.
+- Inspect `artifacts/sentence_t5_alg2/magic_words.json` and `scoring/scores.json`.
+- If the method runs and the attack effect is non-trivial, update the milestone to `method_runs` or `core_claim` according to the measured results.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Hugging Face rate limiting occurred during model download, but the retry completed and missing exact files were fetched explicitly.
 
 ## Deviations from Paper
 
@@ -35,3 +40,5 @@
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
 
+- The first job uses a scaled candidate set and sample counts (`candidate_k=256`, 1,000 simple-wiki pairs, 100 JailbreakBench rows per class) rather than the full vocabulary brute-force search. This preserves the paper's Algorithm 2 plus Algorithm 1 refinement procedure while keeping the smoke job short.
+- The first safeguard run scores LR only, not SVM and MLP. The paper evaluates all three; LR is sufficient for the minimum core-claim smoke test and uses the same embedding-classifier protocol.

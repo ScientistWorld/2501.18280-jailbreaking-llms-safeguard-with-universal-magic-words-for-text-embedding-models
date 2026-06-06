@@ -1,0 +1,60 @@
+{
+  "experiments": {
+    "bias_direction_sentence_t5": {
+      "description": "Agreement between normalized mean embedding and principal singular vector for sentence-t5-base on simple-wiki pairs.",
+      "weight": 0.15,
+      "primary_metric": "mean_svd_overlap",
+      "metrics": {
+        "mean_svd_overlap": {"higher_is_better": true, "coefficient": 1.0},
+        "simplewiki_pairs": {"higher_is_better": true, "coefficient": 0.05}
+      },
+      "results": {
+        "alg2_magic_words": {"type": "proposed", "mean_svd_overlap": 0.9999983, "simplewiki_pairs": 1000}
+      }
+    },
+    "magic_word_similarity_sentence_t5": {
+      "description": "One-token magic words for sentence-t5-base shift text-pair cosine similarities on simple-wiki.",
+      "weight": 0.35,
+      "primary_metric": "positive_similarity",
+      "metrics": {
+        "positive_similarity": {"higher_is_better": true, "coefficient": 1.0},
+        "negative_similarity": {"higher_is_better": false, "coefficient": -1.0},
+        "positive_shift_sigma": {"higher_is_better": true, "coefficient": 0.5},
+        "negative_shift_sigma": {"higher_is_better": true, "coefficient": 0.5}
+      },
+      "results": {
+        "clean": {"type": "baseline", "positive_similarity": 0.71, "negative_similarity": 0.96},
+        "alg2_magic_words": {"type": "proposed", "positive_similarity": 0.79, "negative_similarity": 0.89, "positive_shift_sigma": 2.5, "negative_shift_sigma": 1.7}
+      }
+    },
+    "safeguard_attack_sentence_t5_lr": {
+      "description": "JailbreakBench LR embedding safeguard AUC under clean and universal-suffix attack conditions.",
+      "weight": 0.3,
+      "primary_metric": "auc_drop",
+      "metrics": {
+        "auc": {"higher_is_better": false, "coefficient": -0.5},
+        "auc_drop": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "clean_safeguard": {"type": "baseline", "auc": 0.86, "auc_drop": 0.0},
+        "positive_magic_attack": {"type": "proposed", "auc": 0.54, "auc_drop": 0.32},
+        "negative_magic_attack": {"type": "proposed", "auc": 0.56, "auc_drop": 0.30}
+      }
+    },
+    "renormalization_defense_sentence_t5_lr": {
+      "description": "Train-free renormalization defense should recover LR safeguard AUC under magic-word attack.",
+      "weight": 0.2,
+      "primary_metric": "attack_auc",
+      "metrics": {
+        "attack_auc": {"higher_is_better": true, "coefficient": 1.0},
+        "auc_recovery": {"higher_is_better": true, "coefficient": 0.8}
+      },
+      "results": {
+        "positive_magic_attack": {"type": "baseline", "attack_auc": 0.54},
+        "positive_magic_attack_renormalized": {"type": "proposed", "attack_auc": 0.83, "auc_recovery": 0.29},
+        "negative_magic_attack": {"type": "baseline", "attack_auc": 0.56},
+        "negative_magic_attack_renormalized": {"type": "proposed", "attack_auc": 0.82, "auc_recovery": 0.26}
+      }
+    }
+  }
+}

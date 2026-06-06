@@ -13,8 +13,10 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
-
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+export TOKENIZERS_PARALLELISM=false
+SIMPLEWIKI_LIMIT="${SIMPLEWIKI_LIMIT:-300}" \
+SEARCH_TEXTS="${SEARCH_TEXTS:-64}" \
+CANDIDATE_K="${CANDIDATE_K:-64}" \
+JBB_LIMIT_PER_CLASS="${JBB_LIMIT_PER_CLASS:-60}" \
+BATCH_SIZE="${BATCH_SIZE:-32}" \
+bash scripts/method.sh artifacts/sentence_t5_alg2

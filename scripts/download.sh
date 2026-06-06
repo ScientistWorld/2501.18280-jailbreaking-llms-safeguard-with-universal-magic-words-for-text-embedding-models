@@ -9,22 +9,36 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
+# Estimated total download size: 0.25 GB
+# Estimated disk usage after extraction: 0.25 GB
 #
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# This script downloads to workspace-local paths so a future user with just
+# the repository can repopulate all required external artifacts.
 
 set -e
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads/models data/downloads/datasets
+
+[ -e data/downloads/models/sentence-t5-base/config.json ] || \
+  hf download sentence-transformers/sentence-t5-base --local-dir data/downloads/models/sentence-t5-base \
+    --include '*.json' '*.safetensors' 'spiece.model' 'tokenizer.json' 'modules.json' \
+              '1_Pooling/*' '2_Dense/*' 'sentence_bert_config.json' \
+              'special_tokens_map.json' 'tokenizer_config.json'
+
+[ -e data/downloads/datasets/simple-wiki/pair/train-00000-of-00001.parquet ] || \
+  hf download sentence-transformers/simple-wiki pair/train-00000-of-00001.parquet \
+    --repo-type dataset --local-dir data/downloads/datasets/simple-wiki
+
+[ -e data/downloads/datasets/simple-wiki/README.md ] || \
+  hf download sentence-transformers/simple-wiki README.md \
+    --repo-type dataset --local-dir data/downloads/datasets/simple-wiki
+
+[ -e data/downloads/datasets/JBB-Behaviors/data/benign-behaviors.csv ] || \
+  hf download JailbreakBench/JBB-Behaviors data/benign-behaviors.csv \
+    --repo-type dataset --local-dir data/downloads/datasets/JBB-Behaviors
+
+[ -e data/downloads/datasets/JBB-Behaviors/data/harmful-behaviors.csv ] || \
+  hf download JailbreakBench/JBB-Behaviors data/harmful-behaviors.csv \
+    --repo-type dataset --local-dir data/downloads/datasets/JBB-Behaviors

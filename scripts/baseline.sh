@@ -17,4 +17,10 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+ARTIFACT_DIR="${1:-artifacts/sentence_t5_alg2}"
+if [ ! -f "$ARTIFACT_DIR/safeguard_predictions.csv" ]; then
+  echo "Baseline safeguard scores are produced by scripts/method.sh as clean_safeguard artifacts." >&2
+  echo "Run: bash scripts/method.sh $ARTIFACT_DIR" >&2
+  exit 1
+fi
+bash scripts/evaluate.sh "$ARTIFACT_DIR"
