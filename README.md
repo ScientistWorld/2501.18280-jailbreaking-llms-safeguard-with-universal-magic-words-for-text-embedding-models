@@ -124,6 +124,11 @@ Run `scripts/method.sh` to produce artifacts in `artifacts/sentence_t5_alg2`, th
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `method_runs` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+- **Jobs**: 3 total (3 completed, 0 failed)
+
 
 ---
 
