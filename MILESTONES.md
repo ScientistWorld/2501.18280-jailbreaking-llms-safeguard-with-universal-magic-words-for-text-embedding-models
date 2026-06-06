@@ -25,3 +25,4 @@
 - Negative-word and renormalization artifacts were measured but are not counted as scored core targets because they did not match the paper closely enough; higher milestones should improve/expand those secondary claims.
 
 ## Stop Justification
+- Completed at milestone `core_claim`.

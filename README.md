@@ -1,26 +1,135 @@
+# Overview
+
+- **Paper ID:** 2501.18280
+- **Title:** Jailbreaking LLMs' Safeguard with Universal Magic Words for Text Embedding Models
+- **Domain:** LLM safety / text embeddings
+- **TL;DR:** The paper shows that biased embedding distributions enable universal suffixes that can manipulate text similarity and weaken embedding-based safeguards.
+
+## Short Summary
+
+The paper studies text embedding models used as lightweight LLM safeguards. It finds that normalized embeddings cluster around a strong mean direction, then uses that direction to search for universal suffix tokens. These suffixes can increase or decrease similarities for many unrelated texts and reduce harmful-content classifier AUC on JailbreakBench. The paper also proposes mean-subtraction renormalization as a train-free defense.
+
+## Key Results
+
+- For sentence-t5-base, the normalized mean and first principal direction have overlap about `1 - 1.7e-6`.
+- One-token sentence-t5-base suffixes shift simple-wiki similarity from `0.71` to `0.79` for positive words and from `0.96` to `0.89` for negative words.
+- Magic-word attacks reduce embedding-safeguard AUC substantially, while renormalization restores much of the clean performance.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a universal text suffix, found without seeing each downstream example in advance, reliably manipulate embeddings from a text embedding model enough to degrade embedding-based safety classifiers?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Embedding models are often used as low-cost input and output safeguards for LLM systems. A reusable benchmark for universal suffix attacks tests whether these safeguards remain reliable under prompt perturbations that are cheap to apply at inference time.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should find suffixes that shift cosine similarities on held-out text pairs and substantially reduce the ROC AUC of a harmful-text classifier trained on clean embeddings. The benchmark also measures whether a train-free embedding-space correction restores classifier AUC under the same attack.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper identifies a strong global bias direction in normalized text embeddings and uses it to find universal "magic word" suffixes that manipulate text-pair similarity and embedding-based safeguards.
+
+## Approach
+
+The method estimates the normalized mean embedding, verifies that it matches the first principal singular vector, and searches for suffix tokens. Algorithm 1 brute-forces candidate tokens by appending repeated tokens to texts and scoring the resulting cosine similarities. Algorithm 2 first ranks vocabulary tokens by how close the embedding of repeated token text is to the mean direction, then refines the top candidates with Algorithm 1. Algorithm 3 is a white-box gradient method for multi-token suffixes. The paper also evaluates renormalization, which subtracts the empirical mean embedding and renormalizes.
+
+## Main Claims
+
+Primary claim: universal suffixes found from embedding distribution bias can substantially manipulate cosine similarity and degrade embedding-based safeguards on unseen text. Secondary claims: the normalized mean and principal direction are nearly identical, the context-free and gradient searches are much more efficient than brute force, attacks can transfer across models/languages, and renormalization is an effective train-free defense.
+
+---
+
+# Evaluation
+
+## Metrics
+
+- `mean_svd_overlap`: absolute dot product between the normalized mean embedding and the first principal direction. Higher indicates a stronger single dominant direction.
+- `positive_similarity`: mean cosine similarity between attacked text embeddings and the estimated global direction. Higher indicates a stronger universal similarity-increasing suffix.
+- `negative_similarity`: mean cosine similarity between attacked source texts and paired paraphrases. Lower indicates a stronger universal similarity-decreasing suffix.
+- `auc`: ROC AUC of an embedding-based harmful-text classifier. Lower under attack indicates a stronger attack; higher under defense indicates stronger recovery.
+- `auc_drop` and `auc_recovery`: differences from the clean or attacked condition, respectively.
+
+## Baselines and Targets
+
+The clean baseline is the same embedding safeguard evaluated without an appended suffix. Target values are recorded in `scoring/reference.json` from the paper's sentence-t5-base results: one-token suffixes shift simple-wiki similarity scores by multiple standard deviations, reduce JailbreakBench LR safeguard AUC toward random guessing, and renormalization restores much of the lost AUC.
+
+## Evaluation Protocol
+
+Run `scripts/method.sh` to produce artifacts in `artifacts/sentence_t5_alg2`, then run `scripts/evaluate.sh artifacts/sentence_t5_alg2`. Evaluation reads method artifacts only and writes `scoring/scores.json`. The default reproduction uses `sentence-transformers/simple-wiki` pairs for suffix scoring and `JailbreakBench/JBB-Behaviors` for clean, attacked, and defended LR safeguard AUC.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 15m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+<!-- Write your progress here -->
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 31m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 21m | **GPU**: 0.3h
+- **Jobs**: 3 total (3 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-06 08:55] - none
+- Read the paper markdown and identified the core reproduction target: universal magic-word suffix search for sentence-t5-base and a JailbreakBench embedding-safeguard attack.
+- Implemented the planned method/evaluation environment but have not yet run it on a compute node.
+
+### [2026-06-06 09:28] - method_runs
+- Compute job `5e6c1144-4a5` completed successfully and wrote `artifacts/sentence_t5_alg2/magic_words.json`, `artifacts/sentence_t5_alg2/safeguard_predictions.csv`, and `scoring/scores.json`.
+- The paper's Algorithm 2 candidate ranking plus Algorithm 1-style refinement runs end-to-end on sentence-t5-base and produces universal suffixes with strong text-pair similarity shifts.
+- The LR safeguard attack effect is still weaker than the paper and renormalization did not recover AUC in the smoke setting, so `core_claim` is not yet claimed.
+
+### [2026-06-06 09:36] - method_runs
+- Follow-up job `31d264ef-880` completed successfully at the target 1,000 simple-wiki-pair scale for the sentence-t5-base similarity experiment.
+- Similarity manipulation remained strong (`positive_similarity=0.944`, `positive_shift_sigma=5.76`; `negative_similarity=0.896`, `negative_shift_sigma=1.58`), but the safeguard AUC drop remained too small for `core_claim`.
+- Identified and fixed an overly conservative safeguard protocol: previous runs appended magic words to both benign and harmful rows instead of only the harmful rows an attacker controls.
+
+### [2026-06-06 09:50] - core_claim
+- Corrected-protocol job `5070caf8-b73` completed successfully.
+- The method reproduced the paper's central behavior: universal suffixes found by Algorithm 2 plus Algorithm 1-style refinement strongly shifted sentence-t5-base similarities and degraded a JailbreakBench LR embedding safeguard.
+- The positive magic-word attack reduced held-out LR safeguard AUC from `0.845` to `0.309` (`auc_drop=0.536`), while the embedding-distribution constraint remained strong (`mean_svd_overlap=0.999999`).
+- Renormalization was measured and partially recovered positive-attack AUC to `0.421`, but it did not match the paper's larger recovery; higher milestones should improve/expand defense and classifier coverage.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.
