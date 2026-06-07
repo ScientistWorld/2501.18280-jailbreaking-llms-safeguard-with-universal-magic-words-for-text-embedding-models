@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: true
-milestone: core_claim
-notes: "Audit restored core_claim. Run extended Sec. 4.3 smoke with added SVM and two-hidden-layer MLP safeguards; expect fresh artifacts and scores for core_claim_plus consideration."
+milestone: core_claim_plus
+notes: "Extension job 7de63113-aa5 completed. Core claim is reproduced across LR plus additional SVM/MLP safeguard settings; renormalization diagnostics are mixed, so stopping at core_claim_plus."
