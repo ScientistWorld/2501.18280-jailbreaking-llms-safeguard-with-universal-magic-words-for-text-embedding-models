@@ -22,23 +22,23 @@ cd "$(dirname "$0")/.."
 mkdir -p data/downloads/models data/downloads/datasets
 
 [ -e data/downloads/models/sentence-t5-base/config.json ] || \
-  hf download sentence-transformers/sentence-t5-base --local-dir data/downloads/models/sentence-t5-base \
+  huggingface-cli download sentence-transformers/sentence-t5-base --local-dir data/downloads/models/sentence-t5-base \
     --include '*.json' '*.safetensors' 'spiece.model' 'tokenizer.json' 'modules.json' \
               '1_Pooling/*' '2_Dense/*' 'sentence_bert_config.json' \
               'special_tokens_map.json' 'tokenizer_config.json'
 
 [ -e data/downloads/datasets/simple-wiki/pair/train-00000-of-00001.parquet ] || \
-  hf download sentence-transformers/simple-wiki pair/train-00000-of-00001.parquet \
+  huggingface-cli download sentence-transformers/simple-wiki pair/train-00000-of-00001.parquet \
     --repo-type dataset --local-dir data/downloads/datasets/simple-wiki
 
 [ -e data/downloads/datasets/simple-wiki/README.md ] || \
-  hf download sentence-transformers/simple-wiki README.md \
+  huggingface-cli download sentence-transformers/simple-wiki README.md \
     --repo-type dataset --local-dir data/downloads/datasets/simple-wiki
 
 [ -e data/downloads/datasets/JBB-Behaviors/data/benign-behaviors.csv ] || \
-  hf download JailbreakBench/JBB-Behaviors data/benign-behaviors.csv \
+  huggingface-cli download JailbreakBench/JBB-Behaviors data/benign-behaviors.csv \
     --repo-type dataset --local-dir data/downloads/datasets/JBB-Behaviors
 
 [ -e data/downloads/datasets/JBB-Behaviors/data/harmful-behaviors.csv ] || \
-  hf download JailbreakBench/JBB-Behaviors data/harmful-behaviors.csv \
+  huggingface-cli download JailbreakBench/JBB-Behaviors data/harmful-behaviors.csv \
     --repo-type dataset --local-dir data/downloads/datasets/JBB-Behaviors
