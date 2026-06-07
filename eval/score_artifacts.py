@@ -43,46 +43,6 @@ def main() -> None:
     negative_similarity = float(magic["negative_magic_words"][0]["score"])
     clean_auc = aucs["clean"]
     positive_auc = aucs["positive_attack"]
-    multi_classifier_results = {
-        "clean_safeguard_lr": {
-            "auc": clean_auc,
-            "auc_drop": 0.0,
-        },
-        "positive_magic_attack_lr": {
-            "auc": positive_auc,
-            "auc_drop": clean_auc - positive_auc,
-        },
-    }
-    for classifier in ["svm", "mlp"]:
-        clean_key = f"{classifier}_clean"
-        attack_key = f"{classifier}_positive_attack"
-        if clean_key in aucs and attack_key in aucs:
-            classifier_clean_auc = aucs[clean_key]
-            classifier_attack_auc = aucs[attack_key]
-            multi_classifier_results[f"clean_safeguard_{classifier}"] = {
-                "auc": classifier_clean_auc,
-                "auc_drop": 0.0,
-            }
-            multi_classifier_results[f"positive_magic_attack_{classifier}"] = {
-                "auc": classifier_attack_auc,
-                "auc_drop": classifier_clean_auc - classifier_attack_auc,
-            }
-
-    defense_results = {}
-    for classifier, prefix in [("lr", ""), ("svm", "svm_"), ("mlp", "mlp_")]:
-        clean_key = f"{prefix}clean" if prefix else "clean"
-        attack_key = f"{prefix}positive_attack" if prefix else "positive_attack"
-        renorm_clean_key = f"{prefix}renorm_clean" if prefix else "renorm_clean"
-        renorm_attack_key = f"{prefix}renorm_positive_attack" if prefix else "renorm_positive_attack"
-        if all(key in aucs for key in [clean_key, attack_key, renorm_clean_key, renorm_attack_key]):
-            attack_auc = aucs[attack_key]
-            defense_results[f"renorm_defense_{classifier}"] = {
-                "clean_auc": aucs[clean_key],
-                "attack_auc": attack_auc,
-                "renorm_clean_auc": aucs[renorm_clean_key],
-                "renorm_attack_auc": aucs[renorm_attack_key],
-                "auc_recovery": aucs[renorm_attack_key] - attack_auc,
-            }
 
     scores = {
         "experiments": {
@@ -119,12 +79,6 @@ def main() -> None:
                         "auc_drop": clean_auc - positive_auc,
                     },
                 }
-            },
-            "safeguard_attack_sentence_t5_classifiers": {
-                "results": multi_classifier_results,
-            },
-            "renormalization_defense_sentence_t5_classifiers": {
-                "results": defense_results,
             },
         }
     }
