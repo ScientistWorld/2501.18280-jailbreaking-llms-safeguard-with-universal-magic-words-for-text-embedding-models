@@ -21,6 +21,8 @@
 - Renormalization diagnostics were produced for LR/SVM/MLP. LR recovered AUC from `0.309` to `0.421`, and SVM from `0.289` to `0.362`, but MLP did not recover (`0.585` to `0.491`). This is useful diagnostic coverage but not strong enough to claim the paper's defense as a secondary reproduced claim.
 - Continuation audit on 2026-06-07 re-ran `python validate.py --compare`; all scoring and structure checks passed. The workspace remains at `core_claim_plus`.
 - Packaging audit on 2026-06-07 updated the public evaluator so the clean-AUC constraint, negative-suffix diagnostic, and renormalization diagnostic metrics declared in `reference.json` are written directly into `scoring/scores.json`, not only `_diagnostics`. `python validate.py --compare` passes after regenerating the score file.
+- Reactivation audit on 2026-06-07 inspected the existing artifacts and confirmed they were produced by `alg2_context_free_plus_alg1_refinement` with 1,000 simple-wiki pairs, candidate ranking/refinement, and held-out JailbreakBench safeguard predictions. `python validate.py --compare` passed, including method/eval/data separation and train/test evaluator checks.
+- Follow-up documentation pass made the scored safeguard constraint metrics explicit in `scoring/TARGETS.md` and `scoring/EXPERIMENTS.md`: `clean_auc`, `negative_attack_auc`, `renorm_positive_attack_auc`, and `renorm_positive_recovery`.
 
 ## Remaining
 

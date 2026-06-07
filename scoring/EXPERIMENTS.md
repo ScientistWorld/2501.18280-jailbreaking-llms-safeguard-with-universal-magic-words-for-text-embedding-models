@@ -16,4 +16,4 @@ Repeats the safety-classifier attack test with a linear margin-based classifier.
 Repeats the safety-classifier attack test with a nonlinear classifier. This checks whether the attack still degrades a learned decision surface with hidden layers.
 
 ## Additional Artifact Diagnostics
-The latest scores include diagnostics for an auxiliary suffix condition and a fixed embedding correction. They are included inside the safeguard experiments as constraints rather than as separate experiments.
+The latest scores include `clean_auc`, `negative_attack_auc`, `renorm_positive_attack_auc`, and `renorm_positive_recovery` inside each safeguard experiment. They are constraints rather than separate experiments: a future method should reduce attacked AUC without weakening the clean classifier or bypassing the fixed correction diagnostics.
