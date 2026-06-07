@@ -137,4 +137,4 @@ Run `scripts/method.sh` to produce artifacts in `artifacts/sentence_t5_alg2`, th
 **Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.
