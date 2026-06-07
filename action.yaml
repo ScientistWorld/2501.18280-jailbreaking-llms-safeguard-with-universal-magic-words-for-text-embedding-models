@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: ""
+milestone: core_claim
+notes: "Core claim reproduced and validated: Algorithm 2 + refinement finds universal suffixes, shifts embedding similarities, and drops LR safeguard AUC from 0.845 to 0.309. validate.py --compare passes."
