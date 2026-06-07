@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Reproduced the core claim and extended the safeguard attack evaluation to LR, SVM, and MLP classifiers. Higher milestones remain for transfer, output safeguards, gradient multi-token search, and stronger defense reproduction."
+notes: "Continuation audit restored core_claim_plus: implementation is the paper's embedding-bias magic-word algorithm, evaluator reads artifacts independently, and python validate.py --compare passes. Higher milestones remain for transfer, output safeguards, gradient multi-token search, and stronger defense reproduction."

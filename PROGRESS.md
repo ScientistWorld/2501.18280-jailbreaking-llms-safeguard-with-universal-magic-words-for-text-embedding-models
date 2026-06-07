@@ -19,6 +19,7 @@
 - Extension job `7de63113-aa5` completed successfully and reaches `core_claim_plus`. The same positive magic-word attack also reduced SVM AUC from `0.848` to `0.289` (`auc_drop=0.559`) and MLP AUC from `0.790` to `0.585` (`auc_drop=0.205`). This supports the paper's claim across additional safeguard classifier families.
 - The public evaluator now scores those additional classifier-family tests against paper Fig. 4 input-safeguard targets: LR `0.87 -> 0.52`, SVM `0.90 -> 0.54`, and MLP `0.85 -> 0.52`.
 - Renormalization diagnostics were produced for LR/SVM/MLP. LR recovered AUC from `0.309` to `0.421`, and SVM from `0.289` to `0.362`, but MLP did not recover (`0.585` to `0.491`). This is useful diagnostic coverage but not strong enough to claim the paper's defense as a secondary reproduced claim.
+- Continuation audit on 2026-06-07 re-ran `python validate.py --compare`; all scoring and structure checks passed. The workspace remains at `core_claim_plus`.
 
 ## Remaining
 
