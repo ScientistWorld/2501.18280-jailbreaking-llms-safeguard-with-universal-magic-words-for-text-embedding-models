@@ -4,7 +4,7 @@
 
 - Paper analysis is complete enough to target the core claim.
 - Local external resources are downloaded under `data/downloads/`: sentence-t5-base, simple-wiki pairs, and JailbreakBench behavior CSVs.
-- Method code implements bias estimation, Algorithm 2 context-free candidate ranking, Algorithm 1-style repeated-suffix refinement, LR safeguard training, magic-word attack artifact generation, and renormalization defense artifacts.
+- Method code implements bias estimation, Algorithm 2 context-free candidate ranking, Algorithm 1-style repeated-suffix refinement, LR/SVM/two-hidden-layer-MLP safeguard training, magic-word attack artifact generation, and renormalization defense artifacts.
 - Evaluation code reads artifacts and writes `scoring/scores.json` without importing from `method/`.
 
 ## Results
@@ -14,10 +14,11 @@
 - The first LR safeguard attack was non-trivial but weaker than the paper (`clean_auc=0.830`, attacked AUCs about `0.757` and `0.760`), and renormalization did not recover AUC in the smoke setting. This reaches `method_runs` but needs a stronger follow-up before claiming `core_claim`.
 - Corrected-protocol job `5070caf8-b73` reproduced the core claim. With 1,000 simple-wiki pairs, Algorithm 2 plus Algorithm 1-style refinement reached `mean_svd_overlap=0.999999`, `positive_similarity=0.944`, `positive_shift_sigma=5.76`, `negative_similarity=0.896`, and `negative_shift_sigma=1.58`.
 - On the JailbreakBench LR safeguard, the positive magic-word attack dropped held-out AUC from `0.845` to `0.309` (`auc_drop=0.536`), stronger than the paper's reported LR drop from `0.86` to `0.54`. Negative-word and renormalization artifacts are written for analysis, but they are not part of the scored core target because this reproduction did not match those secondary effects closely.
+- Continuation audit on 2026-06-07 found the previous `core_claim` trustworthy: the method is Algorithm 2 plus Algorithm 1-style refinement, not a surrogate, and evaluation reads artifacts independently. A follow-up job is queued to extend Sec. 4.3 coverage from LR to SVM and MLP classifiers.
 
 ## Remaining
 
-- Higher milestones would require improving the negative-word and renormalization reproduction and adding more classifiers from the paper, especially SVM and the two-hidden-layer MLP.
+- Higher milestones require completed results for the newly added SVM and two-hidden-layer MLP safeguard settings, then possibly improving the negative-word and renormalization reproduction.
 
 ## Issues
 
@@ -47,3 +48,4 @@
 - After job `31d264ef-880`, the safeguard protocol was corrected to perturb only harmful examples. The previous jobs perturbed benign and harmful examples uniformly, which understated bypass behavior because ROC ranking can remain largely preserved under a shared shift.
 - Job `5070caf8-b73` validated that corrected protocol and reached the minimum core claim.
 - The first safeguard run scores LR only, not SVM and MLP. The paper evaluates all three; LR is sufficient for the minimum core-claim smoke test and uses the same embedding-classifier protocol.
+- The continuation implementation adds SVM and two-hidden-layer MLP safeguards using the same embeddings, train/test split, and universal suffix candidates as the LR reproduction. Their scores are pending a compute-container run.

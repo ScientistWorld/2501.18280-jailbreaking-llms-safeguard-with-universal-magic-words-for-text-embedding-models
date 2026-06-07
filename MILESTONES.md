@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-07 03:48] - core_claim
+- Continuation audit restored the previous core-claim milestone as trustworthy.
+- Confirmed `method/` implements the paper's embedding bias direction, Algorithm 2 context-free ranking, and Algorithm 1-style repeated-suffix refinement rather than a surrogate.
+- Confirmed `eval/` reads artifacts independently and does not import from `method/`.
+- Added SVM and two-hidden-layer MLP safeguard settings for a pending Sec. 4.3 extension run.
+
 ### [2026-06-07 03:22] - core_claim
 - Verified the Algorithm 2 context-free search plus Algorithm 1-style refinement run against `sentence-t5-base`.
 - Reproduced the embedding bias phenomenon and universal suffix similarity shift on simple-wiki pairs.

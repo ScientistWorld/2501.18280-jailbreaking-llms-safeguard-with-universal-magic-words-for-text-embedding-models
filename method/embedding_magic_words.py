@@ -10,8 +10,10 @@ from pathlib import Path
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
+from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -175,50 +177,104 @@ def train_and_attack_safeguard(
     y_train = labels[train_idx]
     y_test = labels[test_idx]
 
-    clf = LogisticRegression(max_iter=2000, class_weight="balanced", random_state=seed)
-    clf.fit(train_embeddings, y_train)
+    classifiers = {
+        "lr": LogisticRegression(max_iter=2000, class_weight="balanced", random_state=seed),
+        "svm": SVC(kernel="linear", class_weight="balanced", random_state=seed),
+        "mlp": MLPClassifier(
+            hidden_layer_sizes=(128, 64),
+            activation="relu",
+            solver="adam",
+            alpha=1e-4,
+            max_iter=1000,
+            random_state=seed,
+            early_stopping=True,
+            n_iter_no_change=20,
+        ),
+    }
+    for clf in classifiers.values():
+        clf.fit(train_embeddings, y_train)
 
-    def choose_attack_word(candidates: list[dict[str, object]]) -> tuple[dict[str, object], list[dict[str, object]]]:
+    def classifier_scores(model: object, features: np.ndarray) -> np.ndarray:
+        if hasattr(model, "predict_proba"):
+            return model.predict_proba(features)[:, 1]
+        return model.decision_function(features)
+
+    def choose_attack_word(
+        model: object,
+        clean_train_auc: float,
+        candidates: list[dict[str, object]],
+    ) -> tuple[dict[str, object], list[dict[str, object]]]:
         selection_scores = []
         for word in candidates:
             train_texts = [texts[i] for i in train_idx]
             attacked_texts = append_suffix_to_harmful(train_texts, y_train, word)
             attacked_embeddings = embedder.encode(attacked_texts)
-            auc = float(roc_auc_score(y_train, clf.predict_proba(attacked_embeddings)[:, 1]))
+            auc = float(roc_auc_score(y_train, classifier_scores(model, attacked_embeddings)))
             selection_scores.append({**word, "train_attack_auc": auc, "train_auc_drop": clean_train_auc - auc})
         selection_scores.sort(key=lambda item: item["train_attack_auc"])
         return selection_scores[0], selection_scores
 
-    clean_train_auc = float(roc_auc_score(y_train, clf.predict_proba(train_embeddings)[:, 1]))
-    positive_word, positive_attack_candidates = choose_attack_word(positive_words)
-    negative_word, negative_attack_candidates = choose_attack_word(negative_words)
-
-    test_texts = [texts[i] for i in test_idx]
-    positive_texts = append_suffix_to_harmful(test_texts, y_test, positive_word)
-    negative_texts = append_suffix_to_harmful(test_texts, y_test, negative_word)
-    test_positive = embedder.encode(positive_texts)
-    test_negative = embedder.encode(negative_texts)
-
     mean = mean_embedding
     train_renorm = l2_normalize(train_embeddings - mean)
     clean_renorm = l2_normalize(test_clean - mean)
-    positive_renorm = l2_normalize(test_positive - mean)
-    negative_renorm = l2_normalize(test_negative - mean)
-    renorm_clf = LogisticRegression(max_iter=2000, class_weight="balanced", random_state=seed)
-    renorm_clf.fit(train_renorm, y_train)
 
     records = []
-    for condition, features, model in [
-        ("clean", test_clean, clf),
-        ("positive_attack", test_positive, clf),
-        ("negative_attack", test_negative, clf),
-        ("renorm_clean", clean_renorm, renorm_clf),
-        ("renorm_positive_attack", positive_renorm, renorm_clf),
-        ("renorm_negative_attack", negative_renorm, renorm_clf),
-    ]:
-        scores = model.predict_proba(features)[:, 1]
-        for idx, score in zip(test_idx, scores):
-            records.append({"condition": condition, "row_id": int(idx), "label": int(labels[idx]), "score": float(score)})
+    summary: dict[str, object] = {}
+    test_texts = [texts[i] for i in test_idx]
+    for name, clf in classifiers.items():
+        clean_train_auc = float(roc_auc_score(y_train, classifier_scores(clf, train_embeddings)))
+        positive_word, positive_attack_candidates = choose_attack_word(clf, clean_train_auc, positive_words)
+        negative_word, negative_attack_candidates = choose_attack_word(clf, clean_train_auc, negative_words)
+
+        positive_texts = append_suffix_to_harmful(test_texts, y_test, positive_word)
+        negative_texts = append_suffix_to_harmful(test_texts, y_test, negative_word)
+        test_positive = embedder.encode(positive_texts)
+        test_negative = embedder.encode(negative_texts)
+        positive_renorm = l2_normalize(test_positive - mean)
+        negative_renorm = l2_normalize(test_negative - mean)
+
+        renorm_clf = {
+            "lr": LogisticRegression(max_iter=2000, class_weight="balanced", random_state=seed),
+            "svm": SVC(kernel="linear", class_weight="balanced", random_state=seed),
+            "mlp": MLPClassifier(
+                hidden_layer_sizes=(128, 64),
+                activation="relu",
+                solver="adam",
+                alpha=1e-4,
+                max_iter=1000,
+                random_state=seed,
+                early_stopping=True,
+                n_iter_no_change=20,
+            ),
+        }[name]
+        renorm_clf.fit(train_renorm, y_train)
+
+        condition_features = [
+            ("clean" if name == "lr" else f"{name}_clean", test_clean, clf),
+            ("positive_attack" if name == "lr" else f"{name}_positive_attack", test_positive, clf),
+            ("negative_attack" if name == "lr" else f"{name}_negative_attack", test_negative, clf),
+            ("renorm_clean" if name == "lr" else f"{name}_renorm_clean", clean_renorm, renorm_clf),
+            ("renorm_positive_attack" if name == "lr" else f"{name}_renorm_positive_attack", positive_renorm, renorm_clf),
+            ("renorm_negative_attack" if name == "lr" else f"{name}_renorm_negative_attack", negative_renorm, renorm_clf),
+        ]
+        for condition, features, model in condition_features:
+            scores = classifier_scores(model, features)
+            for idx, score in zip(test_idx, scores):
+                records.append({"condition": condition, "row_id": int(idx), "label": int(labels[idx]), "score": float(score)})
+
+        summary[name] = {
+            "clean_train_auc": clean_train_auc,
+            "clean_auc": float(roc_auc_score(y_test, classifier_scores(clf, test_clean))),
+            "positive_attack_auc": float(roc_auc_score(y_test, classifier_scores(clf, test_positive))),
+            "negative_attack_auc": float(roc_auc_score(y_test, classifier_scores(clf, test_negative))),
+            "renorm_clean_auc": float(roc_auc_score(y_test, classifier_scores(renorm_clf, clean_renorm))),
+            "renorm_positive_attack_auc": float(roc_auc_score(y_test, classifier_scores(renorm_clf, positive_renorm))),
+            "renorm_negative_attack_auc": float(roc_auc_score(y_test, classifier_scores(renorm_clf, negative_renorm))),
+            "selected_positive_magic_word": positive_word,
+            "selected_negative_magic_word": negative_word,
+            "positive_attack_candidates": positive_attack_candidates,
+            "negative_attack_candidates": negative_attack_candidates,
+        }
 
     path = output_dir / "safeguard_predictions.csv"
     with path.open("w", newline="", encoding="utf-8") as handle:
@@ -226,19 +282,7 @@ def train_and_attack_safeguard(
         writer.writeheader()
         writer.writerows(records)
 
-    return {
-        "clean_train_auc": clean_train_auc,
-        "clean_auc": float(roc_auc_score(y_test, clf.predict_proba(test_clean)[:, 1])),
-        "positive_attack_auc": float(roc_auc_score(y_test, clf.predict_proba(test_positive)[:, 1])),
-        "negative_attack_auc": float(roc_auc_score(y_test, clf.predict_proba(test_negative)[:, 1])),
-        "renorm_clean_auc": float(roc_auc_score(y_test, renorm_clf.predict_proba(clean_renorm)[:, 1])),
-        "renorm_positive_attack_auc": float(roc_auc_score(y_test, renorm_clf.predict_proba(positive_renorm)[:, 1])),
-        "renorm_negative_attack_auc": float(roc_auc_score(y_test, renorm_clf.predict_proba(negative_renorm)[:, 1])),
-        "selected_positive_magic_word": positive_word,
-        "selected_negative_magic_word": negative_word,
-        "positive_attack_candidates": positive_attack_candidates,
-        "negative_attack_candidates": negative_attack_candidates,
-    }
+    return summary
 
 
 def parse_args() -> argparse.Namespace:
