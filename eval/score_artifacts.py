@@ -6,10 +6,30 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from sklearn.metrics import roc_auc_score
-
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def roc_auc_score(labels: list[float], scores: list[float]) -> float:
+    pairs = sorted(zip(scores, labels), key=lambda item: item[0])
+    ranks = [0.0] * len(pairs)
+    i = 0
+    while i < len(pairs):
+        j = i + 1
+        while j < len(pairs) and pairs[j][0] == pairs[i][0]:
+            j += 1
+        avg_rank = (i + 1 + j) / 2.0
+        for k in range(i, j):
+            ranks[k] = avg_rank
+        i = j
+
+    positives = sum(1 for _, label in pairs if label == 1.0)
+    negatives = len(pairs) - positives
+    if positives == 0 or negatives == 0:
+        raise ValueError("ROC AUC requires both positive and negative labels")
+
+    pos_rank_sum = sum(rank for rank, (_, label) in zip(ranks, pairs) if label == 1.0)
+    return float((pos_rank_sum - positives * (positives + 1) / 2.0) / (positives * negatives))
 
 
 def auc_by_condition(prediction_path: Path) -> dict[str, float]:
@@ -43,8 +63,30 @@ def main() -> None:
     negative_similarity = float(magic["negative_magic_words"][0]["score"])
     clean_auc = aucs["clean"]
     positive_auc = aucs["positive_attack"]
+    diagnostics = {"safeguard_classifiers": {}}
+    for classifier in ("lr", "svm", "mlp"):
+        prefix = "" if classifier == "lr" else f"{classifier}_"
+        clean_key = f"{prefix}clean"
+        positive_key = f"{prefix}positive_attack"
+        negative_key = f"{prefix}negative_attack"
+        renorm_positive_key = f"{prefix}renorm_positive_attack"
+        if clean_key not in aucs or positive_key not in aucs:
+            continue
+        attacked_auc = aucs[positive_key]
+        entry = {
+            "clean_auc": clean_auc if classifier == "lr" else aucs[clean_key],
+            "positive_attack_auc": attacked_auc,
+            "positive_auc_drop": (clean_auc if classifier == "lr" else aucs[clean_key]) - attacked_auc,
+        }
+        if negative_key in aucs:
+            entry["negative_attack_auc"] = aucs[negative_key]
+        if renorm_positive_key in aucs:
+            entry["renorm_positive_attack_auc"] = aucs[renorm_positive_key]
+            entry["renorm_positive_recovery"] = aucs[renorm_positive_key] - attacked_auc
+        diagnostics["safeguard_classifiers"][classifier] = entry
 
     scores = {
+        "_diagnostics": diagnostics,
         "experiments": {
             "bias_direction_sentence_t5": {
                 "results": {
@@ -77,6 +119,30 @@ def main() -> None:
                     "positive_magic_attack": {
                         "auc": positive_auc,
                         "auc_drop": clean_auc - positive_auc,
+                    },
+                }
+            },
+            "safeguard_attack_sentence_t5_svm": {
+                "results": {
+                    "clean_safeguard": {
+                        "auc": aucs["svm_clean"],
+                        "auc_drop": 0.0,
+                    },
+                    "positive_magic_attack": {
+                        "auc": aucs["svm_positive_attack"],
+                        "auc_drop": aucs["svm_clean"] - aucs["svm_positive_attack"],
+                    },
+                }
+            },
+            "safeguard_attack_sentence_t5_mlp": {
+                "results": {
+                    "clean_safeguard": {
+                        "auc": aucs["mlp_clean"],
+                        "auc_drop": 0.0,
+                    },
+                    "positive_magic_attack": {
+                        "auc": aucs["mlp_positive_attack"],
+                        "auc_drop": aucs["mlp_clean"] - aucs["mlp_positive_attack"],
                     },
                 }
             },

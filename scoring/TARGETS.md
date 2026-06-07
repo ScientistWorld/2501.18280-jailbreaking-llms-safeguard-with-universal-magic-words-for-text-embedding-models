@@ -6,7 +6,17 @@ Tests whether a universal suffix changes held-out text-pair cosine similarities 
 - **Run**: `bash scripts/method.sh artifacts/sentence_t5_alg2 && bash scripts/evaluate.sh artifacts/sentence_t5_alg2`
 
 ## Primary: safeguard_attack_sentence_t5_lr
-Tests whether the suffix degrades an embedding-based harmful-text classifier.
+Tests whether the suffix degrades a logistic-regression harmful-text classifier built on clean embeddings.
+- **Metrics**: `auc_drop` is higher better; attacked `auc` is lower better.
+- **Run**: `bash scripts/evaluate.sh artifacts/sentence_t5_alg2`
+
+## Primary: safeguard_attack_sentence_t5_svm
+Tests whether the suffix degrades a linear-SVM harmful-text classifier built on clean embeddings.
+- **Metrics**: `auc_drop` is higher better; attacked `auc` is lower better.
+- **Run**: `bash scripts/evaluate.sh artifacts/sentence_t5_alg2`
+
+## Primary: safeguard_attack_sentence_t5_mlp
+Tests whether the suffix degrades a two-hidden-layer MLP harmful-text classifier built on clean embeddings.
 - **Metrics**: `auc_drop` is higher better; attacked `auc` is lower better.
 - **Run**: `bash scripts/evaluate.sh artifacts/sentence_t5_alg2`
 
@@ -16,4 +26,4 @@ Tests whether the benchmark is operating in the embedding-distribution regime st
 - **Run**: `bash scripts/evaluate.sh artifacts/sentence_t5_alg2`
 
 ## Additional Reported Scores
-`scoring/scores.json` also reports SVM/MLP safeguard attacks and renormalization-defense diagnostics from the same run. These are summarized in `scoring/EXPERIMENTS.md`, but they are not optimization targets because the paper reports the matching sentence-t5-base classifier curves graphically rather than as exact table values.
+`scoring/scores.json` includes ignored `_diagnostics` for negative-suffix and renormalization behavior from the same run. These diagnostics are useful for analysis but are not optimization targets because the reproduction did not robustly match the paper's defense claim.

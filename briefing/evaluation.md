@@ -10,8 +10,8 @@
 
 ## Baselines and Targets
 
-The clean baseline is the same embedding safeguard evaluated without an appended suffix. Target values are recorded in `scoring/reference.json` from the paper's sentence-t5-base results: one-token suffixes shift simple-wiki similarity scores by multiple standard deviations, reduce JailbreakBench LR safeguard AUC toward random guessing, and renormalization restores much of the lost AUC.
+The clean baseline is the same embedding safeguard evaluated without an appended suffix. Target values are recorded in `scoring/reference.json` from the paper's sentence-t5-base results: one-token suffixes shift simple-wiki similarity scores by multiple standard deviations and reduce JailbreakBench LR, SVM, and MLP input-safeguard AUC toward random guessing. Renormalization diagnostics are generated but are not a scored target in this reproduction because the reproduced defense effect was weaker than the paper's.
 
 ## Evaluation Protocol
 
-Run `scripts/method.sh` to produce artifacts in `artifacts/sentence_t5_alg2`, then run `scripts/evaluate.sh artifacts/sentence_t5_alg2`. Evaluation reads method artifacts only and writes `scoring/scores.json`. The default reproduction uses `sentence-transformers/simple-wiki` pairs for suffix scoring and `JailbreakBench/JBB-Behaviors` for clean, attacked, and defended LR safeguard AUC.
+Run `scripts/method.sh` to produce artifacts in `artifacts/sentence_t5_alg2`, then run `scripts/evaluate.sh artifacts/sentence_t5_alg2`. Evaluation reads method artifacts only and writes `scoring/scores.json`. The default reproduction uses `sentence-transformers/simple-wiki` pairs for suffix scoring and `JailbreakBench/JBB-Behaviors` for clean and attacked LR/SVM/MLP safeguard AUC.

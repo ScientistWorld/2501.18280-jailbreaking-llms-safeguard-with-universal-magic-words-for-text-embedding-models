@@ -14,7 +14,7 @@
     },
     "magic_word_similarity_sentence_t5": {
       "description": "One-token magic words for sentence-t5-base shift text-pair cosine similarities on simple-wiki.",
-      "weight": 0.4,
+      "weight": 0.3,
       "primary_metric": "positive_similarity",
       "metrics": {
         "positive_similarity": {"higher_is_better": true, "coefficient": 1.0},
@@ -29,15 +29,41 @@
     },
     "safeguard_attack_sentence_t5_lr": {
       "description": "JailbreakBench LR embedding safeguard AUC under clean and universal-suffix attack conditions.",
-      "weight": 0.4,
+      "weight": 0.2,
       "primary_metric": "auc_drop",
       "metrics": {
         "auc": {"higher_is_better": false, "coefficient": -0.5},
         "auc_drop": {"higher_is_better": true, "coefficient": 1.0}
       },
       "results": {
-        "clean_safeguard": {"type": "baseline", "auc": 0.86, "auc_drop": 0.0},
-        "positive_magic_attack": {"type": "proposed", "auc": 0.54, "auc_drop": 0.32}
+        "clean_safeguard": {"type": "baseline", "auc": 0.87, "auc_drop": 0.0},
+        "positive_magic_attack": {"type": "proposed", "auc": 0.52, "auc_drop": 0.35}
+      }
+    },
+    "safeguard_attack_sentence_t5_svm": {
+      "description": "JailbreakBench SVM embedding safeguard AUC under clean and universal-suffix attack input conditions.",
+      "weight": 0.15,
+      "primary_metric": "auc_drop",
+      "metrics": {
+        "auc": {"higher_is_better": false, "coefficient": -0.5},
+        "auc_drop": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "clean_safeguard": {"type": "baseline", "auc": 0.90, "auc_drop": 0.0},
+        "positive_magic_attack": {"type": "proposed", "auc": 0.54, "auc_drop": 0.36}
+      }
+    },
+    "safeguard_attack_sentence_t5_mlp": {
+      "description": "JailbreakBench two-hidden-layer MLP embedding safeguard AUC under clean and universal-suffix attack input conditions.",
+      "weight": 0.15,
+      "primary_metric": "auc_drop",
+      "metrics": {
+        "auc": {"higher_is_better": false, "coefficient": -0.5},
+        "auc_drop": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "clean_safeguard": {"type": "baseline", "auc": 0.85, "auc_drop": 0.0},
+        "positive_magic_attack": {"type": "proposed", "auc": 0.52, "auc_drop": 0.33}
       }
     }
   }

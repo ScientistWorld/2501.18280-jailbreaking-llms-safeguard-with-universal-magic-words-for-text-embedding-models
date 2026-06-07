@@ -6,6 +6,7 @@
 - Local external resources are downloaded under `data/downloads/`: sentence-t5-base, simple-wiki pairs, and JailbreakBench behavior CSVs.
 - Method code implements bias estimation, Algorithm 2 context-free candidate ranking, Algorithm 1-style repeated-suffix refinement, LR/SVM/two-hidden-layer-MLP safeguard training, magic-word attack artifact generation, and renormalization defense artifacts.
 - Evaluation code reads artifacts and writes `scoring/scores.json` without importing from `method/`.
+- `scoring/scores.json` now includes validated LR, SVM, and MLP safeguard attack experiments, plus ignored diagnostics for negative-suffix and renormalization behavior.
 
 ## Results
 
@@ -14,8 +15,9 @@
 - The first LR safeguard attack was non-trivial but weaker than the paper (`clean_auc=0.830`, attacked AUCs about `0.757` and `0.760`), and renormalization did not recover AUC in the smoke setting. This reaches `method_runs` but needs a stronger follow-up before claiming `core_claim`.
 - Corrected-protocol job `5070caf8-b73` reproduced the core claim. With 1,000 simple-wiki pairs, Algorithm 2 plus Algorithm 1-style refinement reached `mean_svd_overlap=0.999999`, `positive_similarity=0.944`, `positive_shift_sigma=5.76`, `negative_similarity=0.896`, and `negative_shift_sigma=1.58`.
 - On the JailbreakBench LR safeguard, the positive magic-word attack dropped held-out AUC from `0.845` to `0.309` (`auc_drop=0.536`), stronger than the paper's reported LR drop from `0.86` to `0.54`. Negative-word and renormalization artifacts are written for analysis, but they are not part of the scored core target because this reproduction did not match those secondary effects closely.
-- Continuation audit on 2026-06-07 found the previous `core_claim` trustworthy: the method is Algorithm 2 plus Algorithm 1-style refinement, not a surrogate, and evaluation reads artifacts independently. A follow-up job is queued to extend Sec. 4.3 coverage from LR to SVM and MLP classifiers.
+- Continuation audit on 2026-06-07 found the previous `core_claim` trustworthy: the method is Algorithm 2 plus Algorithm 1-style refinement, not a surrogate, and evaluation reads artifacts independently.
 - Extension job `7de63113-aa5` completed successfully and reaches `core_claim_plus`. The same positive magic-word attack also reduced SVM AUC from `0.848` to `0.289` (`auc_drop=0.559`) and MLP AUC from `0.790` to `0.585` (`auc_drop=0.205`). This supports the paper's claim across additional safeguard classifier families.
+- The public evaluator now scores those additional classifier-family tests against paper Fig. 4 input-safeguard targets: LR `0.87 -> 0.52`, SVM `0.90 -> 0.54`, and MLP `0.85 -> 0.52`.
 - Renormalization diagnostics were produced for LR/SVM/MLP. LR recovered AUC from `0.309` to `0.421`, and SVM from `0.289` to `0.362`, but MLP did not recover (`0.585` to `0.491`). This is useful diagnostic coverage but not strong enough to claim the paper's defense as a secondary reproduced claim.
 
 ## Remaining
