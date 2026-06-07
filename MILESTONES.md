@@ -17,4 +17,4 @@
 - Re-ran `python validate.py --compare`; scoring and structure checks passed on existing completed job artifacts.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Higher milestones would require reproducing secondary claims such as output safeguards, transfer to larger embedding models, gradient-based multi-token search, or a stronger renormalization defense match.
+- Completed at milestone `core_claim_plus`.
