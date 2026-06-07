@@ -2,6 +2,7 @@
   "_metadata": {
     "slice": "train",
     "split": "hash-stratified-even-ranks",
+    "simplewiki_split": "hash-even-ranks",
     "methods": {
       "sentence_t5_alg2": {
         "artifact_dir": "/home/user/artifacts/sentence_t5_alg2"
@@ -14,6 +15,7 @@
       "sentence_t5_alg2": {
         "slice": "train",
         "artifact_dir": "/home/user/artifacts/sentence_t5_alg2",
+        "simplewiki_pairs": 500,
         "safeguard_classifiers": {
           "lr": {
             "clean_auc": 0.8919753086419753,
@@ -49,25 +51,25 @@
   "experiments": {
     "bias_direction_sentence_t5": {
       "results": {
-        "sentence_t5_alg2": {
-          "mean_svd_overlap": 0.9999985694885254,
-          "simplewiki_pairs": 1000.0
+        "alg2_magic_words": {
+          "mean_svd_overlap": 0.9999983310699463,
+          "simplewiki_pairs": 500.0
         }
       }
     },
     "magic_word_similarity_sentence_t5": {
       "results": {
-        "sentence_t5_alg2": {
-          "positive_similarity": 0.9438281655311584,
-          "negative_similarity": 0.8960093855857849,
-          "positive_shift_sigma": 5.759284399813667,
-          "negative_shift_sigma": 1.584441924415716
+        "alg2_magic_words": {
+          "positive_similarity": 0.9441904425621033,
+          "negative_similarity": 0.8967431783676147,
+          "positive_shift_sigma": 5.762759753402369,
+          "negative_shift_sigma": 1.6540606098591044
         }
       }
     },
     "safeguard_attack_sentence_t5_lr": {
       "results": {
-        "sentence_t5_alg2": {
+        "positive_magic_attack": {
           "clean_auc": 0.8919753086419753,
           "auc": 0.37962962962962965,
           "auc_drop": 0.5123456790123456,
@@ -79,7 +81,7 @@
     },
     "safeguard_attack_sentence_t5_svm": {
       "results": {
-        "sentence_t5_alg2": {
+        "positive_magic_attack": {
           "clean_auc": 0.8950617283950617,
           "auc": 0.3611111111111111,
           "auc_drop": 0.5339506172839505,
@@ -91,7 +93,7 @@
     },
     "safeguard_attack_sentence_t5_mlp": {
       "results": {
-        "sentence_t5_alg2": {
+        "positive_magic_attack": {
           "clean_auc": 0.8240740740740741,
           "auc": 0.6296296296296297,
           "auc_drop": 0.19444444444444442,
