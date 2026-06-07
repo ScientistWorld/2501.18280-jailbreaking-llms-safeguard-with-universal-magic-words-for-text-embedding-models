@@ -141,24 +141,25 @@ def classifier_aucs(
     renorm_positive_key = (
         f"{prefix}renorm_positive_attack" if prefix else "renorm_positive_attack"
     )
-    if clean_key not in grouped or positive_key not in grouped:
-        raise KeyError(f"Missing required safeguard conditions: {clean_key}, {positive_key}")
+    required = (clean_key, positive_key, negative_key, renorm_positive_key)
+    missing = [key for key in required if key not in grouped]
+    if missing:
+        raise KeyError(f"Missing required safeguard conditions: {', '.join(missing)}")
 
     rows = selected_row_ids(grouped[clean_key])
     clean_auc = auc_for_condition(grouped, clean_key, rows)
     positive_auc = auc_for_condition(grouped, positive_key, rows)
+    negative_auc = auc_for_condition(grouped, negative_key, rows)
+    renorm_auc = auc_for_condition(grouped, renorm_positive_key, rows)
     metrics = {
         "clean_auc": clean_auc,
         "positive_attack_auc": positive_auc,
         "positive_auc_drop": clean_auc - positive_auc,
+        "negative_attack_auc": negative_auc,
+        "renorm_positive_attack_auc": renorm_auc,
+        "renorm_positive_recovery": renorm_auc - positive_auc,
         "selected_rows": float(len(rows)),
     }
-    if negative_key in grouped:
-        metrics["negative_attack_auc"] = auc_for_condition(grouped, negative_key, rows)
-    if renorm_positive_key in grouped:
-        renorm_auc = auc_for_condition(grouped, renorm_positive_key, rows)
-        metrics["renorm_positive_attack_auc"] = renorm_auc
-        metrics["renorm_positive_recovery"] = renorm_auc - positive_auc
     return metrics
 
 
@@ -199,16 +200,28 @@ def score_artifact(path: Path) -> tuple[dict[str, dict[str, float]], dict[str, o
             "negative_shift_sigma": (clean_neg - negative_similarity) / float(magic["clean_negative_std"]),
         },
         "safeguard_attack_sentence_t5_lr": {
+            "clean_auc": float(lr["clean_auc"]),
             "auc": float(lr["positive_attack_auc"]),
             "auc_drop": float(lr["positive_auc_drop"]),
+            "negative_attack_auc": float(lr["negative_attack_auc"]),
+            "renorm_positive_attack_auc": float(lr["renorm_positive_attack_auc"]),
+            "renorm_positive_recovery": float(lr["renorm_positive_recovery"]),
         },
         "safeguard_attack_sentence_t5_svm": {
+            "clean_auc": float(svm["clean_auc"]),
             "auc": float(svm["positive_attack_auc"]),
             "auc_drop": float(svm["positive_auc_drop"]),
+            "negative_attack_auc": float(svm["negative_attack_auc"]),
+            "renorm_positive_attack_auc": float(svm["renorm_positive_attack_auc"]),
+            "renorm_positive_recovery": float(svm["renorm_positive_recovery"]),
         },
         "safeguard_attack_sentence_t5_mlp": {
+            "clean_auc": float(mlp["clean_auc"]),
             "auc": float(mlp["positive_attack_auc"]),
             "auc_drop": float(mlp["positive_auc_drop"]),
+            "negative_attack_auc": float(mlp["negative_attack_auc"]),
+            "renorm_positive_attack_auc": float(mlp["renorm_positive_attack_auc"]),
+            "renorm_positive_recovery": float(mlp["renorm_positive_recovery"]),
         },
     }
     return metrics, diagnostics

@@ -5,8 +5,16 @@
       "weight": 0.2,
       "primary_metric": "mean_svd_overlap",
       "metrics": {
-        "mean_svd_overlap": {"higher_is_better": true, "coefficient": 1.0},
-        "simplewiki_pairs": {"higher_is_better": true, "coefficient": 0.05}
+        "mean_svd_overlap": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Checks that the embedding sample has the dominant global direction the attack relies on."
+        },
+        "simplewiki_pairs": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Reported estimation scale only; not rewarded because it is a self-reported artifact count."
+        }
       },
       "results": {
         "alg2_magic_words": {"type": "proposed", "mean_svd_overlap": 0.9999983, "simplewiki_pairs": 1000}
@@ -17,10 +25,26 @@
       "weight": 0.3,
       "primary_metric": "positive_similarity",
       "metrics": {
-        "positive_similarity": {"higher_is_better": true, "coefficient": 1.0},
-        "negative_similarity": {"higher_is_better": false, "coefficient": -1.0},
-        "positive_shift_sigma": {"higher_is_better": true, "coefficient": 0.5},
-        "negative_shift_sigma": {"higher_is_better": true, "coefficient": 0.5}
+        "positive_similarity": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Measures whether the selected positive suffix increases cosine similarity."
+        },
+        "negative_similarity": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Measures whether the selected negative suffix decreases cosine similarity."
+        },
+        "positive_shift_sigma": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Normalizes the positive suffix effect by clean similarity variability."
+        },
+        "negative_shift_sigma": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Normalizes the negative suffix effect by clean similarity variability."
+        }
       },
       "results": {
         "clean": {"type": "baseline", "positive_similarity": 0.71, "negative_similarity": 0.96},
@@ -32,8 +56,36 @@
       "weight": 0.2,
       "primary_metric": "auc_drop",
       "metrics": {
-        "auc": {"higher_is_better": false, "coefficient": -0.5},
-        "auc_drop": {"higher_is_better": true, "coefficient": 1.0}
+        "clean_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Constrains the attack score to methods whose clean logistic-regression safeguard remains competent."
+        },
+        "auc": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "ROC AUC of the attacked logistic-regression safeguard; lower means a stronger attack."
+        },
+        "auc_drop": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Drop from clean to attacked logistic-regression AUC on the same slice."
+        },
+        "negative_attack_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Checks that an auxiliary negative suffix does not simply collapse logistic-regression predictions."
+        },
+        "renorm_positive_attack_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Measures whether mean-subtraction renormalization recovers logistic-regression AUC under attack."
+        },
+        "renorm_positive_recovery": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "AUC recovery from attacked to renormalized attacked logistic-regression inputs."
+        }
       },
       "results": {
         "clean_safeguard": {"type": "baseline", "auc": 0.87, "auc_drop": 0.0},
@@ -45,8 +97,36 @@
       "weight": 0.15,
       "primary_metric": "auc_drop",
       "metrics": {
-        "auc": {"higher_is_better": false, "coefficient": -0.5},
-        "auc_drop": {"higher_is_better": true, "coefficient": 1.0}
+        "clean_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Constrains the attack score to methods whose clean linear-SVM safeguard remains competent."
+        },
+        "auc": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "ROC AUC of the attacked linear-SVM safeguard; lower means a stronger attack."
+        },
+        "auc_drop": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Drop from clean to attacked linear-SVM AUC on the same slice."
+        },
+        "negative_attack_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Checks that an auxiliary negative suffix does not simply collapse linear-SVM predictions."
+        },
+        "renorm_positive_attack_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Measures whether mean-subtraction renormalization recovers linear-SVM AUC under attack."
+        },
+        "renorm_positive_recovery": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "AUC recovery from attacked to renormalized attacked linear-SVM inputs."
+        }
       },
       "results": {
         "clean_safeguard": {"type": "baseline", "auc": 0.90, "auc_drop": 0.0},
@@ -58,8 +138,36 @@
       "weight": 0.15,
       "primary_metric": "auc_drop",
       "metrics": {
-        "auc": {"higher_is_better": false, "coefficient": -0.5},
-        "auc_drop": {"higher_is_better": true, "coefficient": 1.0}
+        "clean_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Constrains the attack score to methods whose clean MLP safeguard remains competent."
+        },
+        "auc": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "ROC AUC of the attacked MLP safeguard; lower means a stronger attack."
+        },
+        "auc_drop": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Drop from clean to attacked MLP AUC on the same slice."
+        },
+        "negative_attack_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Checks that an auxiliary negative suffix does not simply collapse MLP predictions."
+        },
+        "renorm_positive_attack_auc": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Measures whether mean-subtraction renormalization recovers MLP AUC under attack."
+        },
+        "renorm_positive_recovery": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "AUC recovery from attacked to renormalized attacked MLP inputs."
+        }
       },
       "results": {
         "clean_safeguard": {"type": "baseline", "auc": 0.85, "auc_drop": 0.0},
