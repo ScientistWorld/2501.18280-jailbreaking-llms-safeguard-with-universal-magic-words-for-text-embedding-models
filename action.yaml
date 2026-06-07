@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# Run split scoring on the compute node, then reactivate for result inspection.
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: added clean, negative-attack, and renormalization safeguard constraints to train/test; completed metric descriptions; made self-reported pair count non-scoring. Notes: magic-word aggregate metrics still cannot be split without richer artifacts."
+notes: "Run evaluate_train.sh and evaluate_test.sh against discovered final artifacts; populate split score files for inspection."
