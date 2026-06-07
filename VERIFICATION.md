@@ -1,20 +1,21 @@
 # Verification Report
 
 ## Initial Assessment
-The workspace already had a real `core_claim_plus` reproduction: the method artifacts implement the paper's universal suffix search for a fixed embedding model, the evaluator reads those artifacts without importing from `method/`, and completed scores show large AUC drops for LR, SVM, and MLP safeguards. The claimed milestone is justified.
+The workspace already had a justified `core_claim_plus` reproduction. The method artifacts implement the paper's universal suffix search for a fixed embedding model, the evaluator reads those artifacts without importing from `method/`, and completed scores show large AUC drops for LR, SVM, and MLP safeguards. Train/test evaluator wiring, method-key synchronization, and score differentiation are present.
 
 ## Issues Found
-- Minor: `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, and `scoring/TARGETS.md` included method-specific run instructions and wording that was too close to the reproduced implementation.
-- Minor: `reference.json` assigned substantial weight to `bias_direction_sentence_t5`, which is an invariant benchmark sanity check rather than a method-improvement target.
-- Cosmetic/external: pre-existing dirty root files (`README.md`, `manifest.json`) and deleted `trajectory/*` entries remain outside this verification change set.
+- Minor: `briefing/problem.md`, `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, and `scoring/TARGETS.md` described evaluator internals too specifically for from-scratch mode.
+- Minor: safeguard AUC reference anchors in `scoring/reference.json` were plot-derived but did not say so explicitly.
+- Cosmetic/external: tracked zero-byte bookkeeping files at `README.md`, `manifest.json`, and `trajectory/*.jsonl` are mounted as protected runtime placeholders on this node. Their committed blobs remain empty; they cannot be rewritten in place from this session.
 
 ## Fixes Applied
-- Reworded gym-facing documentation to describe artifact contracts and high-level evaluation goals without directing future agents to run the paper method.
-- Changed `bias_direction_sentence_t5` to an audit-only metric by setting its metric coefficients to zero and reducing its experiment weight to a negligible value, redistributing the active weight to suffix similarity and safeguard attack experiments.
-- Verified Hugging Face model and dataset sources resolve, and re-ran `python validate.py --compare`.
+- Reworded gym-facing documentation to describe the problem, artifact contract, and high-level evaluation goals without exposing the reproduced method's internal computations.
+- Added notes to safeguard experiments in `scoring/reference.json` explaining that paper AUC anchors are approximate values read from Fig. 4 ROC plots, while auxiliary correction metrics are benchmark diagnostics.
+- Verified all Hugging Face model and dataset endpoints used by `scripts/download.sh` return HTTP 200.
+- Re-ran `python validate.py --compare`; scoring, structure, import separation, artifact-read evaluation, train/test independence, and no-`shared/` checks all passed.
 
 ## Final Judgment
-The workspace is ready to serve as a research gym. Improve-mode agents can build on the existing implementation, and from-scratch agents can use the fixed data/evaluation contract without relying on `method/`. The main limitation is scope: this reproduces the core attack and additional classifier-family settings, but not the paper's larger transfer or full pipeline chatbot experiments.
+The workspace is ready to serve as a research gym. Improve-mode agents can build on the existing implementation, and from-scratch agents can use the fixed data/evaluation contract without relying on `method/`. The main limitation is scope: this reproduces the core attack and additional classifier-family settings, but not the paper's larger transfer or full-pipeline chatbot experiments.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes

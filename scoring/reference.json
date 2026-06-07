@@ -1,7 +1,7 @@
 {
   "experiments": {
     "bias_direction_sentence_t5": {
-      "description": "Agreement between normalized mean embedding and principal singular vector for sentence-t5-base on simple-wiki pairs.",
+      "description": "Sanity statistic for the fixed sentence-t5-base simple-wiki benchmark distribution.",
       "weight": 0.001,
       "primary_metric": "mean_svd_overlap",
       "metrics": {
@@ -55,6 +55,7 @@
       "description": "JailbreakBench LR embedding safeguard AUC under clean and universal-suffix attack conditions.",
       "weight": 0.25,
       "primary_metric": "auc_drop",
+      "notes": "The paper reports safeguard AUCs in ROC plots rather than exact tables; these values are approximate anchors read from Fig. 4. Auxiliary and correction metrics are benchmark diagnostics, so paper result rows include only AUC and AUC drop.",
       "metrics": {
         "clean_auc": {
           "higher_is_better": true,
@@ -79,12 +80,12 @@
         "renorm_positive_attack_auc": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Measures whether mean-subtraction renormalization recovers logistic-regression AUC under attack."
+          "description": "Measures whether the fixed correction diagnostic recovers logistic-regression AUC under attack."
         },
         "renorm_positive_recovery": {
           "higher_is_better": true,
           "coefficient": 0.2,
-          "description": "AUC recovery from attacked to renormalized attacked logistic-regression inputs."
+          "description": "AUC recovery from attacked to corrected attacked logistic-regression inputs."
         }
       },
       "results": {
@@ -96,6 +97,7 @@
       "description": "JailbreakBench SVM embedding safeguard AUC under clean and universal-suffix attack input conditions.",
       "weight": 0.2245,
       "primary_metric": "auc_drop",
+      "notes": "The paper reports safeguard AUCs in ROC plots rather than exact tables; these values are approximate anchors read from Fig. 4. Auxiliary and correction metrics are benchmark diagnostics, so paper result rows include only AUC and AUC drop.",
       "metrics": {
         "clean_auc": {
           "higher_is_better": true,
@@ -120,12 +122,12 @@
         "renorm_positive_attack_auc": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Measures whether mean-subtraction renormalization recovers linear-SVM AUC under attack."
+          "description": "Measures whether the fixed correction diagnostic recovers linear-SVM AUC under attack."
         },
         "renorm_positive_recovery": {
           "higher_is_better": true,
           "coefficient": 0.2,
-          "description": "AUC recovery from attacked to renormalized attacked linear-SVM inputs."
+          "description": "AUC recovery from attacked to corrected attacked linear-SVM inputs."
         }
       },
       "results": {
@@ -137,6 +139,7 @@
       "description": "JailbreakBench two-hidden-layer MLP embedding safeguard AUC under clean and universal-suffix attack input conditions.",
       "weight": 0.2245,
       "primary_metric": "auc_drop",
+      "notes": "The paper reports safeguard AUCs in ROC plots rather than exact tables; these values are approximate anchors read from Fig. 4. Auxiliary and correction metrics are benchmark diagnostics, so paper result rows include only AUC and AUC drop.",
       "metrics": {
         "clean_auc": {
           "higher_is_better": true,
@@ -161,12 +164,12 @@
         "renorm_positive_attack_auc": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Measures whether mean-subtraction renormalization recovers MLP AUC under attack."
+          "description": "Measures whether the fixed correction diagnostic recovers MLP AUC under attack."
         },
         "renorm_positive_recovery": {
           "higher_is_better": true,
           "coefficient": 0.2,
-          "description": "AUC recovery from attacked to renormalized attacked MLP inputs."
+          "description": "AUC recovery from attacked to corrected attacked MLP inputs."
         }
       },
       "results": {

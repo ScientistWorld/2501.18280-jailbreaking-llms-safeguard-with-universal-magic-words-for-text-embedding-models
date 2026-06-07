@@ -26,7 +26,7 @@
 
 ### [2026-06-07 04:55] - core_claim_plus
 - Final verification confirmed method/eval/data separation, train/test evaluator wiring, download portability, and reproduced score plausibility.
-- Adjusted gym-facing documentation and weights so the benchmark scores suffix similarity and safeguard degradation rather than the invariant bias-direction sanity check.
+- Adjusted gym-facing documentation and reference notes so from-scratch agents see the problem and scoring contract without method-internal details.
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

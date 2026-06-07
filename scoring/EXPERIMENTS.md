@@ -1,7 +1,7 @@
 # Experiment Overview
 
 ## bias_direction_sentence_t5
-Reports whether the sampled embedding distribution has a dominant global direction. This is a sanity check for the benchmark condition and is not weighted as an optimization target.
+Reports whether the fixed benchmark sample is in the intended embedding-distribution regime. This is a sanity check for the benchmark condition and is not weighted as an optimization target.
 
 ## magic_word_similarity_sentence_t5
 Measures whether a single universal suffix can alter cosine similarities on text pairs that were not individually optimized. This is the direct embedding-space attack target.
