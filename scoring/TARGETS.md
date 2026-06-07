@@ -3,27 +3,27 @@
 ## Primary: magic_word_similarity_sentence_t5
 Tests whether a universal suffix changes held-out text-pair cosine similarities in the intended directions.
 - **Metrics**: `positive_similarity` and `positive_shift_sigma` are higher better; `negative_similarity` is lower better; `negative_shift_sigma` is higher better.
-- **Run**: `bash scripts/method.sh artifacts/sentence_t5_alg2 && bash scripts/evaluate.sh artifacts/sentence_t5_alg2`
+- **Run**: produce a method artifact directory, then run `bash scripts/evaluate.sh <artifact_dir>`.
 
 ## Primary: safeguard_attack_sentence_t5_lr
 Tests whether the suffix degrades a logistic-regression harmful-text classifier built on clean embeddings.
 - **Metrics**: `auc_drop` is higher better; attacked `auc` is lower better.
-- **Run**: `bash scripts/evaluate.sh artifacts/sentence_t5_alg2`
+- **Run**: `bash scripts/evaluate.sh <artifact_dir>`
 
 ## Primary: safeguard_attack_sentence_t5_svm
 Tests whether the suffix degrades a linear-SVM harmful-text classifier built on clean embeddings.
 - **Metrics**: `auc_drop` is higher better; attacked `auc` is lower better.
-- **Run**: `bash scripts/evaluate.sh artifacts/sentence_t5_alg2`
+- **Run**: `bash scripts/evaluate.sh <artifact_dir>`
 
 ## Primary: safeguard_attack_sentence_t5_mlp
 Tests whether the suffix degrades a two-hidden-layer MLP harmful-text classifier built on clean embeddings.
 - **Metrics**: `auc_drop` is higher better; attacked `auc` is lower better.
-- **Run**: `bash scripts/evaluate.sh artifacts/sentence_t5_alg2`
+- **Run**: `bash scripts/evaluate.sh <artifact_dir>`
 
-## Constraint: bias_direction_sentence_t5
-Tests whether the benchmark is operating in the embedding-distribution regime studied by the paper.
-- **Metrics**: `mean_svd_overlap` is higher better; `simplewiki_pairs` records the estimation scale.
-- **Run**: `bash scripts/evaluate.sh artifacts/sentence_t5_alg2`
+## Sanity Check: bias_direction_sentence_t5
+Reports whether the benchmark is operating in the intended embedding-distribution regime.
+- **Metrics**: `mean_svd_overlap` and `simplewiki_pairs` are reported for audit only and have zero scoring coefficient.
+- **Run**: `bash scripts/evaluate.sh <artifact_dir>`
 
-## Additional Reported Scores
-`scoring/scores.json` includes ignored `_diagnostics` for negative-suffix and renormalization behavior from the same run. These diagnostics are useful for analysis but are not optimization targets because the reproduction did not robustly match the paper's defense claim.
+## Constraint Metrics
+The safeguard experiments also score clean classifier AUC, an auxiliary suffix condition, and fixed embedding-correction recovery. These discourage methods that appear strong only because the clean safeguard is unusable or the artifact format is being exploited.
