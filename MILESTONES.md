@@ -23,4 +23,4 @@
 - Ran `python validate.py --compare`; all checks passed.
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
