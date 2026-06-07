@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Rerun split scoring after fixing SimpleWiki train/test metric recomputation and reference result aliases."
+notes: "Hash split over SimpleWiki pairs and safeguard rows; 24 train metrics, 24 test metrics; primary gaps: magic positive_similarity -0.00019 test-train, LR/SVM/MLP auc_drop +0.055/+0.054/+0.017; caveat: bias overlap remains near-ceiling as a regime check."
