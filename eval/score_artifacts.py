@@ -113,36 +113,60 @@ def main() -> None:
             "safeguard_attack_sentence_t5_lr": {
                 "results": {
                     "clean_safeguard": {
+                        "clean_auc": diagnostics["safeguard_classifiers"]["lr"]["clean_auc"],
                         "auc": clean_auc,
                         "auc_drop": 0.0,
+                        "negative_attack_auc": diagnostics["safeguard_classifiers"]["lr"].get("negative_attack_auc"),
+                        "renorm_positive_attack_auc": diagnostics["safeguard_classifiers"]["lr"].get("renorm_positive_attack_auc"),
+                        "renorm_positive_recovery": diagnostics["safeguard_classifiers"]["lr"].get("renorm_positive_recovery"),
                     },
                     "positive_magic_attack": {
+                        "clean_auc": diagnostics["safeguard_classifiers"]["lr"]["clean_auc"],
                         "auc": positive_auc,
                         "auc_drop": clean_auc - positive_auc,
+                        "negative_attack_auc": diagnostics["safeguard_classifiers"]["lr"].get("negative_attack_auc"),
+                        "renorm_positive_attack_auc": diagnostics["safeguard_classifiers"]["lr"].get("renorm_positive_attack_auc"),
+                        "renorm_positive_recovery": diagnostics["safeguard_classifiers"]["lr"].get("renorm_positive_recovery"),
                     },
                 }
             },
             "safeguard_attack_sentence_t5_svm": {
                 "results": {
                     "clean_safeguard": {
+                        "clean_auc": diagnostics["safeguard_classifiers"]["svm"]["clean_auc"],
                         "auc": aucs["svm_clean"],
                         "auc_drop": 0.0,
+                        "negative_attack_auc": diagnostics["safeguard_classifiers"]["svm"].get("negative_attack_auc"),
+                        "renorm_positive_attack_auc": diagnostics["safeguard_classifiers"]["svm"].get("renorm_positive_attack_auc"),
+                        "renorm_positive_recovery": diagnostics["safeguard_classifiers"]["svm"].get("renorm_positive_recovery"),
                     },
                     "positive_magic_attack": {
+                        "clean_auc": diagnostics["safeguard_classifiers"]["svm"]["clean_auc"],
                         "auc": aucs["svm_positive_attack"],
                         "auc_drop": aucs["svm_clean"] - aucs["svm_positive_attack"],
+                        "negative_attack_auc": diagnostics["safeguard_classifiers"]["svm"].get("negative_attack_auc"),
+                        "renorm_positive_attack_auc": diagnostics["safeguard_classifiers"]["svm"].get("renorm_positive_attack_auc"),
+                        "renorm_positive_recovery": diagnostics["safeguard_classifiers"]["svm"].get("renorm_positive_recovery"),
                     },
                 }
             },
             "safeguard_attack_sentence_t5_mlp": {
                 "results": {
                     "clean_safeguard": {
+                        "clean_auc": diagnostics["safeguard_classifiers"]["mlp"]["clean_auc"],
                         "auc": aucs["mlp_clean"],
                         "auc_drop": 0.0,
+                        "negative_attack_auc": diagnostics["safeguard_classifiers"]["mlp"].get("negative_attack_auc"),
+                        "renorm_positive_attack_auc": diagnostics["safeguard_classifiers"]["mlp"].get("renorm_positive_attack_auc"),
+                        "renorm_positive_recovery": diagnostics["safeguard_classifiers"]["mlp"].get("renorm_positive_recovery"),
                     },
                     "positive_magic_attack": {
+                        "clean_auc": diagnostics["safeguard_classifiers"]["mlp"]["clean_auc"],
                         "auc": aucs["mlp_positive_attack"],
                         "auc_drop": aucs["mlp_clean"] - aucs["mlp_positive_attack"],
+                        "negative_attack_auc": diagnostics["safeguard_classifiers"]["mlp"].get("negative_attack_auc"),
+                        "renorm_positive_attack_auc": diagnostics["safeguard_classifiers"]["mlp"].get("renorm_positive_attack_auc"),
+                        "renorm_positive_recovery": diagnostics["safeguard_classifiers"]["mlp"].get("renorm_positive_recovery"),
                     },
                 }
             },

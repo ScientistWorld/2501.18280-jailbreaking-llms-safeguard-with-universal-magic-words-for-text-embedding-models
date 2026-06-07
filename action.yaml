@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packaging audit: made download.sh use executable huggingface-cli fetches and verified required public HF artifacts resolve."
+notes: "Core claim plus is complete. Final packaging audit put declared safeguard constraint diagnostics directly in scores.json and validate.py --compare passes."

@@ -16,5 +16,9 @@
 - Continuation audit verified that the implementation is the paper's embedding-bias magic-word algorithm rather than a surrogate.
 - Re-ran `python validate.py --compare`; scoring and structure checks passed on existing completed job artifacts.
 
+### [2026-06-07 04:20] - core_claim_plus
+- Patched the public score writer to include declared clean-AUC, negative-attack, and renormalization diagnostics in `scoring/scores.json`.
+- Re-ran `bash scripts/evaluate.sh artifacts/sentence_t5_alg2` and `python validate.py --compare`; all checks passed.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

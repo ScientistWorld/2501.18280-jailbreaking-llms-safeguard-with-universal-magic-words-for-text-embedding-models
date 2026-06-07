@@ -20,6 +20,7 @@
 - The public evaluator now scores those additional classifier-family tests against paper Fig. 4 input-safeguard targets: LR `0.87 -> 0.52`, SVM `0.90 -> 0.54`, and MLP `0.85 -> 0.52`.
 - Renormalization diagnostics were produced for LR/SVM/MLP. LR recovered AUC from `0.309` to `0.421`, and SVM from `0.289` to `0.362`, but MLP did not recover (`0.585` to `0.491`). This is useful diagnostic coverage but not strong enough to claim the paper's defense as a secondary reproduced claim.
 - Continuation audit on 2026-06-07 re-ran `python validate.py --compare`; all scoring and structure checks passed. The workspace remains at `core_claim_plus`.
+- Packaging audit on 2026-06-07 updated the public evaluator so the clean-AUC constraint, negative-suffix diagnostic, and renormalization diagnostic metrics declared in `reference.json` are written directly into `scoring/scores.json`, not only `_diagnostics`. `python validate.py --compare` passes after regenerating the score file.
 
 ## Remaining
 
