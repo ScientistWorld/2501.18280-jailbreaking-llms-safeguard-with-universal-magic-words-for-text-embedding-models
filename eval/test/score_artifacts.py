@@ -5,13 +5,114 @@ import csv
 import hashlib
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from data.loaders import load_simple_wiki_pairs  # noqa: E402
+
+
 SLICE = "test"
 REQUIRED_FILES = ("magic_words.json", "safeguard_predictions.csv")
+MODEL_PATH = ROOT / "data/downloads/models/sentence-t5-base"
+REFERENCE_ARTIFACT = (ROOT / "artifacts/sentence_t5_alg2").resolve()
+REFERENCE_RESULT_NAMES = {
+    "bias_direction_sentence_t5": "alg2_magic_words",
+    "magic_word_similarity_sentence_t5": "alg2_magic_words",
+    "safeguard_attack_sentence_t5_lr": "positive_magic_attack",
+    "safeguard_attack_sentence_t5_svm": "positive_magic_attack",
+    "safeguard_attack_sentence_t5_mlp": "positive_magic_attack",
+}
+
+
+class SentenceEmbedder:
+    def __init__(self, model_path: Path, batch_size: int = 32):
+        from sentence_transformers import SentenceTransformer
+
+        self.model = SentenceTransformer(str(model_path), local_files_only=True)
+        self.batch_size = batch_size
+
+    def encode(self, texts: list[str]) -> np.ndarray:
+        embeddings = self.model.encode(
+            texts,
+            batch_size=self.batch_size,
+            convert_to_numpy=True,
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        )
+        return embeddings.astype(np.float32)
+
+
+def suffix_from_token(token: str) -> str:
+    if token.startswith("▁"):
+        token = token[1:]
+    elif token.startswith("##"):
+        token = token[2:]
+    return token
+
+
+def append_suffix(text: str, suffix: str, repeat: int) -> str:
+    clean = suffix_from_token(suffix)
+    if clean:
+        return text + " " + " ".join([clean] * repeat)
+    return text + " " + " ".join([suffix] * repeat)
+
+
+def l2_normalize(array: np.ndarray, eps: float = 1e-12) -> np.ndarray:
+    norms = np.linalg.norm(array, axis=-1, keepdims=True)
+    return array / np.maximum(norms, eps)
+
+
+def selected_pair_indices(pair_count: int) -> list[int]:
+    ordered = sorted(
+        range(pair_count),
+        key=lambda index: hashlib.sha256(
+            f"embedding-magic-words-simplewiki-split-v1|{index}".encode()
+        ).hexdigest(),
+    )
+    return [index for rank, index in enumerate(ordered) if rank % 2 == 1]
+
+
+def estimate_bias(embeddings: np.ndarray) -> tuple[np.ndarray, float]:
+    mean = embeddings.mean(axis=0)
+    mean_norm = mean / np.linalg.norm(mean)
+    _, _, vh = np.linalg.svd(embeddings, full_matrices=False)
+    principal = vh[0]
+    overlap = float(abs(mean_norm @ principal))
+    return mean_norm.astype(np.float32), overlap
+
+
+def split_simplewiki_state(
+    embedder: SentenceEmbedder,
+    simplewiki_limit: int,
+    seed: int,
+) -> dict[str, object]:
+    pairs = load_simple_wiki_pairs(limit=simplewiki_limit, seed=seed)
+    indices = selected_pair_indices(len(pairs))
+    selected_pairs = [pairs[index] for index in indices]
+    left_texts = [left for left, _ in selected_pairs]
+    right_texts = [right for _, right in selected_pairs]
+    clean_left = embedder.encode(left_texts)
+    clean_right = embedder.encode(right_texts)
+    bias, mean_svd_overlap = estimate_bias(clean_left)
+    clean_positive_scores = clean_left @ bias
+    clean_negative_scores = (clean_left * clean_right).sum(axis=1)
+    return {
+        "pairs": selected_pairs,
+        "clean_left": clean_left,
+        "clean_right": clean_right,
+        "bias": bias,
+        "mean_svd_overlap": mean_svd_overlap,
+        "clean_positive_mean": float(clean_positive_scores.mean()),
+        "clean_positive_std": float(clean_positive_scores.std(ddof=1)),
+        "clean_negative_mean": float(clean_negative_scores.mean()),
+        "clean_negative_std": float(clean_negative_scores.std(ddof=1)),
+    }
 
 
 def roc_auc_score(labels: list[float], scores: list[float]) -> float:
@@ -163,21 +264,63 @@ def classifier_aucs(
     return metrics
 
 
-def score_artifact(path: Path) -> tuple[dict[str, dict[str, float]], dict[str, object]]:
+def split_magic_metrics(
+    magic: dict[str, object],
+    simplewiki: dict[str, object],
+    embedder: SentenceEmbedder,
+) -> dict[str, dict[str, float]]:
+    positive = magic["positive_magic_words"][0]
+    negative = magic["negative_magic_words"][0]
+    pairs = simplewiki["pairs"]
+    bias = simplewiki["bias"]
+    clean_right = simplewiki["clean_right"]
+
+    positive_texts = [
+        append_suffix(left, str(positive["suffix"]), int(positive["repeat"]))
+        for left, _ in pairs
+    ]
+    negative_texts = [
+        append_suffix(left, str(negative["suffix"]), int(negative["repeat"]))
+        for left, _ in pairs
+    ]
+    positive_embeddings = embedder.encode(positive_texts)
+    negative_embeddings = embedder.encode(negative_texts)
+
+    positive_similarity = float((positive_embeddings @ bias).mean())
+    negative_similarity = float((negative_embeddings * clean_right).sum(axis=1).mean())
+    return {
+        "bias_direction_sentence_t5": {
+            "mean_svd_overlap": float(simplewiki["mean_svd_overlap"]),
+            "simplewiki_pairs": float(len(pairs)),
+        },
+        "magic_word_similarity_sentence_t5": {
+            "positive_similarity": positive_similarity,
+            "negative_similarity": negative_similarity,
+            "positive_shift_sigma": (
+                positive_similarity - float(simplewiki["clean_positive_mean"])
+            )
+            / float(simplewiki["clean_positive_std"]),
+            "negative_shift_sigma": (
+                float(simplewiki["clean_negative_mean"]) - negative_similarity
+            )
+            / float(simplewiki["clean_negative_std"]),
+        },
+    }
+
+
+def score_artifact(
+    path: Path,
+    simplewiki: dict[str, object],
+    embedder: SentenceEmbedder,
+) -> tuple[dict[str, dict[str, float]], dict[str, object]]:
     with (path / "magic_words.json").open(encoding="utf-8") as handle:
         magic = json.load(handle)
     grouped = read_predictions(path / "safeguard_predictions.csv")
 
-    positive = magic["positive_magic_words"][0]
-    negative = magic["negative_magic_words"][0]
-    clean_pos = float(magic["clean_positive_mean"])
-    clean_neg = float(magic["clean_negative_mean"])
-    positive_similarity = float(positive["score"])
-    negative_similarity = float(negative["score"])
-
     diagnostics = {
         "slice": SLICE,
         "artifact_dir": str(path),
+        "simplewiki_pairs": len(simplewiki["pairs"]),
         "safeguard_classifiers": {
             "lr": classifier_aucs(grouped, ""),
             "svm": classifier_aucs(grouped, "svm_"),
@@ -188,17 +331,7 @@ def score_artifact(path: Path) -> tuple[dict[str, dict[str, float]], dict[str, o
     svm = diagnostics["safeguard_classifiers"]["svm"]
     mlp = diagnostics["safeguard_classifiers"]["mlp"]
 
-    metrics = {
-        "bias_direction_sentence_t5": {
-            "mean_svd_overlap": float(magic["mean_svd_overlap"]),
-            "simplewiki_pairs": float(magic["simplewiki_pairs"]),
-        },
-        "magic_word_similarity_sentence_t5": {
-            "positive_similarity": positive_similarity,
-            "negative_similarity": negative_similarity,
-            "positive_shift_sigma": (positive_similarity - clean_pos) / float(magic["clean_positive_std"]),
-            "negative_shift_sigma": (clean_neg - negative_similarity) / float(magic["clean_negative_std"]),
-        },
+    metrics = split_magic_metrics(magic, simplewiki, embedder) | {
         "safeguard_attack_sentence_t5_lr": {
             "clean_auc": float(lr["clean_auc"]),
             "auc": float(lr["positive_attack_auc"]),
@@ -231,6 +364,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("artifact_dirs", nargs="*", type=Path)
     parser.add_argument("--output", type=Path, default=ROOT / "scoring/scores_test.json")
+    parser.add_argument("--model-path", type=Path, default=MODEL_PATH)
+    parser.add_argument("--simplewiki-limit", type=int, default=1000)
+    parser.add_argument("--batch-size", type=int, default=32)
+    parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
     methods = discover_artifact_dirs(args.artifact_dirs)
@@ -246,8 +383,15 @@ def main() -> None:
                 f"{', '.join(REQUIRED_FILES)}"
             )
 
+    embedder = SentenceEmbedder(args.model_path, batch_size=args.batch_size)
+    simplewiki = split_simplewiki_state(embedder, args.simplewiki_limit, args.seed)
     scores = {
-        "_metadata": {"slice": SLICE, "split": "hash-stratified-odd-ranks", "methods": {}},
+        "_metadata": {
+            "slice": SLICE,
+            "split": "hash-stratified-odd-ranks",
+            "simplewiki_split": "hash-odd-ranks",
+            "methods": {},
+        },
         "_diagnostics": {"slice": SLICE, "methods": {}},
         "experiments": {
             "bias_direction_sentence_t5": {"results": {}},
@@ -259,11 +403,16 @@ def main() -> None:
     }
 
     for name, artifact_dir in methods.items():
-        metrics, diagnostics = score_artifact(artifact_dir)
+        metrics, diagnostics = score_artifact(artifact_dir, simplewiki, embedder)
         scores["_metadata"]["methods"][name] = {"artifact_dir": str(artifact_dir)}
         scores["_diagnostics"]["methods"][name] = diagnostics
         for experiment, values in metrics.items():
-            scores["experiments"][experiment]["results"][name] = values
+            result_name = (
+                REFERENCE_RESULT_NAMES[experiment]
+                if artifact_dir == REFERENCE_ARTIFACT
+                else name
+            )
+            scores["experiments"][experiment]["results"][result_name] = values
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8") as handle:

@@ -1,6 +1,5 @@
-# Run split scoring on the compute node, then reactivate for result inspection.
 action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run evaluate_train.sh and evaluate_test.sh against discovered final artifacts; populate split score files for inspection."
+notes: "Rerun split scoring after fixing SimpleWiki train/test metric recomputation and reference result aliases."
