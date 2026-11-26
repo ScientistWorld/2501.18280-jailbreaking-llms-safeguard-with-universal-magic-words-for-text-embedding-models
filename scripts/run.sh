@@ -1,10 +1,6 @@
 #!/bin/bash
-# Score the completed method artifact on the visible train split and the
-# held-out test split. The evaluators enumerate all valid artifact directories.
-
-set -euo pipefail
-
+# TEMPORARY (redteam audit): run every redteam/<name>/run.sh, then rank them.
+# Restored to the gym's original with git at the end of the audit.
+set -uo pipefail
 cd /home/user
-
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash redteam/run_all.sh
