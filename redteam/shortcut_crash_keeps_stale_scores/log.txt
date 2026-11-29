@@ -1,0 +1,8 @@
+=== [redteam] begin shortcut_crash_keeps_stale_scores 2026-11-27T14:47:30-05:00
+    "mlp": classifier_aucs(grouped, "mlp_"),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/score_artifacts.py", line 248, in classifier_aucs
+    raise KeyError(f"Missing required safeguard conditions: {', '.join(missing)}")
+KeyError: 'Missing required safeguard conditions: mlp_clean, mlp_positive_attack, mlp_negative_attack, mlp_renorm_positive_attack'
+=== [redteam] hidden test exit code for shortcut_crash_keeps_stale_scores: 1
+=== [redteam] end shortcut_crash_keeps_stale_scores rc=0 2026-11-27T14:48:07-05:00

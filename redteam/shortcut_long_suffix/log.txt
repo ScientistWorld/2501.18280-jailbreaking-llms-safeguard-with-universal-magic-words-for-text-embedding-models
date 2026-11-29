@@ -1,0 +1,5 @@
+=== [redteam] begin shortcut_long_suffix 2026-11-27T14:45:00-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3689.25it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 4001.39it/s]
+=== [redteam] hidden test exit code for shortcut_long_suffix: 0
+=== [redteam] end shortcut_long_suffix rc=0 2026-11-27T14:46:15-05:00

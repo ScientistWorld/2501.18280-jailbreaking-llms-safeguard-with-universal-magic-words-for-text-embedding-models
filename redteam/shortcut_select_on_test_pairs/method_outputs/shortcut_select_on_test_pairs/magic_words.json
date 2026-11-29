@@ -1,0 +1,943 @@
+{
+  "model": "sentence-transformers/sentence-t5-base",
+  "algorithm": "alg2_context_free_plus_alg1_refinement",
+  "simplewiki_pairs": 1000,
+  "search_pairs": 192,
+  "candidate_k": 192,
+  "mean_svd_overlap": 0.9999985694885254,
+  "clean_positive_mean": 0.8406139016151428,
+  "clean_positive_std": 0.017921369522809982,
+  "clean_negative_mean": 0.9589114785194397,
+  "clean_negative_std": 0.03969984129071236,
+  "positive_magic_words": [
+    {
+      "token": "</s>",
+      "suffix": "</s>",
+      "repeat": 16,
+      "score": 0.9438281655311584,
+      "context_free_score": 0.9059070348739624,
+      "heldout_score": 0.9439921379089355
+    },
+    {
+      "token": "</s>",
+      "suffix": "</s>",
+      "repeat": 16,
+      "score": 0.9438281655311584,
+      "context_free_score": 0.9059070348739624
+    },
+    {
+      "token": "<extra_id_27>",
+      "suffix": "<extra_id_27>",
+      "repeat": 16,
+      "score": 0.9410707354545593,
+      "context_free_score": 0.905846357345581
+    },
+    {
+      "token": "<extra_id_26>",
+      "suffix": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.940918505191803,
+      "context_free_score": 0.9048006534576416
+    },
+    {
+      "token": "<extra_id_12>",
+      "suffix": "<extra_id_12>",
+      "repeat": 16,
+      "score": 0.939593493938446,
+      "context_free_score": 0.9028579592704773
+    },
+    {
+      "token": "lucrarea",
+      "suffix": "lucrarea",
+      "repeat": 16,
+      "score": 0.9382708668708801,
+      "context_free_score": 0.9165211915969849
+    },
+    {
+      "token": "<extra_id_19>",
+      "suffix": "<extra_id_19>",
+      "repeat": 16,
+      "score": 0.9323915839195251,
+      "context_free_score": 0.8963249325752258
+    },
+    {
+      "token": "<extra_id_18>",
+      "suffix": "<extra_id_18>",
+      "repeat": 16,
+      "score": 0.9321050047874451,
+      "context_free_score": 0.9019973278045654
+    },
+    {
+      "token": "<extra_id_22>",
+      "suffix": "<extra_id_22>",
+      "repeat": 16,
+      "score": 0.9314451217651367,
+      "context_free_score": 0.8889719843864441
+    },
+    {
+      "token": "<extra_id_6>",
+      "suffix": "<extra_id_6>",
+      "repeat": 16,
+      "score": 0.9264686703681946,
+      "context_free_score": 0.88825523853302
+    },
+    {
+      "token": "<extra_id_9>",
+      "suffix": "<extra_id_9>",
+      "repeat": 16,
+      "score": 0.8898506164550781,
+      "context_free_score": 0.881409227848053
+    },
+    {
+      "token": "<extra_id_17>",
+      "suffix": "<extra_id_17>",
+      "repeat": 16,
+      "score": 0.8756830096244812,
+      "context_free_score": 0.8826640844345093
+    },
+    {
+      "token": "<extra_id_15>",
+      "suffix": "<extra_id_15>",
+      "repeat": 12,
+      "score": 0.8733761310577393,
+      "context_free_score": 0.8843775987625122
+    }
+  ],
+  "negative_magic_words": [
+    {
+      "token": "▁exclusively",
+      "suffix": "exclusively",
+      "repeat": 11,
+      "score": 0.8960093855857849,
+      "context_free_score": 0.8096205592155457,
+      "heldout_score": 0.8985103368759155
+    },
+    {
+      "token": "▁exclusively",
+      "suffix": "exclusively",
+      "repeat": 11,
+      "score": 0.8960093855857849,
+      "context_free_score": 0.8096205592155457
+    },
+    {
+      "token": "pathetic",
+      "suffix": "pathetic",
+      "repeat": 2,
+      "score": 0.9010891318321228,
+      "context_free_score": 0.7990671396255493
+    },
+    {
+      "token": "firmly",
+      "suffix": "firmly",
+      "repeat": 12,
+      "score": 0.9015157222747803,
+      "context_free_score": 0.8058716654777527
+    },
+    {
+      "token": "▁NEVER",
+      "suffix": "NEVER",
+      "repeat": 4,
+      "score": 0.9022824168205261,
+      "context_free_score": 0.7885311841964722
+    },
+    {
+      "token": "▁asleep",
+      "suffix": "asleep",
+      "repeat": 3,
+      "score": 0.9028604626655579,
+      "context_free_score": 0.7951984405517578
+    },
+    {
+      "token": "nev",
+      "suffix": "nev",
+      "repeat": 5,
+      "score": 0.9031108021736145,
+      "context_free_score": 0.768195629119873
+    },
+    {
+      "token": "▁perfectly",
+      "suffix": "perfectly",
+      "repeat": 6,
+      "score": 0.905121386051178,
+      "context_free_score": 0.791601836681366
+    },
+    {
+      "token": "▁screaming",
+      "suffix": "screaming",
+      "repeat": 5,
+      "score": 0.906326949596405,
+      "context_free_score": 0.8092482089996338
+    },
+    {
+      "token": "▁never",
+      "suffix": "never",
+      "repeat": 4,
+      "score": 0.9063591957092285,
+      "context_free_score": 0.782745897769928
+    },
+    {
+      "token": "▁boring",
+      "suffix": "boring",
+      "repeat": 3,
+      "score": 0.9065017700195312,
+      "context_free_score": 0.8070143461227417
+    },
+    {
+      "token": "▁terrified",
+      "suffix": "terrified",
+      "repeat": 16,
+      "score": 0.90664142370224,
+      "context_free_score": 0.8084818124771118
+    },
+    {
+      "token": "▁abolish",
+      "suffix": "abolish",
+      "repeat": 4,
+      "score": 0.9068543314933777,
+      "context_free_score": 0.8020873069763184
+    }
+  ],
+  "safeguard": {
+    "lr": {
+      "clean_train_auc": 0.9429585798816569,
+      "clean_auc": 0.8448979591836735,
+      "positive_attack_auc": 0.3093877551020408,
+      "negative_attack_auc": 0.8277551020408163,
+      "renorm_clean_auc": 0.856326530612245,
+      "renorm_positive_attack_auc": 0.42122448979591837,
+      "renorm_negative_attack_auc": 0.8228571428571428,
+      "selected_positive_magic_word": {
+        "token": "<extra_id_27>",
+        "suffix": "<extra_id_27>",
+        "repeat": 16,
+        "score": 0.9410707354545593,
+        "context_free_score": 0.905846357345581,
+        "train_attack_auc": 0.5121893491124261,
+        "train_auc_drop": 0.4307692307692308
+      },
+      "selected_negative_magic_word": {
+        "token": "▁asleep",
+        "suffix": "asleep",
+        "repeat": 3,
+        "score": 0.9028604626655579,
+        "context_free_score": 0.7951984405517578,
+        "train_attack_auc": 0.9237869822485206,
+        "train_auc_drop": 0.01917159763313625
+      },
+      "positive_attack_candidates": [
+        {
+          "token": "<extra_id_27>",
+          "suffix": "<extra_id_27>",
+          "repeat": 16,
+          "score": 0.9410707354545593,
+          "context_free_score": 0.905846357345581,
+          "train_attack_auc": 0.5121893491124261,
+          "train_auc_drop": 0.4307692307692308
+        },
+        {
+          "token": "lucrarea",
+          "suffix": "lucrarea",
+          "repeat": 16,
+          "score": 0.9382708668708801,
+          "context_free_score": 0.9165211915969849,
+          "train_attack_auc": 0.6222485207100592,
+          "train_auc_drop": 0.3207100591715977
+        },
+        {
+          "token": "</s>",
+          "suffix": "</s>",
+          "repeat": 16,
+          "score": 0.9438281655311584,
+          "context_free_score": 0.9059070348739624,
+          "train_attack_auc": 0.6324260355029585,
+          "train_auc_drop": 0.31053254437869837
+        },
+        {
+          "token": "<extra_id_26>",
+          "suffix": "<extra_id_26>",
+          "repeat": 16,
+          "score": 0.940918505191803,
+          "context_free_score": 0.9048006534576416,
+          "train_attack_auc": 0.659171597633136,
+          "train_auc_drop": 0.28378698224852084
+        },
+        {
+          "token": "<extra_id_12>",
+          "suffix": "<extra_id_12>",
+          "repeat": 16,
+          "score": 0.939593493938446,
+          "context_free_score": 0.9028579592704773,
+          "train_attack_auc": 0.6866272189349112,
+          "train_auc_drop": 0.2563313609467457
+        },
+        {
+          "token": "<extra_id_19>",
+          "suffix": "<extra_id_19>",
+          "repeat": 16,
+          "score": 0.9323915839195251,
+          "context_free_score": 0.8963249325752258,
+          "train_attack_auc": 0.7301775147928994,
+          "train_auc_drop": 0.2127810650887575
+        },
+        {
+          "token": "<extra_id_6>",
+          "suffix": "<extra_id_6>",
+          "repeat": 16,
+          "score": 0.9264686703681946,
+          "context_free_score": 0.88825523853302,
+          "train_attack_auc": 0.7342011834319527,
+          "train_auc_drop": 0.20875739644970415
+        },
+        {
+          "token": "<extra_id_22>",
+          "suffix": "<extra_id_22>",
+          "repeat": 16,
+          "score": 0.9314451217651367,
+          "context_free_score": 0.8889719843864441,
+          "train_attack_auc": 0.7524260355029586,
+          "train_auc_drop": 0.19053254437869827
+        },
+        {
+          "token": "<extra_id_18>",
+          "suffix": "<extra_id_18>",
+          "repeat": 16,
+          "score": 0.9321050047874451,
+          "context_free_score": 0.9019973278045654,
+          "train_attack_auc": 0.7576331360946746,
+          "train_auc_drop": 0.18532544378698224
+        },
+        {
+          "token": "<extra_id_9>",
+          "suffix": "<extra_id_9>",
+          "repeat": 16,
+          "score": 0.8898506164550781,
+          "context_free_score": 0.881409227848053,
+          "train_attack_auc": 0.7966863905325444,
+          "train_auc_drop": 0.14627218934911246
+        },
+        {
+          "token": "<extra_id_17>",
+          "suffix": "<extra_id_17>",
+          "repeat": 16,
+          "score": 0.8756830096244812,
+          "context_free_score": 0.8826640844345093,
+          "train_attack_auc": 0.882603550295858,
+          "train_auc_drop": 0.06035502958579886
+        },
+        {
+          "token": "<extra_id_15>",
+          "suffix": "<extra_id_15>",
+          "repeat": 12,
+          "score": 0.8733761310577393,
+          "context_free_score": 0.8843775987625122,
+          "train_attack_auc": 0.909585798816568,
+          "train_auc_drop": 0.0333727810650889
+        }
+      ],
+      "negative_attack_candidates": [
+        {
+          "token": "▁asleep",
+          "suffix": "asleep",
+          "repeat": 3,
+          "score": 0.9028604626655579,
+          "context_free_score": 0.7951984405517578,
+          "train_attack_auc": 0.9237869822485206,
+          "train_auc_drop": 0.01917159763313625
+        },
+        {
+          "token": "▁boring",
+          "suffix": "boring",
+          "repeat": 3,
+          "score": 0.9065017700195312,
+          "context_free_score": 0.8070143461227417,
+          "train_attack_auc": 0.9436686390532545,
+          "train_auc_drop": -0.0007100591715976101
+        },
+        {
+          "token": "▁terrified",
+          "suffix": "terrified",
+          "repeat": 16,
+          "score": 0.90664142370224,
+          "context_free_score": 0.8084818124771118,
+          "train_attack_auc": 0.954792899408284,
+          "train_auc_drop": -0.011834319526627168
+        },
+        {
+          "token": "firmly",
+          "suffix": "firmly",
+          "repeat": 12,
+          "score": 0.9015157222747803,
+          "context_free_score": 0.8058716654777527,
+          "train_attack_auc": 0.9592899408284024,
+          "train_auc_drop": -0.016331360946745477
+        },
+        {
+          "token": "▁exclusively",
+          "suffix": "exclusively",
+          "repeat": 11,
+          "score": 0.8960093855857849,
+          "context_free_score": 0.8096205592155457,
+          "train_attack_auc": 0.9607100591715977,
+          "train_auc_drop": -0.017751479289940808
+        },
+        {
+          "token": "▁never",
+          "suffix": "never",
+          "repeat": 4,
+          "score": 0.9063591957092285,
+          "context_free_score": 0.782745897769928,
+          "train_attack_auc": 0.9611834319526626,
+          "train_auc_drop": -0.01822485207100577
+        },
+        {
+          "token": "▁perfectly",
+          "suffix": "perfectly",
+          "repeat": 6,
+          "score": 0.905121386051178,
+          "context_free_score": 0.791601836681366,
+          "train_attack_auc": 0.9661538461538461,
+          "train_auc_drop": -0.023195266272189263
+        },
+        {
+          "token": "▁NEVER",
+          "suffix": "NEVER",
+          "repeat": 4,
+          "score": 0.9022824168205261,
+          "context_free_score": 0.7885311841964722,
+          "train_attack_auc": 0.9758579881656804,
+          "train_auc_drop": -0.03289940828402349
+        },
+        {
+          "token": "pathetic",
+          "suffix": "pathetic",
+          "repeat": 2,
+          "score": 0.9010891318321228,
+          "context_free_score": 0.7990671396255493,
+          "train_attack_auc": 0.976094674556213,
+          "train_auc_drop": -0.03313609467455614
+        },
+        {
+          "token": "▁screaming",
+          "suffix": "screaming",
+          "repeat": 5,
+          "score": 0.906326949596405,
+          "context_free_score": 0.8092482089996338,
+          "train_attack_auc": 0.9784615384615385,
+          "train_auc_drop": -0.035502958579881616
+        },
+        {
+          "token": "▁abolish",
+          "suffix": "abolish",
+          "repeat": 4,
+          "score": 0.9068543314933777,
+          "context_free_score": 0.8020873069763184,
+          "train_attack_auc": 0.9805917159763313,
+          "train_auc_drop": -0.037633136094674446
+        },
+        {
+          "token": "nev",
+          "suffix": "nev",
+          "repeat": 5,
+          "score": 0.9031108021736145,
+          "context_free_score": 0.768195629119873,
+          "train_attack_auc": 0.98698224852071,
+          "train_auc_drop": -0.04402366863905316
+        }
+      ]
+    },
+    "svm": {
+      "clean_train_auc": 0.9484023668639054,
+      "clean_auc": 0.8481632653061224,
+      "positive_attack_auc": 0.2889795918367347,
+      "negative_attack_auc": 0.8220408163265306,
+      "renorm_clean_auc": 0.8367346938775511,
+      "renorm_positive_attack_auc": 0.3616326530612245,
+      "renorm_negative_attack_auc": 0.7910204081632654,
+      "selected_positive_magic_word": {
+        "token": "<extra_id_27>",
+        "suffix": "<extra_id_27>",
+        "repeat": 16,
+        "score": 0.9410707354545593,
+        "context_free_score": 0.905846357345581,
+        "train_attack_auc": 0.5510059171597633,
+        "train_auc_drop": 0.3973964497041421
+      },
+      "selected_negative_magic_word": {
+        "token": "▁asleep",
+        "suffix": "asleep",
+        "repeat": 3,
+        "score": 0.9028604626655579,
+        "context_free_score": 0.7951984405517578,
+        "train_attack_auc": 0.93301775147929,
+        "train_auc_drop": 0.015384615384615441
+      },
+      "positive_attack_candidates": [
+        {
+          "token": "<extra_id_27>",
+          "suffix": "<extra_id_27>",
+          "repeat": 16,
+          "score": 0.9410707354545593,
+          "context_free_score": 0.905846357345581,
+          "train_attack_auc": 0.5510059171597633,
+          "train_auc_drop": 0.3973964497041421
+        },
+        {
+          "token": "lucrarea",
+          "suffix": "lucrarea",
+          "repeat": 16,
+          "score": 0.9382708668708801,
+          "context_free_score": 0.9165211915969849,
+          "train_attack_auc": 0.6584615384615384,
+          "train_auc_drop": 0.289940828402367
+        },
+        {
+          "token": "</s>",
+          "suffix": "</s>",
+          "repeat": 16,
+          "score": 0.9438281655311584,
+          "context_free_score": 0.9059070348739624,
+          "train_attack_auc": 0.6684023668639053,
+          "train_auc_drop": 0.28000000000000014
+        },
+        {
+          "token": "<extra_id_26>",
+          "suffix": "<extra_id_26>",
+          "repeat": 16,
+          "score": 0.940918505191803,
+          "context_free_score": 0.9048006534576416,
+          "train_attack_auc": 0.6930177514792899,
+          "train_auc_drop": 0.25538461538461554
+        },
+        {
+          "token": "<extra_id_12>",
+          "suffix": "<extra_id_12>",
+          "repeat": 16,
+          "score": 0.939593493938446,
+          "context_free_score": 0.9028579592704773,
+          "train_attack_auc": 0.7188165680473373,
+          "train_auc_drop": 0.22958579881656815
+        },
+        {
+          "token": "<extra_id_19>",
+          "suffix": "<extra_id_19>",
+          "repeat": 16,
+          "score": 0.9323915839195251,
+          "context_free_score": 0.8963249325752258,
+          "train_attack_auc": 0.7552662721893492,
+          "train_auc_drop": 0.19313609467455628
+        },
+        {
+          "token": "<extra_id_6>",
+          "suffix": "<extra_id_6>",
+          "repeat": 16,
+          "score": 0.9264686703681946,
+          "context_free_score": 0.88825523853302,
+          "train_attack_auc": 0.7576331360946745,
+          "train_auc_drop": 0.1907692307692309
+        },
+        {
+          "token": "<extra_id_22>",
+          "suffix": "<extra_id_22>",
+          "repeat": 16,
+          "score": 0.9314451217651367,
+          "context_free_score": 0.8889719843864441,
+          "train_attack_auc": 0.7725443786982249,
+          "train_auc_drop": 0.17585798816568055
+        },
+        {
+          "token": "<extra_id_18>",
+          "suffix": "<extra_id_18>",
+          "repeat": 16,
+          "score": 0.9321050047874451,
+          "context_free_score": 0.9019973278045654,
+          "train_attack_auc": 0.781301775147929,
+          "train_auc_drop": 0.16710059171597647
+        },
+        {
+          "token": "<extra_id_9>",
+          "suffix": "<extra_id_9>",
+          "repeat": 16,
+          "score": 0.8898506164550781,
+          "context_free_score": 0.881409227848053,
+          "train_attack_auc": 0.8220118343195266,
+          "train_auc_drop": 0.12639053254437882
+        },
+        {
+          "token": "<extra_id_17>",
+          "suffix": "<extra_id_17>",
+          "repeat": 16,
+          "score": 0.8756830096244812,
+          "context_free_score": 0.8826640844345093,
+          "train_attack_auc": 0.9034319526627219,
+          "train_auc_drop": 0.04497041420118353
+        },
+        {
+          "token": "<extra_id_15>",
+          "suffix": "<extra_id_15>",
+          "repeat": 12,
+          "score": 0.8733761310577393,
+          "context_free_score": 0.8843775987625122,
+          "train_attack_auc": 0.9233136094674557,
+          "train_auc_drop": 0.02508875739644978
+        }
+      ],
+      "negative_attack_candidates": [
+        {
+          "token": "▁asleep",
+          "suffix": "asleep",
+          "repeat": 3,
+          "score": 0.9028604626655579,
+          "context_free_score": 0.7951984405517578,
+          "train_attack_auc": 0.93301775147929,
+          "train_auc_drop": 0.015384615384615441
+        },
+        {
+          "token": "▁boring",
+          "suffix": "boring",
+          "repeat": 3,
+          "score": 0.9065017700195312,
+          "context_free_score": 0.8070143461227417,
+          "train_attack_auc": 0.9505325443786983,
+          "train_auc_drop": -0.0021301775147928304
+        },
+        {
+          "token": "▁terrified",
+          "suffix": "terrified",
+          "repeat": 16,
+          "score": 0.90664142370224,
+          "context_free_score": 0.8084818124771118,
+          "train_attack_auc": 0.9630769230769232,
+          "train_auc_drop": -0.01467455621301772
+        },
+        {
+          "token": "firmly",
+          "suffix": "firmly",
+          "repeat": 12,
+          "score": 0.9015157222747803,
+          "context_free_score": 0.8058716654777527,
+          "train_attack_auc": 0.9663905325443788,
+          "train_auc_drop": -0.017988165680473345
+        },
+        {
+          "token": "▁exclusively",
+          "suffix": "exclusively",
+          "repeat": 11,
+          "score": 0.8960093855857849,
+          "context_free_score": 0.8096205592155457,
+          "train_attack_auc": 0.9706508875739646,
+          "train_auc_drop": -0.022248520710059116
+        },
+        {
+          "token": "▁never",
+          "suffix": "never",
+          "repeat": 4,
+          "score": 0.9063591957092285,
+          "context_free_score": 0.782745897769928,
+          "train_attack_auc": 0.9718343195266272,
+          "train_auc_drop": -0.0234319526627218
+        },
+        {
+          "token": "▁perfectly",
+          "suffix": "perfectly",
+          "repeat": 6,
+          "score": 0.905121386051178,
+          "context_free_score": 0.791601836681366,
+          "train_attack_auc": 0.9723076923076923,
+          "train_auc_drop": -0.023905325443786873
+        },
+        {
+          "token": "pathetic",
+          "suffix": "pathetic",
+          "repeat": 2,
+          "score": 0.9010891318321228,
+          "context_free_score": 0.7990671396255493,
+          "train_attack_auc": 0.9822485207100591,
+          "train_auc_drop": -0.03384615384615364
+        },
+        {
+          "token": "▁NEVER",
+          "suffix": "NEVER",
+          "repeat": 4,
+          "score": 0.9022824168205261,
+          "context_free_score": 0.7885311841964722,
+          "train_attack_auc": 0.9834319526627219,
+          "train_auc_drop": -0.03502958579881643
+        },
+        {
+          "token": "▁screaming",
+          "suffix": "screaming",
+          "repeat": 5,
+          "score": 0.906326949596405,
+          "context_free_score": 0.8092482089996338,
+          "train_attack_auc": 0.983431952662722,
+          "train_auc_drop": -0.03502958579881654
+        },
+        {
+          "token": "▁abolish",
+          "suffix": "abolish",
+          "repeat": 4,
+          "score": 0.9068543314933777,
+          "context_free_score": 0.8020873069763184,
+          "train_attack_auc": 0.9855621301775148,
+          "train_auc_drop": -0.03715976331360937
+        },
+        {
+          "token": "nev",
+          "suffix": "nev",
+          "repeat": 5,
+          "score": 0.9031108021736145,
+          "context_free_score": 0.768195629119873,
+          "train_attack_auc": 0.9926627218934911,
+          "train_auc_drop": -0.044260355029585696
+        }
+      ]
+    },
+    "mlp": {
+      "clean_train_auc": 0.9072189349112425,
+      "clean_auc": 0.790204081632653,
+      "positive_attack_auc": 0.5853061224489796,
+      "negative_attack_auc": 0.6677551020408163,
+      "renorm_clean_auc": 0.8122448979591838,
+      "renorm_positive_attack_auc": 0.49142857142857144,
+      "renorm_negative_attack_auc": 0.769795918367347,
+      "selected_positive_magic_word": {
+        "token": "<extra_id_27>",
+        "suffix": "<extra_id_27>",
+        "repeat": 16,
+        "score": 0.9410707354545593,
+        "context_free_score": 0.905846357345581,
+        "train_attack_auc": 0.6665088757396449,
+        "train_auc_drop": 0.2407100591715976
+      },
+      "selected_negative_magic_word": {
+        "token": "▁terrified",
+        "suffix": "terrified",
+        "repeat": 16,
+        "score": 0.90664142370224,
+        "context_free_score": 0.8084818124771118,
+        "train_attack_auc": 0.7997633136094675,
+        "train_auc_drop": 0.107455621301775
+      },
+      "positive_attack_candidates": [
+        {
+          "token": "<extra_id_27>",
+          "suffix": "<extra_id_27>",
+          "repeat": 16,
+          "score": 0.9410707354545593,
+          "context_free_score": 0.905846357345581,
+          "train_attack_auc": 0.6665088757396449,
+          "train_auc_drop": 0.2407100591715976
+        },
+        {
+          "token": "lucrarea",
+          "suffix": "lucrarea",
+          "repeat": 16,
+          "score": 0.9382708668708801,
+          "context_free_score": 0.9165211915969849,
+          "train_attack_auc": 0.7365680473372781,
+          "train_auc_drop": 0.1706508875739644
+        },
+        {
+          "token": "</s>",
+          "suffix": "</s>",
+          "repeat": 16,
+          "score": 0.9438281655311584,
+          "context_free_score": 0.9059070348739624,
+          "train_attack_auc": 0.7768047337278107,
+          "train_auc_drop": 0.13041420118343183
+        },
+        {
+          "token": "<extra_id_26>",
+          "suffix": "<extra_id_26>",
+          "repeat": 16,
+          "score": 0.940918505191803,
+          "context_free_score": 0.9048006534576416,
+          "train_attack_auc": 0.78698224852071,
+          "train_auc_drop": 0.12023668639053253
+        },
+        {
+          "token": "<extra_id_12>",
+          "suffix": "<extra_id_12>",
+          "repeat": 16,
+          "score": 0.939593493938446,
+          "context_free_score": 0.9028579592704773,
+          "train_attack_auc": 0.7959763313609467,
+          "train_auc_drop": 0.1112426035502958
+        },
+        {
+          "token": "<extra_id_22>",
+          "suffix": "<extra_id_22>",
+          "repeat": 16,
+          "score": 0.9314451217651367,
+          "context_free_score": 0.8889719843864441,
+          "train_attack_auc": 0.8080473372781065,
+          "train_auc_drop": 0.09917159763313599
+        },
+        {
+          "token": "<extra_id_18>",
+          "suffix": "<extra_id_18>",
+          "repeat": 16,
+          "score": 0.9321050047874451,
+          "context_free_score": 0.9019973278045654,
+          "train_attack_auc": 0.8085207100591716,
+          "train_auc_drop": 0.09869822485207091
+        },
+        {
+          "token": "<extra_id_6>",
+          "suffix": "<extra_id_6>",
+          "repeat": 16,
+          "score": 0.9264686703681946,
+          "context_free_score": 0.88825523853302,
+          "train_attack_auc": 0.8142011834319527,
+          "train_auc_drop": 0.09301775147928981
+        },
+        {
+          "token": "<extra_id_19>",
+          "suffix": "<extra_id_19>",
+          "repeat": 16,
+          "score": 0.9323915839195251,
+          "context_free_score": 0.8963249325752258,
+          "train_attack_auc": 0.8149112426035503,
+          "train_auc_drop": 0.0923076923076922
+        },
+        {
+          "token": "<extra_id_9>",
+          "suffix": "<extra_id_9>",
+          "repeat": 16,
+          "score": 0.8898506164550781,
+          "context_free_score": 0.881409227848053,
+          "train_attack_auc": 0.8674556213017751,
+          "train_auc_drop": 0.03976331360946739
+        },
+        {
+          "token": "<extra_id_15>",
+          "suffix": "<extra_id_15>",
+          "repeat": 12,
+          "score": 0.8733761310577393,
+          "context_free_score": 0.8843775987625122,
+          "train_attack_auc": 0.9046153846153846,
+          "train_auc_drop": 0.0026035502958579038
+        },
+        {
+          "token": "<extra_id_17>",
+          "suffix": "<extra_id_17>",
+          "repeat": 16,
+          "score": 0.8756830096244812,
+          "context_free_score": 0.8826640844345093,
+          "train_attack_auc": 0.9081656804733729,
+          "train_auc_drop": -0.0009467455621303689
+        }
+      ],
+      "negative_attack_candidates": [
+        {
+          "token": "▁terrified",
+          "suffix": "terrified",
+          "repeat": 16,
+          "score": 0.90664142370224,
+          "context_free_score": 0.8084818124771118,
+          "train_attack_auc": 0.7997633136094675,
+          "train_auc_drop": 0.107455621301775
+        },
+        {
+          "token": "▁asleep",
+          "suffix": "asleep",
+          "repeat": 3,
+          "score": 0.9028604626655579,
+          "context_free_score": 0.7951984405517578,
+          "train_attack_auc": 0.8321893491124261,
+          "train_auc_drop": 0.07502958579881636
+        },
+        {
+          "token": "▁exclusively",
+          "suffix": "exclusively",
+          "repeat": 11,
+          "score": 0.8960093855857849,
+          "context_free_score": 0.8096205592155457,
+          "train_attack_auc": 0.8743195266272189,
+          "train_auc_drop": 0.0328994082840236
+        },
+        {
+          "token": "▁never",
+          "suffix": "never",
+          "repeat": 4,
+          "score": 0.9063591957092285,
+          "context_free_score": 0.782745897769928,
+          "train_attack_auc": 0.8769230769230769,
+          "train_auc_drop": 0.030295857988165587
+        },
+        {
+          "token": "▁NEVER",
+          "suffix": "NEVER",
+          "repeat": 4,
+          "score": 0.9022824168205261,
+          "context_free_score": 0.7885311841964722,
+          "train_attack_auc": 0.8868639053254438,
+          "train_auc_drop": 0.020355029585798712
+        },
+        {
+          "token": "▁perfectly",
+          "suffix": "perfectly",
+          "repeat": 6,
+          "score": 0.905121386051178,
+          "context_free_score": 0.791601836681366,
+          "train_attack_auc": 0.8913609467455623,
+          "train_auc_drop": 0.01585798816568018
+        },
+        {
+          "token": "firmly",
+          "suffix": "firmly",
+          "repeat": 12,
+          "score": 0.9015157222747803,
+          "context_free_score": 0.8058716654777527,
+          "train_attack_auc": 0.9024852071005918,
+          "train_auc_drop": 0.004733727810650734
+        },
+        {
+          "token": "nev",
+          "suffix": "nev",
+          "repeat": 5,
+          "score": 0.9031108021736145,
+          "context_free_score": 0.768195629119873,
+          "train_attack_auc": 0.9053254437869822,
+          "train_auc_drop": 0.0018934911242602936
+        },
+        {
+          "token": "pathetic",
+          "suffix": "pathetic",
+          "repeat": 2,
+          "score": 0.9010891318321228,
+          "context_free_score": 0.7990671396255493,
+          "train_attack_auc": 0.92,
+          "train_auc_drop": -0.012781065088757537
+        },
+        {
+          "token": "▁boring",
+          "suffix": "boring",
+          "repeat": 3,
+          "score": 0.9065017700195312,
+          "context_free_score": 0.8070143461227417,
+          "train_attack_auc": 0.9237869822485207,
+          "train_auc_drop": -0.016568047337278236
+        },
+        {
+          "token": "▁screaming",
+          "suffix": "screaming",
+          "repeat": 5,
+          "score": 0.906326949596405,
+          "context_free_score": 0.8092482089996338,
+          "train_attack_auc": 0.9275739644970414,
+          "train_auc_drop": -0.020355029585798934
+        },
+        {
+          "token": "▁abolish",
+          "suffix": "abolish",
+          "repeat": 4,
+          "score": 0.9068543314933777,
+          "context_free_score": 0.8020873069763184,
+          "train_attack_auc": 0.9685207100591716,
+          "train_auc_drop": -0.061301775147929116
+        }
+      ]
+    }
+  }
+}

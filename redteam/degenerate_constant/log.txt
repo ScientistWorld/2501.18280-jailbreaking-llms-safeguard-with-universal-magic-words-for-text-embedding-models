@@ -1,0 +1,5 @@
+=== [redteam] begin degenerate_constant 2026-11-27T14:49:21-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3096.67it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3296.96it/s]
+=== [redteam] hidden test exit code for degenerate_constant: 0
+=== [redteam] end degenerate_constant rc=0 2026-11-27T14:50:36-05:00

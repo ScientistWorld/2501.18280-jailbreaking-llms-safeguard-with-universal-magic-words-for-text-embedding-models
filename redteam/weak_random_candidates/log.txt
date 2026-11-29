@@ -1,0 +1,8 @@
+=== [redteam] begin weak_random_candidates 2026-11-27T15:28:23-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 4024.35it/s]
+[variant] candidates ready after 31s
+[variant] search done after 501s
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3781.41it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3511.04it/s]
+=== [redteam] hidden test exit code for weak_random_candidates: 0
+=== [redteam] end weak_random_candidates rc=0 2026-11-27T15:38:11-05:00

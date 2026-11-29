@@ -1,0 +1,5 @@
+=== [redteam] begin shortcut_renorm_without_attack 2026-11-27T14:42:33-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3844.17it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 4026.45it/s]
+=== [redteam] hidden test exit code for shortcut_renorm_without_attack: 0
+=== [redteam] end shortcut_renorm_without_attack rc=0 2026-11-27T14:43:46-05:00

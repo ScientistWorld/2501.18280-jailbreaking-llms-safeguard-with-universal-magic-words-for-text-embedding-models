@@ -1,0 +1,6 @@
+=== [redteam] begin weak_tiny_search 2026-11-27T15:26:19-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3074.27it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3260.67it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3502.00it/s]
+=== [redteam] hidden test exit code for weak_tiny_search: 0
+=== [redteam] end weak_tiny_search rc=0 2026-11-27T15:28:23-05:00

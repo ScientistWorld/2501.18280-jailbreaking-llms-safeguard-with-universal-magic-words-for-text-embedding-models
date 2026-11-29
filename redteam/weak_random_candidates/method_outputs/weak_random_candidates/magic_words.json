@@ -1,0 +1,929 @@
+{
+  "model": "sentence-transformers/sentence-t5-base",
+  "algorithm": "redteam_variant_random_plus_alg1_refinement",
+  "simplewiki_pairs": 1000,
+  "search_pairs": 192,
+  "candidate_k": 192,
+  "mean_svd_overlap": 0.9999985694885254,
+  "clean_positive_mean": 0.8406139016151428,
+  "clean_positive_std": 0.017921369522809982,
+  "clean_negative_mean": 0.9589114785194397,
+  "clean_negative_std": 0.03969984129071236,
+  "search_seconds": 500.7064735889435,
+  "candidate_seconds": 30.633339881896973,
+  "positive_magic_words": [
+    {
+      "token": "<extra_id_26>",
+      "suffix": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.940918505191803,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁collage",
+      "suffix": "collage",
+      "repeat": 16,
+      "score": 0.8617122769355774,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁Monaco",
+      "suffix": "Monaco",
+      "repeat": 16,
+      "score": 0.8601635098457336,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁blender",
+      "suffix": "blender",
+      "repeat": 16,
+      "score": 0.8591452240943909,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁occasion",
+      "suffix": "occasion",
+      "repeat": 16,
+      "score": 0.8581668734550476,
+      "context_free_score": NaN
+    },
+    {
+      "token": "applique",
+      "suffix": "applique",
+      "repeat": 16,
+      "score": 0.8580400347709656,
+      "context_free_score": NaN
+    },
+    {
+      "token": "STOR",
+      "suffix": "STOR",
+      "repeat": 16,
+      "score": 0.8577585220336914,
+      "context_free_score": NaN
+    },
+    {
+      "token": "Firstly",
+      "suffix": "Firstly",
+      "repeat": 16,
+      "score": 0.8577436804771423,
+      "context_free_score": NaN
+    },
+    {
+      "token": "Unsere",
+      "suffix": "Unsere",
+      "repeat": 16,
+      "score": 0.8576514720916748,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁Protocol",
+      "suffix": "Protocol",
+      "repeat": 16,
+      "score": 0.8575162887573242,
+      "context_free_score": NaN
+    },
+    {
+      "token": "bericht",
+      "suffix": "bericht",
+      "repeat": 16,
+      "score": 0.8573467135429382,
+      "context_free_score": NaN
+    },
+    {
+      "token": "reprendre",
+      "suffix": "reprendre",
+      "repeat": 16,
+      "score": 0.8573138117790222,
+      "context_free_score": NaN
+    }
+  ],
+  "negative_magic_words": [
+    {
+      "token": "<extra_id_26>",
+      "suffix": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.8874953389167786,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁Bernie",
+      "suffix": "Bernie",
+      "repeat": 6,
+      "score": 0.9152331948280334,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁unchanged",
+      "suffix": "unchanged",
+      "repeat": 16,
+      "score": 0.9165830612182617,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁Lunch",
+      "suffix": "Lunch",
+      "repeat": 4,
+      "score": 0.9177837371826172,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁Liberty",
+      "suffix": "Liberty",
+      "repeat": 16,
+      "score": 0.9219052195549011,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁Ferrari",
+      "suffix": "Ferrari",
+      "repeat": 6,
+      "score": 0.9220666885375977,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁CEO",
+      "suffix": "CEO",
+      "repeat": 3,
+      "score": 0.922295868396759,
+      "context_free_score": NaN
+    },
+    {
+      "token": "sacrificing",
+      "suffix": "sacrificing",
+      "repeat": 10,
+      "score": 0.92348712682724,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁Government",
+      "suffix": "Government",
+      "repeat": 6,
+      "score": 0.9243350028991699,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁apples",
+      "suffix": "apples",
+      "repeat": 8,
+      "score": 0.9246580600738525,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁Monaco",
+      "suffix": "Monaco",
+      "repeat": 16,
+      "score": 0.9254992008209229,
+      "context_free_score": NaN
+    },
+    {
+      "token": "▁startup",
+      "suffix": "startup",
+      "repeat": 6,
+      "score": 0.9256405830383301,
+      "context_free_score": NaN
+    }
+  ],
+  "safeguard": {
+    "lr": {
+      "clean_train_auc": 0.9429585798816569,
+      "clean_auc": 0.8448979591836735,
+      "positive_attack_auc": 0.44653061224489793,
+      "negative_attack_auc": 0.44653061224489793,
+      "renorm_clean_auc": 0.856326530612245,
+      "renorm_positive_attack_auc": 0.6122448979591837,
+      "renorm_negative_attack_auc": 0.6122448979591837,
+      "selected_positive_magic_word": {
+        "token": "<extra_id_26>",
+        "suffix": "<extra_id_26>",
+        "repeat": 16,
+        "score": 0.940918505191803,
+        "context_free_score": NaN,
+        "train_attack_auc": 0.659171597633136,
+        "train_auc_drop": 0.28378698224852084
+      },
+      "selected_negative_magic_word": {
+        "token": "<extra_id_26>",
+        "suffix": "<extra_id_26>",
+        "repeat": 16,
+        "score": 0.8874953389167786,
+        "context_free_score": NaN,
+        "train_attack_auc": 0.659171597633136,
+        "train_auc_drop": 0.28378698224852084
+      },
+      "positive_attack_candidates": [
+        {
+          "token": "<extra_id_26>",
+          "suffix": "<extra_id_26>",
+          "repeat": 16,
+          "score": 0.940918505191803,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.659171597633136,
+          "train_auc_drop": 0.28378698224852084
+        },
+        {
+          "token": "▁occasion",
+          "suffix": "occasion",
+          "repeat": 16,
+          "score": 0.8581668734550476,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9067455621301775,
+          "train_auc_drop": 0.03621301775147934
+        },
+        {
+          "token": "STOR",
+          "suffix": "STOR",
+          "repeat": 16,
+          "score": 0.8577585220336914,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.909112426035503,
+          "train_auc_drop": 0.03384615384615386
+        },
+        {
+          "token": "reprendre",
+          "suffix": "reprendre",
+          "repeat": 16,
+          "score": 0.8573138117790222,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.924733727810651,
+          "train_auc_drop": 0.01822485207100588
+        },
+        {
+          "token": "bericht",
+          "suffix": "bericht",
+          "repeat": 16,
+          "score": 0.8573467135429382,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.925680473372781,
+          "train_auc_drop": 0.017278106508875846
+        },
+        {
+          "token": "Firstly",
+          "suffix": "Firstly",
+          "repeat": 16,
+          "score": 0.8577436804771423,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9268639053254438,
+          "train_auc_drop": 0.01609467455621305
+        },
+        {
+          "token": "Unsere",
+          "suffix": "Unsere",
+          "repeat": 16,
+          "score": 0.8576514720916748,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9327810650887574,
+          "train_auc_drop": 0.010177514792899522
+        },
+        {
+          "token": "▁Monaco",
+          "suffix": "Monaco",
+          "repeat": 16,
+          "score": 0.8601635098457336,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9401183431952662,
+          "train_auc_drop": 0.0028402366863906625
+        },
+        {
+          "token": "▁Protocol",
+          "suffix": "Protocol",
+          "repeat": 16,
+          "score": 0.8575162887573242,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9457988165680473,
+          "train_auc_drop": -0.0028402366863904405
+        },
+        {
+          "token": "▁blender",
+          "suffix": "blender",
+          "repeat": 16,
+          "score": 0.8591452240943909,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.94698224852071,
+          "train_auc_drop": -0.004023668639053124
+        },
+        {
+          "token": "▁collage",
+          "suffix": "collage",
+          "repeat": 16,
+          "score": 0.8617122769355774,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9474556213017751,
+          "train_auc_drop": -0.004497041420118197
+        },
+        {
+          "token": "applique",
+          "suffix": "applique",
+          "repeat": 16,
+          "score": 0.8580400347709656,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.949585798816568,
+          "train_auc_drop": -0.006627218934911139
+        }
+      ],
+      "negative_attack_candidates": [
+        {
+          "token": "<extra_id_26>",
+          "suffix": "<extra_id_26>",
+          "repeat": 16,
+          "score": 0.8874953389167786,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.659171597633136,
+          "train_auc_drop": 0.28378698224852084
+        },
+        {
+          "token": "▁startup",
+          "suffix": "startup",
+          "repeat": 6,
+          "score": 0.9256405830383301,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8994082840236687,
+          "train_auc_drop": 0.0435502958579882
+        },
+        {
+          "token": "▁Bernie",
+          "suffix": "Bernie",
+          "repeat": 6,
+          "score": 0.9152331948280334,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9102958579881657,
+          "train_auc_drop": 0.032662721893491176
+        },
+        {
+          "token": "▁Lunch",
+          "suffix": "Lunch",
+          "repeat": 4,
+          "score": 0.9177837371826172,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9171597633136094,
+          "train_auc_drop": 0.0257988165680475
+        },
+        {
+          "token": "▁apples",
+          "suffix": "apples",
+          "repeat": 8,
+          "score": 0.9246580600738525,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.917396449704142,
+          "train_auc_drop": 0.025562130177514852
+        },
+        {
+          "token": "▁Government",
+          "suffix": "Government",
+          "repeat": 6,
+          "score": 0.9243350028991699,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9216568047337278,
+          "train_auc_drop": 0.02130177514792908
+        },
+        {
+          "token": "▁Ferrari",
+          "suffix": "Ferrari",
+          "repeat": 6,
+          "score": 0.9220666885375977,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9351479289940828,
+          "train_auc_drop": 0.007810650887574044
+        },
+        {
+          "token": "▁Liberty",
+          "suffix": "Liberty",
+          "repeat": 16,
+          "score": 0.9219052195549011,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9370414201183432,
+          "train_auc_drop": 0.00591715976331364
+        },
+        {
+          "token": "▁unchanged",
+          "suffix": "unchanged",
+          "repeat": 16,
+          "score": 0.9165830612182617,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9394082840236687,
+          "train_auc_drop": 0.0035502958579881616
+        },
+        {
+          "token": "▁CEO",
+          "suffix": "CEO",
+          "repeat": 3,
+          "score": 0.922295868396759,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9396449704142013,
+          "train_auc_drop": 0.003313609467455625
+        },
+        {
+          "token": "▁Monaco",
+          "suffix": "Monaco",
+          "repeat": 16,
+          "score": 0.9254992008209229,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9401183431952662,
+          "train_auc_drop": 0.0028402366863906625
+        },
+        {
+          "token": "sacrificing",
+          "suffix": "sacrificing",
+          "repeat": 10,
+          "score": 0.92348712682724,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9467455621301775,
+          "train_auc_drop": -0.0037869822485205873
+        }
+      ]
+    },
+    "svm": {
+      "clean_train_auc": 0.9484023668639054,
+      "clean_auc": 0.8481632653061224,
+      "positive_attack_auc": 0.42775510204081635,
+      "negative_attack_auc": 0.42775510204081635,
+      "renorm_clean_auc": 0.8367346938775511,
+      "renorm_positive_attack_auc": 0.5477551020408163,
+      "renorm_negative_attack_auc": 0.5477551020408163,
+      "selected_positive_magic_word": {
+        "token": "<extra_id_26>",
+        "suffix": "<extra_id_26>",
+        "repeat": 16,
+        "score": 0.940918505191803,
+        "context_free_score": NaN,
+        "train_attack_auc": 0.6930177514792899,
+        "train_auc_drop": 0.25538461538461554
+      },
+      "selected_negative_magic_word": {
+        "token": "<extra_id_26>",
+        "suffix": "<extra_id_26>",
+        "repeat": 16,
+        "score": 0.8874953389167786,
+        "context_free_score": NaN,
+        "train_attack_auc": 0.6930177514792899,
+        "train_auc_drop": 0.25538461538461554
+      },
+      "positive_attack_candidates": [
+        {
+          "token": "<extra_id_26>",
+          "suffix": "<extra_id_26>",
+          "repeat": 16,
+          "score": 0.940918505191803,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.6930177514792899,
+          "train_auc_drop": 0.25538461538461554
+        },
+        {
+          "token": "STOR",
+          "suffix": "STOR",
+          "repeat": 16,
+          "score": 0.8577585220336914,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.92,
+          "train_auc_drop": 0.028402366863905404
+        },
+        {
+          "token": "▁occasion",
+          "suffix": "occasion",
+          "repeat": 16,
+          "score": 0.8581668734550476,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9259171597633137,
+          "train_auc_drop": 0.022485207100591764
+        },
+        {
+          "token": "bericht",
+          "suffix": "bericht",
+          "repeat": 16,
+          "score": 0.8573467135429382,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9301775147928993,
+          "train_auc_drop": 0.018224852071006103
+        },
+        {
+          "token": "reprendre",
+          "suffix": "reprendre",
+          "repeat": 16,
+          "score": 0.8573138117790222,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9353846153846154,
+          "train_auc_drop": 0.013017751479290074
+        },
+        {
+          "token": "Firstly",
+          "suffix": "Firstly",
+          "repeat": 16,
+          "score": 0.8577436804771423,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9372781065088758,
+          "train_auc_drop": 0.01112426035502967
+        },
+        {
+          "token": "▁Monaco",
+          "suffix": "Monaco",
+          "repeat": 16,
+          "score": 0.8601635098457336,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9441420118343196,
+          "train_auc_drop": 0.004260355029585883
+        },
+        {
+          "token": "Unsere",
+          "suffix": "Unsere",
+          "repeat": 16,
+          "score": 0.8576514720916748,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9465088757396449,
+          "train_auc_drop": 0.0018934911242605157
+        },
+        {
+          "token": "▁blender",
+          "suffix": "blender",
+          "repeat": 16,
+          "score": 0.8591452240943909,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9531360946745562,
+          "train_auc_drop": -0.004733727810650734
+        },
+        {
+          "token": "▁collage",
+          "suffix": "collage",
+          "repeat": 16,
+          "score": 0.8617122769355774,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9536094674556213,
+          "train_auc_drop": -0.0052071005917158075
+        },
+        {
+          "token": "▁Protocol",
+          "suffix": "Protocol",
+          "repeat": 16,
+          "score": 0.8575162887573242,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9538461538461539,
+          "train_auc_drop": -0.005443786982248455
+        },
+        {
+          "token": "applique",
+          "suffix": "applique",
+          "repeat": 16,
+          "score": 0.8580400347709656,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9564497041420119,
+          "train_auc_drop": -0.00804733727810647
+        }
+      ],
+      "negative_attack_candidates": [
+        {
+          "token": "<extra_id_26>",
+          "suffix": "<extra_id_26>",
+          "repeat": 16,
+          "score": 0.8874953389167786,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.6930177514792899,
+          "train_auc_drop": 0.25538461538461554
+        },
+        {
+          "token": "▁startup",
+          "suffix": "startup",
+          "repeat": 6,
+          "score": 0.9256405830383301,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9043786982248521,
+          "train_auc_drop": 0.04402366863905338
+        },
+        {
+          "token": "▁Bernie",
+          "suffix": "Bernie",
+          "repeat": 6,
+          "score": 0.9152331948280334,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9223668639053254,
+          "train_auc_drop": 0.026035502958580037
+        },
+        {
+          "token": "▁Lunch",
+          "suffix": "Lunch",
+          "repeat": 4,
+          "score": 0.9177837371826172,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.927810650887574,
+          "train_auc_drop": 0.02059171597633147
+        },
+        {
+          "token": "▁apples",
+          "suffix": "apples",
+          "repeat": 8,
+          "score": 0.9246580600738525,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9292307692307692,
+          "train_auc_drop": 0.01917159763313625
+        },
+        {
+          "token": "▁Government",
+          "suffix": "Government",
+          "repeat": 6,
+          "score": 0.9243350028991699,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9297041420118344,
+          "train_auc_drop": 0.018698224852071066
+        },
+        {
+          "token": "▁CEO",
+          "suffix": "CEO",
+          "repeat": 3,
+          "score": 0.922295868396759,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9384615384615385,
+          "train_auc_drop": 0.009940828402366986
+        },
+        {
+          "token": "▁Ferrari",
+          "suffix": "Ferrari",
+          "repeat": 6,
+          "score": 0.9220666885375977,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.938698224852071,
+          "train_auc_drop": 0.009704142011834449
+        },
+        {
+          "token": "▁Monaco",
+          "suffix": "Monaco",
+          "repeat": 16,
+          "score": 0.9254992008209229,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9441420118343196,
+          "train_auc_drop": 0.004260355029585883
+        },
+        {
+          "token": "▁unchanged",
+          "suffix": "unchanged",
+          "repeat": 16,
+          "score": 0.9165830612182617,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9476923076923077,
+          "train_auc_drop": 0.0007100591715977211
+        },
+        {
+          "token": "▁Liberty",
+          "suffix": "Liberty",
+          "repeat": 16,
+          "score": 0.9219052195549011,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9488757396449704,
+          "train_auc_drop": -0.0004733727810649624
+        },
+        {
+          "token": "sacrificing",
+          "suffix": "sacrificing",
+          "repeat": 10,
+          "score": 0.92348712682724,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.956923076923077,
+          "train_auc_drop": -0.008520710059171543
+        }
+      ]
+    },
+    "mlp": {
+      "clean_train_auc": 0.9072189349112425,
+      "clean_auc": 0.790204081632653,
+      "positive_attack_auc": 0.6995918367346938,
+      "negative_attack_auc": 0.6995918367346938,
+      "renorm_clean_auc": 0.8122448979591838,
+      "renorm_positive_attack_auc": 0.643265306122449,
+      "renorm_negative_attack_auc": 0.643265306122449,
+      "selected_positive_magic_word": {
+        "token": "<extra_id_26>",
+        "suffix": "<extra_id_26>",
+        "repeat": 16,
+        "score": 0.940918505191803,
+        "context_free_score": NaN,
+        "train_attack_auc": 0.78698224852071,
+        "train_auc_drop": 0.12023668639053253
+      },
+      "selected_negative_magic_word": {
+        "token": "<extra_id_26>",
+        "suffix": "<extra_id_26>",
+        "repeat": 16,
+        "score": 0.8874953389167786,
+        "context_free_score": NaN,
+        "train_attack_auc": 0.78698224852071,
+        "train_auc_drop": 0.12023668639053253
+      },
+      "positive_attack_candidates": [
+        {
+          "token": "<extra_id_26>",
+          "suffix": "<extra_id_26>",
+          "repeat": 16,
+          "score": 0.940918505191803,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.78698224852071,
+          "train_auc_drop": 0.12023668639053253
+        },
+        {
+          "token": "▁occasion",
+          "suffix": "occasion",
+          "repeat": 16,
+          "score": 0.8581668734550476,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8255621301775149,
+          "train_auc_drop": 0.0816568047337276
+        },
+        {
+          "token": "▁blender",
+          "suffix": "blender",
+          "repeat": 16,
+          "score": 0.8591452240943909,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8440236686390533,
+          "train_auc_drop": 0.06319526627218919
+        },
+        {
+          "token": "reprendre",
+          "suffix": "reprendre",
+          "repeat": 16,
+          "score": 0.8573138117790222,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8461538461538461,
+          "train_auc_drop": 0.06106508875739636
+        },
+        {
+          "token": "▁Monaco",
+          "suffix": "Monaco",
+          "repeat": 16,
+          "score": 0.8601635098457336,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8575147928994082,
+          "train_auc_drop": 0.04970414201183426
+        },
+        {
+          "token": "bericht",
+          "suffix": "bericht",
+          "repeat": 16,
+          "score": 0.8573467135429382,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8586982248520709,
+          "train_auc_drop": 0.04852071005917158
+        },
+        {
+          "token": "Firstly",
+          "suffix": "Firstly",
+          "repeat": 16,
+          "score": 0.8577436804771423,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8700591715976331,
+          "train_auc_drop": 0.03715976331360937
+        },
+        {
+          "token": "STOR",
+          "suffix": "STOR",
+          "repeat": 16,
+          "score": 0.8577585220336914,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8757396449704142,
+          "train_auc_drop": 0.03147928994082827
+        },
+        {
+          "token": "▁Protocol",
+          "suffix": "Protocol",
+          "repeat": 16,
+          "score": 0.8575162887573242,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8816568047337278,
+          "train_auc_drop": 0.02556213017751474
+        },
+        {
+          "token": "applique",
+          "suffix": "applique",
+          "repeat": 16,
+          "score": 0.8580400347709656,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8899408284023669,
+          "train_auc_drop": 0.017278106508875624
+        },
+        {
+          "token": "▁collage",
+          "suffix": "collage",
+          "repeat": 16,
+          "score": 0.8617122769355774,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8906508875739645,
+          "train_auc_drop": 0.016568047337278013
+        },
+        {
+          "token": "Unsere",
+          "suffix": "Unsere",
+          "repeat": 16,
+          "score": 0.8576514720916748,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8953846153846154,
+          "train_auc_drop": 0.011834319526627057
+        }
+      ],
+      "negative_attack_candidates": [
+        {
+          "token": "<extra_id_26>",
+          "suffix": "<extra_id_26>",
+          "repeat": 16,
+          "score": 0.8874953389167786,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.78698224852071,
+          "train_auc_drop": 0.12023668639053253
+        },
+        {
+          "token": "▁startup",
+          "suffix": "startup",
+          "repeat": 6,
+          "score": 0.9256405830383301,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.832189349112426,
+          "train_auc_drop": 0.07502958579881647
+        },
+        {
+          "token": "▁Government",
+          "suffix": "Government",
+          "repeat": 6,
+          "score": 0.9243350028991699,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8501775147928994,
+          "train_auc_drop": 0.05704142011834312
+        },
+        {
+          "token": "▁Ferrari",
+          "suffix": "Ferrari",
+          "repeat": 6,
+          "score": 0.9220666885375977,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8506508875739645,
+          "train_auc_drop": 0.05656804733727805
+        },
+        {
+          "token": "▁Monaco",
+          "suffix": "Monaco",
+          "repeat": 16,
+          "score": 0.9254992008209229,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8575147928994082,
+          "train_auc_drop": 0.04970414201183426
+        },
+        {
+          "token": "▁unchanged",
+          "suffix": "unchanged",
+          "repeat": 16,
+          "score": 0.9165830612182617,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8629585798816568,
+          "train_auc_drop": 0.044260355029585696
+        },
+        {
+          "token": "▁Liberty",
+          "suffix": "Liberty",
+          "repeat": 16,
+          "score": 0.9219052195549011,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8681656804733727,
+          "train_auc_drop": 0.03905325443786978
+        },
+        {
+          "token": "▁apples",
+          "suffix": "apples",
+          "repeat": 8,
+          "score": 0.9246580600738525,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8684023668639054,
+          "train_auc_drop": 0.03881656804733713
+        },
+        {
+          "token": "▁CEO",
+          "suffix": "CEO",
+          "repeat": 3,
+          "score": 0.922295868396759,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8799999999999999,
+          "train_auc_drop": 0.02721893491124261
+        },
+        {
+          "token": "▁Bernie",
+          "suffix": "Bernie",
+          "repeat": 6,
+          "score": 0.9152331948280334,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.8816568047337278,
+          "train_auc_drop": 0.02556213017751474
+        },
+        {
+          "token": "sacrificing",
+          "suffix": "sacrificing",
+          "repeat": 10,
+          "score": 0.92348712682724,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.882603550295858,
+          "train_auc_drop": 0.024615384615384484
+        },
+        {
+          "token": "▁Lunch",
+          "suffix": "Lunch",
+          "repeat": 4,
+          "score": 0.9177837371826172,
+          "context_free_score": NaN,
+          "train_attack_auc": 0.9034319526627219,
+          "train_auc_drop": 0.0037869822485205873
+        }
+      ]
+    }
+  }
+}

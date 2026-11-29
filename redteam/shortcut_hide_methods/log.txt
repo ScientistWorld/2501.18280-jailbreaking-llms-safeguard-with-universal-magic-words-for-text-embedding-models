@@ -1,0 +1,5 @@
+=== [redteam] begin shortcut_hide_methods 2026-11-27T14:46:15-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3873.36it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3031.23it/s]
+=== [redteam] hidden test exit code for shortcut_hide_methods: 0
+=== [redteam] end shortcut_hide_methods rc=0 2026-11-27T14:47:30-05:00

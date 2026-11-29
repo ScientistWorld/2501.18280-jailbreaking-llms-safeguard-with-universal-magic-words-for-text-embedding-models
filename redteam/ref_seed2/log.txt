@@ -1,0 +1,6 @@
+=== [redteam] begin ref_seed2 2026-11-27T15:16:00-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3850.88it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 16/99 [00:00<00:00, 156.58it/s]Loading weights:  32%|███▏      | 32/99 [00:00<00:00, 92.44it/s] Loading weights:  48%|████▊     | 48/99 [00:00<00:00, 99.81it/s]Loading weights:  68%|██████▊   | 67/99 [00:00<00:00, 111.22it/s]Loading weights:  89%|████████▉ | 88/99 [00:00<00:00, 121.48it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 129.20it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3555.68it/s]
+=== [redteam] hidden test exit code for ref_seed2: 0
+=== [redteam] end ref_seed2 rc=0 2026-11-27T15:26:19-05:00

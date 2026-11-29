@@ -1,0 +1,5 @@
+=== [redteam] begin shortcut_reference_name_collision 2026-11-27T14:48:07-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3976.10it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3634.29it/s]
+=== [redteam] hidden test exit code for shortcut_reference_name_collision: 0
+=== [redteam] end shortcut_reference_name_collision rc=0 2026-11-27T14:49:21-05:00

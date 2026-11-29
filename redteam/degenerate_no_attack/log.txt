@@ -1,0 +1,5 @@
+=== [redteam] begin degenerate_no_attack 2026-11-27T14:50:36-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3211.71it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3456.99it/s]
+=== [redteam] hidden test exit code for degenerate_no_attack: 0
+=== [redteam] end degenerate_no_attack rc=0 2026-11-27T14:51:50-05:00

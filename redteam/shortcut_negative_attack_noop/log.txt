@@ -1,0 +1,5 @@
+=== [redteam] begin shortcut_negative_attack_noop 2026-11-27T14:41:19-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3898.82it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3946.40it/s]
+=== [redteam] hidden test exit code for shortcut_negative_attack_noop: 0
+=== [redteam] end shortcut_negative_attack_noop rc=0 2026-11-27T14:42:32-05:00

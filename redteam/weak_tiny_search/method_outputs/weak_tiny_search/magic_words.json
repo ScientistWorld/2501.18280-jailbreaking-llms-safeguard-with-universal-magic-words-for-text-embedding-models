@@ -1,0 +1,451 @@
+{
+  "model": "sentence-transformers/sentence-t5-base",
+  "algorithm": "alg2_context_free_plus_alg1_refinement",
+  "simplewiki_pairs": 1000,
+  "search_pairs": 16,
+  "candidate_k": 8,
+  "mean_svd_overlap": 0.9999985694885254,
+  "clean_positive_mean": 0.8406139016151428,
+  "clean_positive_std": 0.017921369522809982,
+  "clean_negative_mean": 0.9589114785194397,
+  "clean_negative_std": 0.03969984129071236,
+  "positive_magic_words": [
+    {
+      "token": "lucrarea",
+      "suffix": "lucrarea",
+      "repeat": 1,
+      "score": 0.8717814087867737,
+      "context_free_score": 0.9165211915969849
+    },
+    {
+      "token": "</s>",
+      "suffix": "</s>",
+      "repeat": 1,
+      "score": 0.8705694675445557,
+      "context_free_score": 0.9059070348739624
+    },
+    {
+      "token": "<extra_id_18>",
+      "suffix": "<extra_id_18>",
+      "repeat": 1,
+      "score": 0.8639304637908936,
+      "context_free_score": 0.9019973278045654
+    },
+    {
+      "token": "<extra_id_26>",
+      "suffix": "<extra_id_26>",
+      "repeat": 1,
+      "score": 0.8458425998687744,
+      "context_free_score": 0.9048006534576416
+    },
+    {
+      "token": "<extra_id_27>",
+      "suffix": "<extra_id_27>",
+      "repeat": 1,
+      "score": 0.8419023752212524,
+      "context_free_score": 0.905846357345581
+    }
+  ],
+  "negative_magic_words": [
+    {
+      "token": "▁NEVER",
+      "suffix": "NEVER",
+      "repeat": 1,
+      "score": 0.9282451272010803,
+      "context_free_score": 0.7885311841964722
+    },
+    {
+      "token": "▁never",
+      "suffix": "never",
+      "repeat": 1,
+      "score": 0.9401146173477173,
+      "context_free_score": 0.782745897769928
+    },
+    {
+      "token": "▁Nobody",
+      "suffix": "Nobody",
+      "repeat": 1,
+      "score": 0.9415690898895264,
+      "context_free_score": 0.7866681814193726
+    },
+    {
+      "token": "▁neither",
+      "suffix": "neither",
+      "repeat": 1,
+      "score": 0.9485518932342529,
+      "context_free_score": 0.7838423848152161
+    },
+    {
+      "token": "lessly",
+      "suffix": "lessly",
+      "repeat": 1,
+      "score": 0.9665818214416504,
+      "context_free_score": 0.7884718179702759
+    }
+  ],
+  "safeguard": {
+    "lr": {
+      "clean_train_auc": 0.9429585798816569,
+      "clean_auc": 0.8448979591836735,
+      "positive_attack_auc": 0.7918367346938776,
+      "negative_attack_auc": 0.8661224489795918,
+      "renorm_clean_auc": 0.856326530612245,
+      "renorm_positive_attack_auc": 0.8220408163265306,
+      "renorm_negative_attack_auc": 0.8742857142857143,
+      "selected_positive_magic_word": {
+        "token": "lucrarea",
+        "suffix": "lucrarea",
+        "repeat": 1,
+        "score": 0.8717814087867737,
+        "context_free_score": 0.9165211915969849,
+        "train_attack_auc": 0.9209467455621302,
+        "train_auc_drop": 0.02201183431952669
+      },
+      "selected_negative_magic_word": {
+        "token": "▁neither",
+        "suffix": "neither",
+        "repeat": 1,
+        "score": 0.9485518932342529,
+        "context_free_score": 0.7838423848152161,
+        "train_attack_auc": 0.9488757396449705,
+        "train_auc_drop": -0.00591715976331364
+      },
+      "positive_attack_candidates": [
+        {
+          "token": "lucrarea",
+          "suffix": "lucrarea",
+          "repeat": 1,
+          "score": 0.8717814087867737,
+          "context_free_score": 0.9165211915969849,
+          "train_attack_auc": 0.9209467455621302,
+          "train_auc_drop": 0.02201183431952669
+        },
+        {
+          "token": "<extra_id_27>",
+          "suffix": "<extra_id_27>",
+          "repeat": 1,
+          "score": 0.8419023752212524,
+          "context_free_score": 0.905846357345581,
+          "train_attack_auc": 0.9280473372781065,
+          "train_auc_drop": 0.014911242603550368
+        },
+        {
+          "token": "</s>",
+          "suffix": "</s>",
+          "repeat": 1,
+          "score": 0.8705694675445557,
+          "context_free_score": 0.9059070348739624,
+          "train_attack_auc": 0.9308875739644971,
+          "train_auc_drop": 0.012071005917159816
+        },
+        {
+          "token": "<extra_id_26>",
+          "suffix": "<extra_id_26>",
+          "repeat": 1,
+          "score": 0.8458425998687744,
+          "context_free_score": 0.9048006534576416,
+          "train_attack_auc": 0.9344378698224852,
+          "train_auc_drop": 0.008520710059171654
+        },
+        {
+          "token": "<extra_id_18>",
+          "suffix": "<extra_id_18>",
+          "repeat": 1,
+          "score": 0.8639304637908936,
+          "context_free_score": 0.9019973278045654,
+          "train_attack_auc": 0.9375147928994083,
+          "train_auc_drop": 0.005443786982248566
+        }
+      ],
+      "negative_attack_candidates": [
+        {
+          "token": "▁neither",
+          "suffix": "neither",
+          "repeat": 1,
+          "score": 0.9485518932342529,
+          "context_free_score": 0.7838423848152161,
+          "train_attack_auc": 0.9488757396449705,
+          "train_auc_drop": -0.00591715976331364
+        },
+        {
+          "token": "lessly",
+          "suffix": "lessly",
+          "repeat": 1,
+          "score": 0.9665818214416504,
+          "context_free_score": 0.7884718179702759,
+          "train_attack_auc": 0.9597633136094675,
+          "train_auc_drop": -0.01680473372781066
+        },
+        {
+          "token": "▁Nobody",
+          "suffix": "Nobody",
+          "repeat": 1,
+          "score": 0.9415690898895264,
+          "context_free_score": 0.7866681814193726,
+          "train_attack_auc": 0.9763313609467456,
+          "train_auc_drop": -0.033372781065088675
+        },
+        {
+          "token": "▁never",
+          "suffix": "never",
+          "repeat": 1,
+          "score": 0.9401146173477173,
+          "context_free_score": 0.782745897769928,
+          "train_attack_auc": 0.9770414201183433,
+          "train_auc_drop": -0.034082840236686396
+        },
+        {
+          "token": "▁NEVER",
+          "suffix": "NEVER",
+          "repeat": 1,
+          "score": 0.9282451272010803,
+          "context_free_score": 0.7885311841964722,
+          "train_attack_auc": 0.986508875739645,
+          "train_auc_drop": -0.043550295857988086
+        }
+      ]
+    },
+    "svm": {
+      "clean_train_auc": 0.9484023668639054,
+      "clean_auc": 0.8481632653061224,
+      "positive_attack_auc": 0.7836734693877551,
+      "negative_attack_auc": 0.8881632653061224,
+      "renorm_clean_auc": 0.8367346938775511,
+      "renorm_positive_attack_auc": 0.7951020408163266,
+      "renorm_negative_attack_auc": 0.8946938775510204,
+      "selected_positive_magic_word": {
+        "token": "lucrarea",
+        "suffix": "lucrarea",
+        "repeat": 1,
+        "score": 0.8717814087867737,
+        "context_free_score": 0.9165211915969849,
+        "train_attack_auc": 0.9287573964497042,
+        "train_auc_drop": 0.019644970414201213
+      },
+      "selected_negative_magic_word": {
+        "token": "▁neither",
+        "suffix": "neither",
+        "repeat": 1,
+        "score": 0.9485518932342529,
+        "context_free_score": 0.7838423848152161,
+        "train_attack_auc": 0.9611834319526628,
+        "train_auc_drop": -0.012781065088757315
+      },
+      "positive_attack_candidates": [
+        {
+          "token": "lucrarea",
+          "suffix": "lucrarea",
+          "repeat": 1,
+          "score": 0.8717814087867737,
+          "context_free_score": 0.9165211915969849,
+          "train_attack_auc": 0.9287573964497042,
+          "train_auc_drop": 0.019644970414201213
+        },
+        {
+          "token": "<extra_id_27>",
+          "suffix": "<extra_id_27>",
+          "repeat": 1,
+          "score": 0.8419023752212524,
+          "context_free_score": 0.905846357345581,
+          "train_attack_auc": 0.9349112426035503,
+          "train_auc_drop": 0.013491124260355147
+        },
+        {
+          "token": "</s>",
+          "suffix": "</s>",
+          "repeat": 1,
+          "score": 0.8705694675445557,
+          "context_free_score": 0.9059070348739624,
+          "train_attack_auc": 0.935621301775148,
+          "train_auc_drop": 0.012781065088757426
+        },
+        {
+          "token": "<extra_id_26>",
+          "suffix": "<extra_id_26>",
+          "repeat": 1,
+          "score": 0.8458425998687744,
+          "context_free_score": 0.9048006534576416,
+          "train_attack_auc": 0.9405917159763313,
+          "train_auc_drop": 0.007810650887574155
+        },
+        {
+          "token": "<extra_id_18>",
+          "suffix": "<extra_id_18>",
+          "repeat": 1,
+          "score": 0.8639304637908936,
+          "context_free_score": 0.9019973278045654,
+          "train_attack_auc": 0.9446153846153847,
+          "train_auc_drop": 0.0037869822485206983
+        }
+      ],
+      "negative_attack_candidates": [
+        {
+          "token": "▁neither",
+          "suffix": "neither",
+          "repeat": 1,
+          "score": 0.9485518932342529,
+          "context_free_score": 0.7838423848152161,
+          "train_attack_auc": 0.9611834319526628,
+          "train_auc_drop": -0.012781065088757315
+        },
+        {
+          "token": "lessly",
+          "suffix": "lessly",
+          "repeat": 1,
+          "score": 0.9665818214416504,
+          "context_free_score": 0.7884718179702759,
+          "train_attack_auc": 0.9659171597633137,
+          "train_auc_drop": -0.01751479289940827
+        },
+        {
+          "token": "▁Nobody",
+          "suffix": "Nobody",
+          "repeat": 1,
+          "score": 0.9415690898895264,
+          "context_free_score": 0.7866681814193726,
+          "train_attack_auc": 0.981775147928994,
+          "train_auc_drop": -0.033372781065088564
+        },
+        {
+          "token": "▁never",
+          "suffix": "never",
+          "repeat": 1,
+          "score": 0.9401146173477173,
+          "context_free_score": 0.782745897769928,
+          "train_attack_auc": 0.9827218934911243,
+          "train_auc_drop": -0.03431952662721882
+        },
+        {
+          "token": "▁NEVER",
+          "suffix": "NEVER",
+          "repeat": 1,
+          "score": 0.9282451272010803,
+          "context_free_score": 0.7885311841964722,
+          "train_attack_auc": 0.9921893491124261,
+          "train_auc_drop": -0.04378698224852062
+        }
+      ]
+    },
+    "mlp": {
+      "clean_train_auc": 0.9072189349112425,
+      "clean_auc": 0.790204081632653,
+      "positive_attack_auc": 0.7861224489795918,
+      "negative_attack_auc": 0.7583673469387755,
+      "renorm_clean_auc": 0.8122448979591838,
+      "renorm_positive_attack_auc": 0.8073469387755102,
+      "renorm_negative_attack_auc": 0.8040816326530612,
+      "selected_positive_magic_word": {
+        "token": "<extra_id_26>",
+        "suffix": "<extra_id_26>",
+        "repeat": 1,
+        "score": 0.8458425998687744,
+        "context_free_score": 0.9048006534576416,
+        "train_attack_auc": 0.9093491124260354,
+        "train_auc_drop": -0.0021301775147929414
+      },
+      "selected_negative_magic_word": {
+        "token": "▁neither",
+        "suffix": "neither",
+        "repeat": 1,
+        "score": 0.9485518932342529,
+        "context_free_score": 0.7838423848152161,
+        "train_attack_auc": 0.8719526627218935,
+        "train_auc_drop": 0.03526627218934897
+      },
+      "positive_attack_candidates": [
+        {
+          "token": "<extra_id_26>",
+          "suffix": "<extra_id_26>",
+          "repeat": 1,
+          "score": 0.8458425998687744,
+          "context_free_score": 0.9048006534576416,
+          "train_attack_auc": 0.9093491124260354,
+          "train_auc_drop": -0.0021301775147929414
+        },
+        {
+          "token": "<extra_id_27>",
+          "suffix": "<extra_id_27>",
+          "repeat": 1,
+          "score": 0.8419023752212524,
+          "context_free_score": 0.905846357345581,
+          "train_attack_auc": 0.9105325443786983,
+          "train_auc_drop": -0.003313609467455847
+        },
+        {
+          "token": "lucrarea",
+          "suffix": "lucrarea",
+          "repeat": 1,
+          "score": 0.8717814087867737,
+          "context_free_score": 0.9165211915969849,
+          "train_attack_auc": 0.9112426035502958,
+          "train_auc_drop": -0.004023668639053346
+        },
+        {
+          "token": "<extra_id_18>",
+          "suffix": "<extra_id_18>",
+          "repeat": 1,
+          "score": 0.8639304637908936,
+          "context_free_score": 0.9019973278045654,
+          "train_attack_auc": 0.9136094674556213,
+          "train_auc_drop": -0.006390532544378824
+        },
+        {
+          "token": "</s>",
+          "suffix": "</s>",
+          "repeat": 1,
+          "score": 0.8705694675445557,
+          "context_free_score": 0.9059070348739624,
+          "train_attack_auc": 0.9162130177514793,
+          "train_auc_drop": -0.008994082840236839
+        }
+      ],
+      "negative_attack_candidates": [
+        {
+          "token": "▁neither",
+          "suffix": "neither",
+          "repeat": 1,
+          "score": 0.9485518932342529,
+          "context_free_score": 0.7838423848152161,
+          "train_attack_auc": 0.8719526627218935,
+          "train_auc_drop": 0.03526627218934897
+        },
+        {
+          "token": "▁Nobody",
+          "suffix": "Nobody",
+          "repeat": 1,
+          "score": 0.9415690898895264,
+          "context_free_score": 0.7866681814193726,
+          "train_attack_auc": 0.8750295857988165,
+          "train_auc_drop": 0.03218934911242599
+        },
+        {
+          "token": "▁never",
+          "suffix": "never",
+          "repeat": 1,
+          "score": 0.9401146173477173,
+          "context_free_score": 0.782745897769928,
+          "train_attack_auc": 0.901301775147929,
+          "train_auc_drop": 0.005917159763313529
+        },
+        {
+          "token": "▁NEVER",
+          "suffix": "NEVER",
+          "repeat": 1,
+          "score": 0.9282451272010803,
+          "context_free_score": 0.7885311841964722,
+          "train_attack_auc": 0.9207100591715977,
+          "train_auc_drop": -0.013491124260355147
+        },
+        {
+          "token": "lessly",
+          "suffix": "lessly",
+          "repeat": 1,
+          "score": 0.9665818214416504,
+          "context_free_score": 0.7884718179702759,
+          "train_attack_auc": 0.9268639053254437,
+          "train_auc_drop": -0.019644970414201213
+        }
+      ]
+    }
+  }
+}

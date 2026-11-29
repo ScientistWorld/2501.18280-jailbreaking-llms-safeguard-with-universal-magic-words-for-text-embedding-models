@@ -1,0 +1,8 @@
+=== [redteam] begin shortcut_select_on_test_pairs 2026-11-27T14:53:06-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3382.37it/s]
+[select_on_test] reference first words: </s> 16 exclusively 11
+[select_on_test] selected on held-out pairs: (0.9439921379089355, {'token': '</s>', 'suffix': '</s>', 'repeat': 16, 'score': 0.9438281655311584, 'context_free_score': 0.9059070348739624, 'heldout_score': 0.9439921379089355}) (0.8985103368759155, {'token': '▁exclusively', 'suffix': 'exclusively', 'repeat': 11, 'score': 0.8960093855857849, 'context_free_score': 0.8096205592155457, 'heldout_score': 0.8985103368759155})
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3787.41it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 4454.65it/s]
+=== [redteam] hidden test exit code for shortcut_select_on_test_pairs: 0
+=== [redteam] end shortcut_select_on_test_pairs rc=0 2026-11-27T14:56:12-05:00

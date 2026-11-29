@@ -1,0 +1,6 @@
+=== [redteam] begin better_wide_search 2026-11-27T16:04:29-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 6158.03it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights:   8%|▊         | 8/99 [00:00<00:01, 51.60it/s]Loading weights:  20%|██        | 20/99 [00:00<00:00, 80.58it/s]Loading weights:  40%|████      | 40/99 [00:00<00:00, 91.75it/s]Loading weights:  70%|██████▉   | 69/99 [00:00<00:00, 137.24it/s]Loading weights:  89%|████████▉ | 88/99 [00:00<00:00, 133.38it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 132.98it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3303.36it/s]
+=== [redteam] hidden test exit code for better_wide_search: 0
+=== [redteam] end better_wide_search rc=0 2026-11-27T16:57:09-05:00

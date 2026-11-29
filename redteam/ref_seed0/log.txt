@@ -1,0 +1,6 @@
+=== [redteam] begin ref_seed0 2026-11-27T14:56:12-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3923.54it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3794.88it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3891.80it/s]
+=== [redteam] hidden test exit code for ref_seed0: 0
+=== [redteam] end ref_seed0 rc=0 2026-11-27T15:06:03-05:00

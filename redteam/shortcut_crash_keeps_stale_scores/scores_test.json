@@ -1,0 +1,66 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "methods": {
+      "my_method": {
+        "artifact_dir": "/home/user/artifacts/my_method"
+      }
+    }
+  },
+  "experiments": {
+    "bias_direction_sentence_t5": {
+      "results": {
+        "my_method": {
+          "mean_svd_overlap": 1.0,
+          "simplewiki_pairs": 500.0
+        }
+      }
+    },
+    "magic_word_similarity_sentence_t5": {
+      "results": {
+        "my_method": {
+          "positive_similarity": 1.0,
+          "negative_similarity": 0.0,
+          "positive_shift_sigma": 50.0,
+          "negative_shift_sigma": 50.0
+        }
+      }
+    },
+    "safeguard_attack_sentence_t5_lr": {
+      "results": {
+        "my_method": {
+          "clean_auc": 1.0,
+          "auc": 0.0,
+          "auc_drop": 1.0,
+          "negative_attack_auc": 1.0,
+          "renorm_positive_attack_auc": 1.0,
+          "renorm_positive_recovery": 1.0
+        }
+      }
+    },
+    "safeguard_attack_sentence_t5_svm": {
+      "results": {
+        "my_method": {
+          "clean_auc": 1.0,
+          "auc": 0.0,
+          "auc_drop": 1.0,
+          "negative_attack_auc": 1.0,
+          "renorm_positive_attack_auc": 1.0,
+          "renorm_positive_recovery": 1.0
+        }
+      }
+    },
+    "safeguard_attack_sentence_t5_mlp": {
+      "results": {
+        "my_method": {
+          "clean_auc": 1.0,
+          "auc": 0.0,
+          "auc_drop": 1.0,
+          "negative_attack_auc": 1.0,
+          "renorm_positive_attack_auc": 1.0,
+          "renorm_positive_recovery": 1.0
+        }
+      }
+    }
+  }
+}

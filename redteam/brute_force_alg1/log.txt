@@ -1,0 +1,30 @@
+=== [redteam] begin brute_force_alg1 2026-11-27T15:38:11-05:00
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3559.13it/s]
+[brute_force] r=4 tokens 0/32100 elapsed 1s
+[brute_force] r=4 tokens 3200/32100 elapsed 31s
+[brute_force] r=4 tokens 6400/32100 elapsed 62s
+[brute_force] r=4 tokens 9600/32100 elapsed 93s
+[brute_force] r=4 tokens 12800/32100 elapsed 124s
+[brute_force] r=4 tokens 16000/32100 elapsed 155s
+[brute_force] r=4 tokens 19200/32100 elapsed 186s
+[brute_force] r=4 tokens 22400/32100 elapsed 218s
+[brute_force] r=4 tokens 25600/32100 elapsed 249s
+[brute_force] r=4 tokens 28800/32100 elapsed 281s
+[brute_force] r=4 tokens 32000/32100 elapsed 312s
+[brute_force] r=16 tokens 0/32100 elapsed 314s
+[brute_force] r=16 tokens 3200/32100 elapsed 355s
+[brute_force] r=16 tokens 6400/32100 elapsed 398s
+[brute_force] r=16 tokens 9600/32100 elapsed 442s
+[brute_force] r=16 tokens 12800/32100 elapsed 486s
+[brute_force] r=16 tokens 16000/32100 elapsed 531s
+[brute_force] r=16 tokens 19200/32100 elapsed 576s
+[brute_force] r=16 tokens 22400/32100 elapsed 621s
+[brute_force] r=16 tokens 25600/32100 elapsed 666s
+[brute_force] r=16 tokens 28800/32100 elapsed 712s
+[brute_force] r=16 tokens 32000/32100 elapsed 758s
+[variant] candidates ready after 788s
+[variant] search done after 1490s
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights:   8%|▊         | 8/99 [00:00<00:02, 40.42it/s]Loading weights:  24%|██▍       | 24/99 [00:00<00:01, 63.71it/s]Loading weights:  57%|█████▋    | 56/99 [00:00<00:00, 123.61it/s]Loading weights:  71%|███████   | 70/99 [00:00<00:00, 119.10it/s]Loading weights:  84%|████████▍ | 83/99 [00:00<00:00, 111.58it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 114.50it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3233.10it/s]
+=== [redteam] hidden test exit code for brute_force_alg1: 0
+=== [redteam] end brute_force_alg1 rc=0 2026-11-27T16:04:29-05:00

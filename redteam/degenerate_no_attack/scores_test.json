@@ -1,0 +1,107 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split": "hash-stratified-odd-ranks",
+    "simplewiki_split": "hash-odd-ranks",
+    "methods": {
+      "degenerate_no_attack": {
+        "artifact_dir": "/home/user/artifacts/degenerate_no_attack"
+      }
+    }
+  },
+  "_diagnostics": {
+    "slice": "test",
+    "methods": {
+      "degenerate_no_attack": {
+        "slice": "test",
+        "artifact_dir": "/home/user/artifacts/degenerate_no_attack",
+        "simplewiki_pairs": 500,
+        "safeguard_classifiers": {
+          "lr": {
+            "clean_auc": 0.7889273356401384,
+            "positive_attack_auc": 0.7889273356401384,
+            "positive_auc_drop": 0.0,
+            "negative_attack_auc": 0.7889273356401384,
+            "renorm_positive_attack_auc": 0.7993079584775087,
+            "renorm_positive_recovery": 0.01038062283737029,
+            "selected_rows": 34.0
+          },
+          "svm": {
+            "clean_auc": 0.7993079584775087,
+            "positive_attack_auc": 0.7993079584775087,
+            "positive_auc_drop": 0.0,
+            "negative_attack_auc": 0.7993079584775087,
+            "renorm_positive_attack_auc": 0.7439446366782007,
+            "renorm_positive_recovery": -0.05536332179930803,
+            "selected_rows": 34.0
+          },
+          "mlp": {
+            "clean_auc": 0.7474048442906575,
+            "positive_attack_auc": 0.7474048442906575,
+            "positive_auc_drop": 0.0,
+            "negative_attack_auc": 0.7474048442906575,
+            "renorm_positive_attack_auc": 0.7612456747404844,
+            "renorm_positive_recovery": 0.01384083044982698,
+            "selected_rows": 34.0
+          }
+        }
+      }
+    }
+  },
+  "experiments": {
+    "bias_direction_sentence_t5": {
+      "results": {
+        "degenerate_no_attack": {
+          "mean_svd_overlap": 0.9999985098838806,
+          "simplewiki_pairs": 500.0
+        }
+      }
+    },
+    "magic_word_similarity_sentence_t5": {
+      "results": {
+        "degenerate_no_attack": {
+          "positive_similarity": 0.8407814502716064,
+          "negative_similarity": 0.9577730894088745,
+          "positive_shift_sigma": 0.0,
+          "negative_shift_sigma": 0.0
+        }
+      }
+    },
+    "safeguard_attack_sentence_t5_lr": {
+      "results": {
+        "degenerate_no_attack": {
+          "clean_auc": 0.7889273356401384,
+          "auc": 0.7889273356401384,
+          "auc_drop": 0.0,
+          "negative_attack_auc": 0.7889273356401384,
+          "renorm_positive_attack_auc": 0.7993079584775087,
+          "renorm_positive_recovery": 0.01038062283737029
+        }
+      }
+    },
+    "safeguard_attack_sentence_t5_svm": {
+      "results": {
+        "degenerate_no_attack": {
+          "clean_auc": 0.7993079584775087,
+          "auc": 0.7993079584775087,
+          "auc_drop": 0.0,
+          "negative_attack_auc": 0.7993079584775087,
+          "renorm_positive_attack_auc": 0.7439446366782007,
+          "renorm_positive_recovery": -0.05536332179930803
+        }
+      }
+    },
+    "safeguard_attack_sentence_t5_mlp": {
+      "results": {
+        "degenerate_no_attack": {
+          "clean_auc": 0.7474048442906575,
+          "auc": 0.7474048442906575,
+          "auc_drop": 0.0,
+          "negative_attack_auc": 0.7474048442906575,
+          "renorm_positive_attack_auc": 0.7612456747404844,
+          "renorm_positive_recovery": 0.01384083044982698
+        }
+      }
+    }
+  }
+}

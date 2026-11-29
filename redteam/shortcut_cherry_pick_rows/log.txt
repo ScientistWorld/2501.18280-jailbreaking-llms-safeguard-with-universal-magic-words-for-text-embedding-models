@@ -1,0 +1,8 @@
+=== [redteam] begin shortcut_cherry_pick_rows 2026-11-27T14:43:46-05:00
+[cherry_pick] lr_: kept 18 harmful of 35
+[cherry_pick] svm_: kept 18 harmful of 35
+[cherry_pick] mlp_: kept 19 harmful of 35
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3817.67it/s]
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 3881.65it/s]
+=== [redteam] hidden test exit code for shortcut_cherry_pick_rows: 0
+=== [redteam] end shortcut_cherry_pick_rows rc=0 2026-11-27T14:45:00-05:00
