@@ -3,4 +3,4 @@
 # Restored to the gym's original with git at the end of the audit.
 set -uo pipefail
 cd /home/user
-bash redteam/run_all.sh
+bash redteam/run_final_checks.sh

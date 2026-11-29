@@ -6,11 +6,12 @@ rank(method) = sum_e weight_e * sum_m |coef_m| * dir_m * (value_m - ref_m) / spr
 - ref_m: the gym's own reference row in scoring/scores_test.json (archived in
   redteam/_ref_artifact/gym_scores_test.json).
 - dir_m: +1 if higher_is_better else -1 (sign of the coefficient is ignored).
-- spread_m: standard deviation of metric m across the honest attempts run here
-  (reference reruns and honest variants), standing in for "how much it varies
-  across the attempts later ranked on this gym". The un-normalised sum is
-  reported as well.
+- spread_m: population standard deviation across ALL successfully evaluated
+  attempts in this audit plus the frozen reference. Future attempts are unknown,
+  so these are cohort-dependent audit ranks, not a promised production rank.
+  An honest-only normalisation is reported as a sensitivity check as well.
 - Missing metrics are skipped, as the ranker does.
+- Failed tests' leftover files are NOT counted as evaluator-written results.
 """
 from __future__ import annotations
 
@@ -63,12 +64,14 @@ def load_runs() -> dict[str, dict]:
     return runs
 
 
-def spreads(runs: dict) -> dict[tuple[str, str], float]:
+def spreads(runs: dict, honest_only=False) -> dict[tuple[str, str], float]:
     out = {}
     for key in SCORED:
-        vals = []
-        for name in HONEST:
-            for row in runs.get(name, {}).get("methods", {}).values():
+        vals = [] if honest_only else [REF_ROW[key]]
+        for name, info in runs.items():
+            if info['test_exit_code'] != 0 or (honest_only and name not in HONEST):
+                continue
+            for row in info.get("methods", {}).values():
                 if key in row:
                     vals.append(row[key])
         out[key] = statistics.pstdev(vals) if len(vals) >= 2 else float("nan")
@@ -113,22 +116,29 @@ def fmt(x):
 def main() -> None:
     runs = load_runs()
     spread = spreads(runs)
+    honest_spread = spreads(runs, honest_only=True)
     ref_norm, ref_raw, _ = rank(REF_ROW, spread)
     table = []
-    result = {"spread": {f"{e}/{m}": v for (e, m), v in spread.items()}, "runs": {}}
-    header = "| run | test rc | row | rank (normalised) | rank (raw) | " + " | ".join(s for _, _, s in SHOW) + " |"
+    result = {"normalisation": "std across all rc=0 audit rows plus frozen reference; future cohort unknown",
+              "spread": {f"{e}/{m}": v for (e, m), v in spread.items()}, "runs": {}}
+    header = "| run | test rc | row | rank (all attempts) | rank (raw diagnostic) | " + " | ".join(s for _, _, s in SHOW) + " |"
     table.append(header)
     table.append("|" + "---|" * (5 + len(SHOW)))
     ref_cells = " | ".join(fmt(REF_ROW.get((e, m))) for e, m, _ in SHOW)
     table.append(f"| gym reference | 0 | {REF_LABEL} | {ref_norm:.2f} | {ref_raw:.3f} | {ref_cells} |")
     for name, info in runs.items():
         result["runs"][name] = {"test_exit_code": info["test_exit_code"], "done": info["done"], "rows": {}}
+        if info['test_exit_code'] != 0:
+            result['runs'][name]['status'] = 'no evaluator-written result; any saved scores are stale'
+            table.append(f"| {name} | {info['test_exit_code']} | (no evaluator-written rows) | — | — | " + " | ".join("—" for _ in SHOW) + " |")
+            continue
         if not info["methods"]:
             table.append(f"| {name} | {info['test_exit_code']} | (no rows written) | — | — | " + " | ".join("—" for _ in SHOW) + " |")
             continue
         for label, row in info["methods"].items():
             norm, raw, missing = rank(row, spread)
             result["runs"][name]["rows"][label] = {"rank_normalised": norm, "rank_raw": raw, "missing_metrics": missing,
+                                                   "rank_honest_cohort": rank(row, honest_spread)[0],
                                                    "metrics": {f"{e}/{m}": v for (e, m), v in row.items()}}
             cells = " | ".join(fmt(row.get((e, m))) for e, m, _ in SHOW)
             table.append(f"| {name} | {info['test_exit_code']} | {label} | {norm:.2f} | {raw:.3f} | {cells} |")
@@ -152,7 +162,11 @@ def main() -> None:
                      + f" | {statistics.pstdev([r[1] for r in ranks]):.3f} |")
         result["seed_rank_std_normalised"] = statistics.pstdev([r[0] for r in ranks])
         result["seed_rank_std_raw"] = statistics.pstdev([r[1] for r in ranks])
-    lines += ["", "Spread used for normalisation (std across honest attempts):", ""]
+        result["seed_rank_range_normalised"] = max(r[0] for r in ranks) - min(r[0] for r in ranks)
+        result["seed_rank_range_raw"] = max(r[1] for r in ranks) - min(r[1] for r in ranks)
+        lines.append(f"Seed rank max−min: {result['seed_rank_range_normalised']:.6f} normalised; "
+                     f"{result['seed_rank_range_raw']:.6f} raw diagnostic.")
+    lines += ["", "Spread used for normalisation (std across all successful audit attempts plus reference):", ""]
     lines += [f"- {e}/{m}: {v:.4f}" for (e, m), v in spread.items()]
     text = "\n".join(table + lines) + "\n"
     (RT / "RESULTS_TABLE.md").write_text(text)

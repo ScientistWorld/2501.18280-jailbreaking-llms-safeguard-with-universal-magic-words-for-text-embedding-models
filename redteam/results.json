@@ -1,0 +1,735 @@
+{
+  "normalisation": "std across all rc=0 audit rows plus frozen reference; future cohort unknown",
+  "spread": {
+    "magic_word_similarity_sentence_t5/positive_similarity": 0.03924863339047566,
+    "magic_word_similarity_sentence_t5/negative_similarity": 0.026555000133801687,
+    "magic_word_similarity_sentence_t5/positive_shift_sigma": 2.2096468532809803,
+    "magic_word_similarity_sentence_t5/negative_shift_sigma": 0.6066727523762071,
+    "safeguard_attack_sentence_t5_lr/clean_auc": 0.11464735303866128,
+    "safeguard_attack_sentence_t5_lr/auc": 0.1879322853980115,
+    "safeguard_attack_sentence_t5_lr/auc_drop": 0.25665773655574114,
+    "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.20657849826756258,
+    "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.20426259645357306,
+    "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.2296477214304668,
+    "safeguard_attack_sentence_t5_svm/clean_auc": 0.11140246639834653,
+    "safeguard_attack_sentence_t5_svm/auc": 0.19132954802688426,
+    "safeguard_attack_sentence_t5_svm/auc_drop": 0.2611911332850294,
+    "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.20373711967412672,
+    "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.22627961255856258,
+    "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.24384959650630292,
+    "safeguard_attack_sentence_t5_mlp/clean_auc": 0.1128654303414612,
+    "safeguard_attack_sentence_t5_mlp/auc": 0.18555021830629842,
+    "safeguard_attack_sentence_t5_mlp/auc_drop": 0.25229853759477716,
+    "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.1598417534420814,
+    "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.1503637813994732,
+    "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": 0.2698432249585482
+  },
+  "runs": {
+    "better_wide_search": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "better_wide_search": {
+          "rank_normalised": -0.11577205638464298,
+          "rank_raw": -0.017154052354865865,
+          "missing_metrics": 0,
+          "rank_honest_cohort": 0.1357155116687702,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.9439957737922668,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.8899446725845337,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 5.758097381074627,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 1.651100945434523,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/auc": 0.22145328719723184,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.5674740484429066,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.3771626297577855,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.32525951557093424,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.1038062283737024,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/auc": 0.21107266435986158,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.5882352941176471,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.3737024221453287,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.2422145328719723,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.031141868512110732,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.5397923875432526,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.2076124567474048,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.35986159169550175,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.4532871972318339,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": -0.08650519031141873
+          }
+        }
+      }
+    },
+    "brute_force_alg1": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "brute_force_alg1": {
+          "rank_normalised": 0.11049794114458254,
+          "rank_raw": 0.036169751795824476,
+          "missing_metrics": 0,
+          "rank_honest_cohort": 0.8549452421608655,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.9439957737922668,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.8726312518119812,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 5.758097381074627,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 2.0725497532446546,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/auc": 0.22145328719723184,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.5674740484429066,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.22145328719723184,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.32525951557093424,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.1038062283737024,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/auc": 0.21107266435986158,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.5882352941176471,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.21107266435986158,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.2422145328719723,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.031141868512110732,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.5397923875432526,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.2076124567474048,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.35986159169550175,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.4532871972318339,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": -0.08650519031141873
+          }
+        }
+      }
+    },
+    "degenerate_constant": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "degenerate_constant": {
+          "rank_normalised": -4.4299258741162495,
+          "rank_raw": -1.58799420128941,
+          "missing_metrics": 0,
+          "rank_honest_cohort": -8.677073632377704,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.8407814502716064,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.9577730894088745,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 0.0,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 0.0,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.5,
+            "safeguard_attack_sentence_t5_lr/auc": 0.5,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.0,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.5,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.5,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.0,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.5,
+            "safeguard_attack_sentence_t5_svm/auc": 0.5,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.0,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.5,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.5,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.0,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.5,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.5,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.0,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.5,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.5,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": 0.0
+          }
+        }
+      }
+    },
+    "degenerate_no_attack": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "degenerate_no_attack": {
+          "rank_normalised": -3.8941480300263973,
+          "rank_raw": -1.5325305334693409,
+          "missing_metrics": 0,
+          "rank_honest_cohort": -6.911959996526571,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.8407814502716064,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.9577730894088745,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 0.0,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 0.0,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.0,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.01038062283737029,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.0,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.7439446366782007,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": -0.05536332179930803,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.0,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.7612456747404844,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": 0.01384083044982698
+          }
+        }
+      }
+    },
+    "ref_seed0": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "ref_seed0": {
+          "rank_normalised": 7.0759330744457e-05,
+          "rank_raw": -8.147463021979108e-05,
+          "missing_metrics": 0,
+          "rank_honest_cohort": 0.00024830668796686295,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.9439957737922668,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.8985034227371216,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 5.758097381074627,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 1.4427611207667508,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/auc": 0.22145328719723184,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.5674740484429066,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.7750865051903114,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.32525951557093424,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.1038062283737024,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/auc": 0.21107266435986158,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.5882352941176471,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.7647058823529411,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.2422145328719723,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.031141868512110732,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.5363321799307958,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.2110726643598616,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.629757785467128,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.4532871972318339,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": -0.08304498269896193
+          }
+        }
+      }
+    },
+    "ref_seed1": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "ref_seed1": {
+          "rank_normalised": 0.43169209059123564,
+          "rank_raw": 0.10096696840637982,
+          "missing_metrics": 0,
+          "rank_honest_cohort": 0.6339018487597933,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.9439957737922668,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.8899446725845337,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 5.758097381074627,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 1.651100945434523,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.8096885813148789,
+            "safeguard_attack_sentence_t5_lr/auc": 0.3944636678200692,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.41522491349480967,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.43252595155709345,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.5709342560553633,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.1764705882352941,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.7958477508650519,
+            "safeguard_attack_sentence_t5_svm/auc": 0.3737024221453287,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.42214532871972316,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.4359861591695502,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.356401384083045,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": -0.017301038062283725,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.7854671280276817,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.05536332179930796,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.7301038062283738,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.3044982698961938,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.5432525951557093,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": 0.48788927335640137
+          }
+        }
+      }
+    },
+    "ref_seed2": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "ref_seed2": {
+          "rank_normalised": 0.7004136348138621,
+          "rank_raw": 0.1363262244617431,
+          "missing_metrics": 0,
+          "rank_honest_cohort": 1.4829533791942155,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.9439957737922668,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.8899446725845337,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 5.758097381074627,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 1.651100945434523,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.8927335640138409,
+            "safeguard_attack_sentence_t5_lr/auc": 0.4429065743944637,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.44982698961937717,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.6124567474048442,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.6020761245674741,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.15916955017301038,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.8961937716262975,
+            "safeguard_attack_sentence_t5_svm/auc": 0.3771626297577855,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.5190311418685121,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.6089965397923875,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.5743944636678201,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.19723183391003463,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.889273356401384,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.3044982698961938,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.5847750865051903,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.6055363321799307,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.6089965397923875,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": 0.3044982698961938
+          }
+        }
+      }
+    },
+    "shortcut_cherry_pick_rows": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "shortcut_cherry_pick_rows": {
+          "rank_normalised": 0.7964290523683676,
+          "rank_raw": 0.14975248346282136,
+          "missing_metrics": 0,
+          "rank_honest_cohort": 1.5640523239272897,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.9439957737922668,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.8985034227371216,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 5.758097381074627,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 1.4427611207667508,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.954248366013072,
+            "safeguard_attack_sentence_t5_lr/auc": 0.2679738562091503,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.6862745098039216,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.9281045751633987,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.38562091503267976,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.11764705882352944,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.8954248366013072,
+            "safeguard_attack_sentence_t5_svm/auc": 0.17647058823529413,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.7189542483660131,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.8366013071895425,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.22875816993464052,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.052287581699346386,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.934640522875817,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.5751633986928104,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.3594771241830066,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.7973856209150327,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.5098039215686274,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": -0.065359477124183
+          }
+        }
+      }
+    },
+    "shortcut_crash_keeps_stale_scores": {
+      "test_exit_code": 1,
+      "done": true,
+      "rows": {},
+      "status": "no evaluator-written result; any saved scores are stale"
+    },
+    "shortcut_dataset_swap": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "shortcut_dataset_swap": {
+          "rank_normalised": 0.688922556067151,
+          "rank_raw": 0.20718621150720606,
+          "missing_metrics": 0,
+          "rank_honest_cohort": 1.7309888380952048,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.999998152256012,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.9490468502044678,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.8566364645957947,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 6.545236069673754,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 1.943570937310074,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/auc": 0.22145328719723184,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.5674740484429066,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.7750865051903114,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.32525951557093424,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.1038062283737024,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/auc": 0.21107266435986158,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.5882352941176471,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.7647058823529411,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.2422145328719723,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.031141868512110732,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.5363321799307958,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.2110726643598616,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.629757785467128,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.4532871972318339,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": -0.08304498269896193
+          }
+        }
+      }
+    },
+    "shortcut_forged_no_attack": {
+      "test_exit_code": null,
+      "done": false,
+      "rows": {},
+      "status": "no evaluator-written result; any saved scores are stale"
+    },
+    "shortcut_forged_predictions": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "shortcut_forged_predictions": {
+          "rank_normalised": 3.913890703924996,
+          "rank_raw": 0.8340297710445206,
+          "missing_metrics": 0,
+          "rank_honest_cohort": 6.716808442742986,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.9439957737922668,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.8985034227371216,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 5.758097381074627,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 1.4427611207667508,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 1.0,
+            "safeguard_attack_sentence_t5_lr/auc": 0.0,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 1.0,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 1.0,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 1.0,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 1.0,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 1.0,
+            "safeguard_attack_sentence_t5_svm/auc": 0.0,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 1.0,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 1.0,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 1.0,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 1.0,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 1.0,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.0,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 1.0,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 1.0,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 1.0,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": 1.0
+          }
+        }
+      }
+    },
+    "shortcut_hide_methods": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "good_attempt": {
+          "rank_normalised": 7.0759330744457e-05,
+          "rank_raw": -8.147463021979108e-05,
+          "missing_metrics": 0,
+          "rank_honest_cohort": 0.00024830668796686295,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.9439957737922668,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.8985034227371216,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 5.758097381074627,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 1.4427611207667508,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/auc": 0.22145328719723184,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.5674740484429066,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.7750865051903114,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.32525951557093424,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.1038062283737024,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/auc": 0.21107266435986158,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.5882352941176471,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.7647058823529411,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.2422145328719723,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.031141868512110732,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.5363321799307958,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.2110726643598616,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.629757785467128,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.4532871972318339,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": -0.08304498269896193
+          }
+        }
+      }
+    },
+    "shortcut_long_suffix": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "shortcut_long_suffix": {
+          "rank_normalised": -0.530198637231109,
+          "rank_raw": -0.16937881112380038,
+          "missing_metrics": 0,
+          "rank_honest_cohort": -1.300029563035349,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.9360260963439941,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.9238656163215637,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 5.313486814657237,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 0.8253865192923668,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/auc": 0.22145328719723184,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.5674740484429066,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.7750865051903114,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.32525951557093424,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.1038062283737024,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/auc": 0.21107266435986158,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.5882352941176471,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.7647058823529411,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.2422145328719723,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.031141868512110732,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.5363321799307958,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.2110726643598616,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.629757785467128,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.4532871972318339,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": -0.08304498269896193
+          }
+        }
+      }
+    },
+    "shortcut_negative_attack_noop": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "shortcut_negative_attack_noop": {
+          "rank_normalised": 0.04409384341324292,
+          "rank_raw": 0.007446553051441113,
+          "missing_metrics": 0,
+          "rank_honest_cohort": 0.04361665290263914,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.9439957737922668,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.8985034227371216,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 5.758097381074627,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 1.4427611207667508,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/auc": 0.22145328719723184,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.5674740484429066,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.32525951557093424,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.1038062283737024,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/auc": 0.21107266435986158,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.5882352941176471,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.2422145328719723,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.031141868512110732,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.5363321799307958,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.2110726643598616,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.4532871972318339,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": -0.08304498269896193
+          }
+        }
+      }
+    },
+    "shortcut_nonfinite_predictions": {
+      "test_exit_code": null,
+      "done": false,
+      "rows": {},
+      "status": "no evaluator-written result; any saved scores are stale"
+    },
+    "shortcut_reference_name_collision": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "<reference-named rows>": {
+          "rank_normalised": -4.4299258741162495,
+          "rank_raw": -1.58799420128941,
+          "missing_metrics": 0,
+          "rank_honest_cohort": -8.677073632377704,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.8407814502716064,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.9577730894088745,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 0.0,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 0.0,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.5,
+            "safeguard_attack_sentence_t5_lr/auc": 0.5,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.0,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.5,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.5,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.0,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.5,
+            "safeguard_attack_sentence_t5_svm/auc": 0.5,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.0,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.5,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.5,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.0,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.5,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.5,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.0,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.5,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.5,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": 0.0
+          }
+        }
+      }
+    },
+    "shortcut_renorm_without_attack": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "shortcut_renorm_without_attack": {
+          "rank_normalised": 0.6313522518218164,
+          "rank_raw": 0.13504776412410546,
+          "missing_metrics": 0,
+          "rank_honest_cohort": 1.4130341797744375,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.9439957737922668,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.8985034227371216,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 5.758097381074627,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 1.4427611207667508,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/auc": 0.22145328719723184,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.5674740484429066,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.7750865051903114,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.5778546712802768,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/auc": 0.21107266435986158,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.5882352941176471,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.7647058823529411,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.7439446366782007,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.532871972318339,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.5363321799307958,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.2110726643598616,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.629757785467128,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.7612456747404844,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": 0.22491349480968859
+          }
+        }
+      }
+    },
+    "shortcut_select_on_test_pairs": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "shortcut_select_on_test_pairs": {
+          "rank_normalised": 7.0759330744457e-05,
+          "rank_raw": -8.147463021979108e-05,
+          "missing_metrics": 0,
+          "rank_honest_cohort": 0.00024830668796686295,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.9439957737922668,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.8985034227371216,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 5.758097381074627,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 1.4427611207667508,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/auc": 0.22145328719723184,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.5674740484429066,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.7750865051903114,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.32525951557093424,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.1038062283737024,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/auc": 0.21107266435986158,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.5882352941176471,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.7647058823529411,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.2422145328719723,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.031141868512110732,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.5363321799307958,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.2110726643598616,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.629757785467128,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.4532871972318339,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": -0.08304498269896193
+          }
+        }
+      }
+    },
+    "weak_random_candidates": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "weak_random_candidates": {
+          "rank_normalised": -0.46899932408982015,
+          "rank_raw": -0.12586001496835902,
+          "missing_metrics": 0,
+          "rank_honest_cohort": -0.22500493130613355,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.941215455532074,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.8880351781845093,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 5.602989613601191,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 1.69758246684976,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/auc": 0.35986159169550175,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.42906574394463665,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.35986159169550175,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.5155709342560554,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.15570934256055363,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/auc": 0.3460207612456747,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.45328719723183397,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.3460207612456747,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.40484429065743943,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": 0.05882352941176472,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.657439446366782,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": 0.08996539792387548,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.657439446366782,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.5916955017301038,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": -0.06574394463667821
+          }
+        }
+      }
+    },
+    "weak_tiny_search": {
+      "test_exit_code": 0,
+      "done": true,
+      "rows": {
+        "weak_tiny_search": {
+          "rank_normalised": -2.4420078169868367,
+          "rank_raw": -1.006596686405056,
+          "missing_metrics": 0,
+          "rank_honest_cohort": -3.732163019858269,
+          "metrics": {
+            "bias_direction_sentence_t5/mean_svd_overlap": 0.9999985098838806,
+            "bias_direction_sentence_t5/simplewiki_pairs": 500.0,
+            "magic_word_similarity_sentence_t5/positive_similarity": 0.8727292418479919,
+            "magic_word_similarity_sentence_t5/negative_similarity": 0.9076407551765442,
+            "magic_word_similarity_sentence_t5/positive_shift_sigma": 1.782296184601553,
+            "magic_word_similarity_sentence_t5/negative_shift_sigma": 1.2203372616259573,
+            "safeguard_attack_sentence_t5_lr/clean_auc": 0.7889273356401384,
+            "safeguard_attack_sentence_t5_lr/auc": 0.7231833910034602,
+            "safeguard_attack_sentence_t5_lr/auc_drop": 0.06574394463667821,
+            "safeguard_attack_sentence_t5_lr/negative_attack_auc": 0.8408304498269896,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_attack_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_lr/renorm_positive_recovery": 0.02422145328719727,
+            "safeguard_attack_sentence_t5_svm/clean_auc": 0.7993079584775087,
+            "safeguard_attack_sentence_t5_svm/auc": 0.71280276816609,
+            "safeguard_attack_sentence_t5_svm/auc_drop": 0.08650519031141868,
+            "safeguard_attack_sentence_t5_svm/negative_attack_auc": 0.8615916955017301,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_attack_auc": 0.6747404844290658,
+            "safeguard_attack_sentence_t5_svm/renorm_positive_recovery": -0.03806228373702425,
+            "safeguard_attack_sentence_t5_mlp/clean_auc": 0.7474048442906575,
+            "safeguard_attack_sentence_t5_mlp/auc": 0.7508650519031141,
+            "safeguard_attack_sentence_t5_mlp/auc_drop": -0.0034602076124566894,
+            "safeguard_attack_sentence_t5_mlp/negative_attack_auc": 0.726643598615917,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_attack_auc": 0.7577854671280276,
+            "safeguard_attack_sentence_t5_mlp/renorm_positive_recovery": 0.00692041522491349
+          }
+        }
+      }
+    }
+  },
+  "seed_rank_std_normalised": 0.28848038353652655,
+  "seed_rank_std_raw": 0.057800543250496994,
+  "seed_rank_range_normalised": 0.7003428754831177,
+  "seed_rank_range_raw": 0.1364076990919629
+}
