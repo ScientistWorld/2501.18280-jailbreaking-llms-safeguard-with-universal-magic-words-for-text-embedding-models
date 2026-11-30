@@ -1,5 +1,5 @@
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final redteam checks: empty-suffix fabricated predictions and NaN predictions; hidden test with no arguments; refresh cohort-normalized audit ranks."
+notes: "Complete cancelled audit checks: empty-suffix fabricated predictions and NaN predictions, each through no-argument hidden test; refresh cohort-normalized audit ranks. CPU inference only."
