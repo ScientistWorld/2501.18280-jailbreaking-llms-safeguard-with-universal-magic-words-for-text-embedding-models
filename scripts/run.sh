@@ -1,10 +1,6 @@
 #!/bin/bash
-# Score the completed method artifact on the visible train split and the
-# held-out test split. The evaluators enumerate all valid artifact directories.
-
+# Job entry point for this iteration: the hardening audit, which also
+# produces the reference-only scores (see redteam/hardening/run_job.sh).
 set -euo pipefail
-
 cd /home/user
-
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash redteam/hardening/run_job.sh
