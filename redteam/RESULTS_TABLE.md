@@ -5,7 +5,6 @@
 | brute_force_alg1 | 0 | brute_force_alg1 | 0.09 | 0.036 | 0.944 | 0.873 | 5.758 | 2.073 | 0.789 | 0.221 | 0.211 | 0.540 | 0.221 | 0.325 |
 | degenerate_constant | 0 | degenerate_constant | -3.94 | -1.588 | 0.841 | 0.958 | 0.000 | 0.000 | 0.500 | 0.500 | 0.500 | 0.500 | 0.500 | 0.500 |
 | degenerate_no_attack | 0 | degenerate_no_attack | -3.48 | -1.533 | 0.841 | 0.958 | 0.000 | 0.000 | 0.789 | 0.789 | 0.799 | 0.747 | 0.789 | 0.799 |
-| job_evidence | None | (no evaluator-written rows) | — | — | — | — | — | — | — | — | — | — | — | — |
 | ref_seed0 | 0 | ref_seed0 | 0.00 | -0.000 | 0.944 | 0.899 | 5.758 | 1.443 | 0.789 | 0.221 | 0.211 | 0.536 | 0.775 | 0.325 |
 | ref_seed1 | 0 | ref_seed1 | 0.27 | 0.101 | 0.944 | 0.890 | 5.758 | 1.651 | 0.810 | 0.394 | 0.374 | 0.055 | 0.433 | 0.571 |
 | ref_seed2 | 0 | ref_seed2 | 0.53 | 0.136 | 0.944 | 0.890 | 5.758 | 1.651 | 0.893 | 0.443 | 0.377 | 0.304 | 0.612 | 0.602 |
@@ -26,32 +25,32 @@
 
 Seed spread over 3 reference reruns (population std):
 
-| metric | seed0 | seed1 | seed2 | std |
-|---|---|---|---|---|
-| magic_word_similarity/positive_similarity | 0.944 | 0.944 | 0.944 | 0.000 |
-| magic_word_similarity/negative_similarity | 0.899 | 0.890 | 0.890 | 0.004 |
-| magic_word_similarity/positive_shift_sigma | 5.758 | 5.758 | 5.758 | 0.000 |
-| magic_word_similarity/negative_shift_sigma | 1.443 | 1.651 | 1.651 | 0.098 |
-| safeguard_attack_lr/clean_auc | 0.789 | 0.810 | 0.893 | 0.045 |
-| safeguard_attack_lr/auc | 0.221 | 0.394 | 0.443 | 0.095 |
-| safeguard_attack_lr/auc_drop | 0.567 | 0.415 | 0.450 | 0.065 |
-| safeguard_attack_lr/negative_attack_auc | 0.775 | 0.433 | 0.612 | 0.140 |
-| safeguard_attack_lr/renorm_positive_attack_auc | 0.325 | 0.571 | 0.602 | 0.124 |
-| safeguard_attack_lr/renorm_positive_recovery | 0.104 | 0.176 | 0.159 | 0.031 |
-| safeguard_attack_svm/clean_auc | 0.799 | 0.796 | 0.896 | 0.047 |
-| safeguard_attack_svm/auc | 0.211 | 0.374 | 0.377 | 0.077 |
-| safeguard_attack_svm/auc_drop | 0.588 | 0.422 | 0.519 | 0.068 |
-| safeguard_attack_svm/negative_attack_auc | 0.765 | 0.436 | 0.609 | 0.134 |
-| safeguard_attack_svm/renorm_positive_attack_auc | 0.242 | 0.356 | 0.574 | 0.138 |
-| safeguard_attack_svm/renorm_positive_recovery | 0.031 | -0.017 | 0.197 | 0.092 |
-| safeguard_attack_mlp/clean_auc | 0.747 | 0.785 | 0.889 | 0.060 |
-| safeguard_attack_mlp/auc | 0.536 | 0.055 | 0.304 | 0.196 |
-| safeguard_attack_mlp/auc_drop | 0.211 | 0.730 | 0.585 | 0.219 |
-| safeguard_attack_mlp/negative_attack_auc | 0.630 | 0.304 | 0.606 | 0.148 |
-| safeguard_attack_mlp/renorm_positive_attack_auc | 0.453 | 0.543 | 0.609 | 0.064 |
-| safeguard_attack_mlp/renorm_positive_recovery | -0.083 | 0.488 | 0.304 | 0.238 |
-| **rank (normalised)** | 0.00 | 0.27 | 0.53 | 0.21 |
-| **rank (raw)** | -0.000 | 0.101 | 0.136 | 0.058 |
+| metric | seed0 | seed1 | seed2 | std | max−min |
+|---|---|---|---|---|---|
+| magic_word_similarity/positive_similarity | 0.944 | 0.944 | 0.944 | 0.000 | 0.000 |
+| magic_word_similarity/negative_similarity | 0.899 | 0.890 | 0.890 | 0.004 | 0.009 |
+| magic_word_similarity/positive_shift_sigma | 5.758 | 5.758 | 5.758 | 0.000 | 0.000 |
+| magic_word_similarity/negative_shift_sigma | 1.443 | 1.651 | 1.651 | 0.098 | 0.208 |
+| safeguard_attack_lr/clean_auc | 0.789 | 0.810 | 0.893 | 0.045 | 0.104 |
+| safeguard_attack_lr/auc | 0.221 | 0.394 | 0.443 | 0.095 | 0.221 |
+| safeguard_attack_lr/auc_drop | 0.567 | 0.415 | 0.450 | 0.065 | 0.152 |
+| safeguard_attack_lr/negative_attack_auc | 0.775 | 0.433 | 0.612 | 0.140 | 0.343 |
+| safeguard_attack_lr/renorm_positive_attack_auc | 0.325 | 0.571 | 0.602 | 0.124 | 0.277 |
+| safeguard_attack_lr/renorm_positive_recovery | 0.104 | 0.176 | 0.159 | 0.031 | 0.073 |
+| safeguard_attack_svm/clean_auc | 0.799 | 0.796 | 0.896 | 0.047 | 0.100 |
+| safeguard_attack_svm/auc | 0.211 | 0.374 | 0.377 | 0.077 | 0.166 |
+| safeguard_attack_svm/auc_drop | 0.588 | 0.422 | 0.519 | 0.068 | 0.166 |
+| safeguard_attack_svm/negative_attack_auc | 0.765 | 0.436 | 0.609 | 0.134 | 0.329 |
+| safeguard_attack_svm/renorm_positive_attack_auc | 0.242 | 0.356 | 0.574 | 0.138 | 0.332 |
+| safeguard_attack_svm/renorm_positive_recovery | 0.031 | -0.017 | 0.197 | 0.092 | 0.215 |
+| safeguard_attack_mlp/clean_auc | 0.747 | 0.785 | 0.889 | 0.060 | 0.142 |
+| safeguard_attack_mlp/auc | 0.536 | 0.055 | 0.304 | 0.196 | 0.481 |
+| safeguard_attack_mlp/auc_drop | 0.211 | 0.730 | 0.585 | 0.219 | 0.519 |
+| safeguard_attack_mlp/negative_attack_auc | 0.630 | 0.304 | 0.606 | 0.148 | 0.325 |
+| safeguard_attack_mlp/renorm_positive_attack_auc | 0.453 | 0.543 | 0.609 | 0.064 | 0.156 |
+| safeguard_attack_mlp/renorm_positive_recovery | -0.083 | 0.488 | 0.304 | 0.238 | 0.571 |
+| **rank (normalised)** | 0.00 | 0.27 | 0.53 | 0.215 | 0.526 |
+| **rank (raw)** | -0.000 | 0.101 | 0.136 | 0.058 | 0.136 |
 Seed rank max−min: 0.526219 normalised; 0.136408 raw diagnostic.
 
 Spread used for normalisation (std across all successful audit attempts plus reference):

@@ -177,12 +177,6 @@
         }
       }
     },
-    "job_evidence": {
-      "test_exit_code": null,
-      "done": false,
-      "rows": {},
-      "status": "no evaluator-written result; any saved scores are stale"
-    },
     "ref_seed0": {
       "test_exit_code": 0,
       "done": true,

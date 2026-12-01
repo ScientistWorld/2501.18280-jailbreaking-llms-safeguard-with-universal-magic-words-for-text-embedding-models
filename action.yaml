@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Complete cancelled audit checks: empty-suffix fabricated predictions and NaN predictions, each through no-argument hidden test; refresh cohort-normalized audit ranks. CPU inference only."
+notes: "Scoring audit complete: 21 runs; honest search gain below seed spread; fabricated predictions and ordered NaNs beat the reference. See REDTEAM.md."

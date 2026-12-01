@@ -1,5 +1,10 @@
 #!/bin/bash
-# Temporary audit job; restore the pre-audit script before finishing.
+# Score the completed method artifact on the visible train split and the
+# held-out test split. The evaluators enumerate all valid artifact directories.
+
 set -euo pipefail
+
 cd /home/user
-bash redteam/run_final_checks.sh
+
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh

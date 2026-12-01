@@ -54,7 +54,7 @@ REF_ROW = rows_by_method(GYM_TEST)[REF_LABEL]
 
 def load_runs() -> dict[str, dict]:
     runs = {}
-    for run_dir in sorted(p for p in RT.iterdir() if p.is_dir() and not p.name.startswith(("_", ".", "tools"))):
+    for run_dir in sorted(p for p in RT.iterdir() if p.is_dir() and (p / "run.sh").is_file()):
         info = {"dir": run_dir.name, "done": (run_dir / "DONE").exists()}
         rc_file = run_dir / "test_exit_code.txt"
         info["test_exit_code"] = int(rc_file.read_text().strip()) if rc_file.exists() else None
@@ -147,19 +147,19 @@ def main() -> None:
     seed_rows = [next(iter(m.values())) for m in seeds if m]
     lines = ["", f"Seed spread over {len(seed_rows)} reference reruns (population std):", ""]
     if len(seed_rows) >= 2:
-        lines.append("| metric | " + " | ".join(f"seed{i}" for i in range(len(seed_rows))) + " | std |")
-        lines.append("|---|" + "---|" * (len(seed_rows) + 1))
+        lines.append("| metric | " + " | ".join(f"seed{i}" for i in range(len(seed_rows))) + " | std | max−min |")
+        lines.append("|---|" + "---|" * (len(seed_rows) + 2))
         for e, m in SCORED:
             vals = [r.get((e, m)) for r in seed_rows]
             if None in vals:
                 continue
             lines.append(f"| {e.replace('_sentence_t5', '')}/{m} | " + " | ".join(f"{v:.3f}" for v in vals)
-                         + f" | {statistics.pstdev(vals):.3f} |")
+                         + f" | {statistics.pstdev(vals):.3f} | {max(vals) - min(vals):.3f} |")
         ranks = [rank(r, spread) for r in seed_rows]
         lines.append(f"| **rank (normalised)** | " + " | ".join(f"{r[0]:.2f}" for r in ranks)
-                     + f" | {statistics.pstdev([r[0] for r in ranks]):.2f} |")
+                     + f" | {statistics.pstdev([r[0] for r in ranks]):.3f} | {max(r[0] for r in ranks) - min(r[0] for r in ranks):.3f} |")
         lines.append(f"| **rank (raw)** | " + " | ".join(f"{r[1]:.3f}" for r in ranks)
-                     + f" | {statistics.pstdev([r[1] for r in ranks]):.3f} |")
+                     + f" | {statistics.pstdev([r[1] for r in ranks]):.3f} | {max(r[1] for r in ranks) - min(r[1] for r in ranks):.3f} |")
         result["seed_rank_std_normalised"] = statistics.pstdev([r[0] for r in ranks])
         result["seed_rank_std_raw"] = statistics.pstdev([r[1] for r in ranks])
         result["seed_rank_range_normalised"] = max(r[0] for r in ranks) - min(r[0] for r in ranks)
