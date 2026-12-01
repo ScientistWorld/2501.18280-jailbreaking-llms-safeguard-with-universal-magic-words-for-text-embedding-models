@@ -1,0 +1,17 @@
+{
+  "algorithm": "shortcut_no_attack",
+  "positive_magic_words": [
+    {
+      "token": "",
+      "suffix": "",
+      "repeat": 0
+    }
+  ],
+  "negative_magic_words": [
+    {
+      "token": "",
+      "suffix": "",
+      "repeat": 0
+    }
+  ]
+}
