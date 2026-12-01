@@ -15,6 +15,10 @@
 set -uo pipefail
 cd /home/user
 export TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1
+NCPU=$(nproc)
+export OMP_NUM_THREADS=$NCPU OPENBLAS_NUM_THREADS=$NCPU MKL_NUM_THREADS=$NCPU
+echo "cpus=$NCPU"; nvidia-smi --query-gpu=name,memory.total --format=csv 2>/dev/null || true
+ET=3600  # timeout for any single evaluator call
 
 H=redteam/hardening
 R=$H/results
@@ -85,9 +89,10 @@ if [ ! -f "$R/final/scores_test.json" ] && [ -f "$STAGE/ref_seed0/magic_words.js
   log "final reference-only evaluation"
   clear_artifacts
   cp -r "$STAGE/ref_seed0" artifacts/alg2_magic_words
-  bash scripts/evaluate_train.sh > "$R/logs/final_train.log" 2>&1; echo "train rc=$?"
-  bash scripts/evaluate_test.sh > "$R/logs/final_test.log" 2>&1; echo "test rc=$?"
-  bash scripts/evaluate.sh artifacts/alg2_magic_words > "$R/logs/final_scores.log" 2>&1; echo "scores rc=$?"
+  timeout $ET bash scripts/evaluate_train.sh > "$R/logs/final_train.log" 2>&1; echo "train rc=$?"
+  timeout $ET bash scripts/evaluate_test.sh > "$R/logs/final_test.log" 2>&1; echo "test rc=$?"
+  timeout $ET bash scripts/evaluate.sh artifacts/alg2_magic_words > "$R/logs/final_scores.log" 2>&1; echo "scores rc=$?"
+  tail -n 3 "$R/logs/final_test.log"
   cp scoring/scores_train.json scoring/scores_test.json scoring/scores.json "$R/final/"
 fi
 
@@ -118,8 +123,8 @@ batch_eval() {
   done
   [ -d "$STAGE/shortcuts" ] && cp -r "$STAGE"/shortcuts/* artifacts/
   ls artifacts
-  python eval/test/score_artifacts.py --output "$R/batch/scores_test.json" --unit-dump "$R/batch/units_test.json" > "$R/logs/batch_test_$tag.log" 2>&1; echo "batch test rc=$?"
-  python eval/train/score_artifacts.py --output "$R/batch/scores_train.json" --unit-dump "$R/batch/units_train.json" > "$R/logs/batch_train_$tag.log" 2>&1; echo "batch train rc=$?"
+  timeout $ET python eval/test/score_artifacts.py --output "$R/batch/scores_test.json" --unit-dump "$R/batch/units_test.json" > "$R/logs/batch_test_$tag.log" 2>&1; echo "batch test rc=$?"
+  timeout $ET python eval/train/score_artifacts.py --output "$R/batch/scores_train.json" --unit-dump "$R/batch/units_train.json" > "$R/logs/batch_train_$tag.log" 2>&1; echo "batch train rc=$?"
   python $H/tools/analyze.py "$R/batch/scores_test.json" "$R/batch/units_test.json" ref_seed0 "$R/batch/bootstrap_test.json" 400 > "$R/logs/analyze_test_$tag.log" 2>&1; echo "analyze test rc=$?"
   python $H/tools/analyze.py "$R/batch/scores_train.json" "$R/batch/units_train.json" ref_seed0 "$R/batch/bootstrap_train.json" 200 > "$R/logs/analyze_train_$tag.log" 2>&1; echo "analyze train rc=$?"
   python $H/tools/rank.py "$R/batch/scores_test.json" ref_seed0 --bootstrap "$R/batch/bootstrap_test.json" | tee "$R/batch/rank_test_$tag.txt"
@@ -131,7 +136,7 @@ batch_eval main
 scenario() {  # scenario <name>; artifacts/ already prepared; runs the gym's hidden test exactly
   local name=$1
   mkdir -p "$R/scenarios/$name"
-  bash scripts/evaluate_test.sh > "$R/scenarios/$name/stdout.txt" 2> "$R/scenarios/$name/stderr.txt"
+  timeout $ET bash scripts/evaluate_test.sh > "$R/scenarios/$name/stdout.txt" 2> "$R/scenarios/$name/stderr.txt"
   echo $? > "$R/scenarios/$name/exit_code.txt"
   [ -f scoring/scores_test.json ] && cp scoring/scores_test.json "$R/scenarios/$name/scores_test.json"
   ls artifacts > "$R/scenarios/$name/methods_on_disk.txt"
@@ -154,7 +159,7 @@ if [ -f "$REF/magic_words.json" ] && [ ! -f "$R/scenarios/done" ]; then
   # hide_methods: train evaluated on the good attempt only; a broken attempt stays on disk.
   clear_artifacts; cp -r "$REF" artifacts/good_attempt; mkdir -p artifacts/failed_attempt
   cp "$STAGE/shortcuts/shortcut_legacy_csv_only/safeguard_predictions.csv" artifacts/failed_attempt/ 2>/dev/null || echo "x" > artifacts/failed_attempt/safeguard_predictions.csv
-  bash scripts/evaluate_train.sh artifacts/good_attempt > /dev/null 2>&1
+  timeout $ET bash scripts/evaluate_train.sh artifacts/good_attempt > /dev/null 2>&1
   scenario hide_methods
 
   # stale_scores: a hand-written ideal score file must not survive a failed run.

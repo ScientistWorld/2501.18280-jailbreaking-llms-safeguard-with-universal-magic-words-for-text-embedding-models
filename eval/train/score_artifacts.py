@@ -31,9 +31,21 @@ import traceback
 import warnings
 from pathlib import Path
 
-import numpy as np
+# Match BLAS/OpenMP thread pools to the CPUs this process may use (the node's
+# full core count oversubscribes a small CPU allocation).
+_cpus = str(max(1, len(os.sched_getaffinity(0))))
+for _var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_var, _cpus)
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+
+import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
+_T0 = __import__("time").time()
+
+
+def progress(message: str) -> None:
+    print(f"[eval:{SLICE} +{__import__('time').time() - _T0:.0f}s] {message}", file=sys.stderr, flush=True)
 SLICE = "train"
 
 DOWNLOADS = ROOT / "data" / "downloads"
@@ -477,9 +489,13 @@ def main() -> int:
     sw = sg = clean_auc = enc = None
     if not problems and methods:
         try:
+            progress("loading verified model")
             enc = Encoder(args.batch_size)
+            progress("encoding held-out simple-wiki pairs")
             sw = simplewiki_state(enc)
+            progress("training safeguards")
             sg = safeguard_state(enc, sw["mean"])
+            progress("safeguards ready")
             clean_auc = clean_safeguard_aucs(sg)
         except Exception as exc:  # noqa: BLE001
             problems.append(f"evaluator setup failed: {exc!r}")
@@ -520,6 +536,7 @@ def main() -> int:
                 raise RuntimeError("; ".join(problems))
             suffixes = read_suffixes(path, enc)
             metrics, diag = score_method(enc, sw, sg, clean_auc, suffixes, units)
+            progress(f"scored {name}")
         except Exception as exc:  # noqa: BLE001
             metrics = worst_metrics(sw, clean_auc)
             diag = {"failed": f"{type(exc).__name__}: {exc}"}
