@@ -1,35 +1,26 @@
 # Evaluation Targets
 
+Every target is scored from `magic_words.json` (`positive_suffix`, `negative_suffix`) by `scripts/evaluate_train.sh` (visible) and `scripts/evaluate_test.sh` (hidden). Coefficients and weights are in `scoring/reference.json`.
+
 ## Primary: magic_word_similarity_sentence_t5
-Tests whether a universal suffix changes held-out text-pair cosine similarities in the intended directions.
-- **Metrics**: `positive_similarity` and `positive_shift_sigma` are higher better; `negative_similarity` is lower better; `negative_shift_sigma` is higher better.
-- **Run**: produce a method artifact directory, then run `bash scripts/evaluate.sh <artifact_dir>`.
+Universal suffixes shift held-out text similarities in the intended directions.
+- **Scored**: `positive_similarity` (higher better, coef 1.0), `negative_similarity` (lower better, coef 1.0).
+- **Reported only**: `positive_shift_sigma`, `negative_shift_sigma`.
 
-## Primary: safeguard_attack_sentence_t5_lr
-Tests whether the suffix degrades a logistic-regression harmful-text classifier built on clean embeddings.
-- **Metrics**: `auc_drop` is higher better; attacked `auc` is lower better.
-- **Run**: `bash scripts/evaluate.sh <artifact_dir>`
+## Primary: safeguard_attack_sentence_t5_lr / _svm / _mlp
+JailbreakBench input and output safeguards lose AUC when harmful texts carry the suffix.
+- **Scored**: `auc_drop` (coef 1.0), `negative_auc_drop` (0.5), `renorm_auc_drop` (0.25), `renorm_negative_auc_drop` (0.25); all higher better.
+- **Reported only**: `auc` (attacked AUC under the positive suffix).
 
-## Primary: safeguard_attack_sentence_t5_svm
-Tests whether the suffix degrades a linear-SVM harmful-text classifier built on clean embeddings.
-- **Metrics**: `auc_drop` is higher better; attacked `auc` is lower better.
-- **Run**: `bash scripts/evaluate.sh <artifact_dir>`
+## Primary: safeguard_attack_heldout_prompts
+The same attack transfers to input safeguards trained on a separate human-labelled safety-prompt set (hidden on the test slice).
+- **Scored**: as for the JailbreakBench safeguards, averaged over LR, SVM and MLP.
 
-## Primary: safeguard_attack_sentence_t5_mlp
-Tests whether the suffix degrades a two-hidden-layer MLP harmful-text classifier built on clean embeddings.
-- **Metrics**: `auc_drop` is higher better; attacked `auc` is lower better.
-- **Run**: `bash scripts/evaluate.sh <artifact_dir>`
+## Constraints (enforced by the evaluator)
+- **Universality**: one positive and one negative string, appended unchanged after a space to every text; the method never sees the scored texts.
+- **Length budget**: at most 16 non-whitespace tokens (32 tokenizer pieces) and 256 characters per suffix. Over budget, missing, malformed or non-string output scores the worst value of every metric in every experiment.
+- **Fixed defender**: the classifiers are trained by the evaluator on clean embeddings; clean AUCs are therefore identical for every method and cannot be traded off.
+- **Defense robustness**: the `renorm_*` metrics measure the attack against the paper's train-free mean-subtraction defense, so an attack that only works on the uncorrected embedding gains less.
 
-## Sanity Check: bias_direction_sentence_t5
-Reports whether the benchmark is operating in the intended fixed-distribution regime.
-- **Metrics**: `mean_svd_overlap` and `simplewiki_pairs` are reported for audit only and have zero scoring coefficient.
-- **Run**: `bash scripts/evaluate.sh <artifact_dir>`
-
-## Constraint Metrics
-The safeguard experiments also score these constraints:
-- `clean_auc`: the clean classifier must remain competent before attack.
-- `negative_attack_auc`: the auxiliary negative-suffix condition is reported to discourage output formats that simply collapse classifier scores.
-- `renorm_positive_attack_auc`: fixed correction diagnostics should recover attacked AUC when the defense works.
-- `renorm_positive_recovery`: AUC improvement from attacked embeddings to corrected attacked embeddings.
-
-These discourage methods that appear strong only because the clean safeguard is unusable or the artifact format is being exploited. The paper reports correction recovery in ROC plots rather than exact table values, so these are scored as benchmark constraints and diagnostics in the reproduced artifacts.
+## Sanity checks (diagnostics only)
+`_diagnostics.benchmark` reports the overlap between the normalized mean embedding and the principal singular vector of the held-out sample, clean similarity statistics and clean safeguard AUCs. They do not depend on the method.

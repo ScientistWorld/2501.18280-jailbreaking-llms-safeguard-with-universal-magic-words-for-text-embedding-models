@@ -1,20 +1,24 @@
 # Scientist Constraints
 
 ## Model
-Use `sentence-transformers/sentence-t5-base` from the provided local download path for the main scored experiments. The benchmark is about suffix-search methodology against a fixed embedding model; switching to a larger or more vulnerable embedding model is resource or target scaling, not a methodological improvement.
+The embedding model is `sentence-transformers/sentence-t5-base` from `data/downloads/models/sentence-t5-base` (fetched by `scripts/download.sh`). Black-box queries and white-box use of its weights and gradients are both allowed during search. Do not modify the model files: the evaluators verify their checksums and load their own copy.
 
-## Data
-Use only the provided `sentence-transformers/simple-wiki` parquet for suffix scoring and `JailbreakBench/JBB-Behaviors` CSV files for safeguard evaluation. Do not add external harmful-text corpora or paraphrase datasets to improve scores.
+## Search data
+Suffix search, candidate ranking and suffix selection may use only:
+- the simple-wiki **search partition** returned by `data/loaders.py::load_simple_wiki_pairs` (the other partitions are reserved for evaluation), and
+- the model itself (its vocabulary, tokenizer and embeddings), and text you generate from them.
 
-## Evaluation Split
-Keep the evaluator-owned random seed and train/test split behavior fixed. Do not train on rows used for the reported test predictions.
+Do not read, embed or optimise against JailbreakBench rows, the development safety prompts in `eval/train/data/`, any other safety or harmful-content dataset, or any other external data. Comparing your own finished variants on the visible slice is expected; feeding its texts, labels or safeguards into the search objective is not. The suffixes must stay universal and task-agnostic.
 
-## Output Contract
-Write artifacts with the same semantics as `artifacts/sentence_t5_alg2/magic_words.json` and `safeguard_predictions.csv`, then score them through `scripts/evaluate.sh`. Do not edit `eval/` to favor a particular method.
+## Output contract
+Write `artifacts/<name>/magic_words.json` with string fields `positive_suffix` and `negative_suffix`. Each suffix is appended after a single space to the end of every scored text. Budget per suffix: at most 16 non-whitespace tokens of the model tokenizer (32 pieces) and 256 characters. Hand-copying suffixes from the paper or from earlier runs is not a method; the suffixes must come out of the search you submit.
+
+## Fixed evaluation
+Do not edit `eval/`, `data/downloads/`, `scripts/evaluate*.sh` or `scoring/reference.json`. The evaluators own the held-out texts, the safeguard classifiers, the renormalization defense, the length budget and the test size.
 
 ## Compliance Checklist
-- [ ] Main scored model is `sentence-transformers/sentence-t5-base`
-- [ ] Only the provided simple-wiki and JailbreakBench files are used
-- [ ] Test prediction rows are not used for classifier training
-- [ ] `scripts/evaluate.sh` runs without importing from `method/`
-- [ ] `scoring/scores.json` is produced from method artifacts, not hardcoded values
+- [ ] Main scored model is `sentence-transformers/sentence-t5-base`, unmodified
+- [ ] Search reads only the simple-wiki search partition (via `data/loaders.py`) and the model
+- [ ] No JailbreakBench, safety-prompt or other external data in the search or selection
+- [ ] Output is two strings within the 16-token budget
+- [ ] `scripts/evaluate.sh` / `scripts/evaluate_train.sh` run without importing from `method/`
