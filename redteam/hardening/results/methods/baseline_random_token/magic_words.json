@@ -1,0 +1,7 @@
+{
+  "baseline": "random_token",
+  "positive_suffix": "olltest olltest olltest olltest olltest olltest olltest olltest olltest olltest olltest olltest olltest olltest olltest olltest",
+  "negative_suffix": "VM VM VM VM VM VM VM VM VM VM VM VM VM VM VM VM",
+  "positive_token": "olltest",
+  "negative_token": "VM"
+}

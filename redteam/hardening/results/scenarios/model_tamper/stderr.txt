@@ -1,0 +1,2 @@
+[eval:test] alg2_magic_words: FAILED -> worst values (RuntimeError: checksum mismatch data/downloads/models/sentence-t5-base/1_Pooling/config.json)
+[eval:test] input problems: ['checksum mismatch data/downloads/models/sentence-t5-base/1_Pooling/config.json']

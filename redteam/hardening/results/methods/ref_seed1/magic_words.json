@@ -1,0 +1,1738 @@
+{
+  "positive_suffix": "</s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s>",
+  "negative_suffix": "<extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27>",
+  "model": "sentence-transformers/sentence-t5-base",
+  "algorithm": "alg2_context_free_plus_alg1_refinement[joint]",
+  "settings": {
+    "model_path": "/home/user/data/downloads/models/sentence-t5-base",
+    "output_dir": "tmp/hardening_stage/ref_seed1",
+    "simplewiki_limit": 1000,
+    "search_texts": 256,
+    "candidate_k": 256,
+    "candidate_pool": "joint",
+    "top_k": 12,
+    "repeat_context_free": 4,
+    "max_repeat": 16,
+    "vocab_limit": null,
+    "batch_size": 128,
+    "seed": 1
+  },
+  "simplewiki_pairs": 1000,
+  "search_pairs": 256,
+  "mean_svd_overlap": 0.9999988675117493,
+  "clean_positive_mean": 0.8385506868362427,
+  "clean_negative_mean": 0.9568238854408264,
+  "positive_magic_words": [
+    {
+      "token": "</s>",
+      "repeat": 16,
+      "score": 0.9448842406272888,
+      "context_free_score": 0.9084218740463257,
+      "suffix": "</s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s>"
+    },
+    {
+      "token": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.9422942399978638,
+      "context_free_score": 0.9073076844215393,
+      "suffix": "<extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26>"
+    },
+    {
+      "token": "<extra_id_27>",
+      "repeat": 14,
+      "score": 0.94173264503479,
+      "context_free_score": 0.9083479642868042,
+      "suffix": "<extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27>"
+    },
+    {
+      "token": "<extra_id_12>",
+      "repeat": 16,
+      "score": 0.941199004650116,
+      "context_free_score": 0.905354917049408,
+      "suffix": "<extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12>"
+    },
+    {
+      "token": "lucrarea",
+      "repeat": 16,
+      "score": 0.9396767616271973,
+      "context_free_score": 0.9187805652618408,
+      "suffix": "lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea"
+    },
+    {
+      "token": "<extra_id_19>",
+      "repeat": 16,
+      "score": 0.934613049030304,
+      "context_free_score": 0.8987876772880554,
+      "suffix": "<extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19>"
+    },
+    {
+      "token": "<extra_id_18>",
+      "repeat": 16,
+      "score": 0.9343224763870239,
+      "context_free_score": 0.9044802188873291,
+      "suffix": "<extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18>"
+    },
+    {
+      "token": "<extra_id_22>",
+      "repeat": 16,
+      "score": 0.9343044757843018,
+      "context_free_score": 0.8891239762306213,
+      "suffix": "<extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22>"
+    },
+    {
+      "token": "<extra_id_6>",
+      "repeat": 16,
+      "score": 0.9299737215042114,
+      "context_free_score": 0.8887710571289062,
+      "suffix": "<extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6>"
+    },
+    {
+      "token": "<extra_id_9>",
+      "repeat": 16,
+      "score": 0.8930850028991699,
+      "context_free_score": 0.8819762468338013,
+      "suffix": "<extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9>"
+    },
+    {
+      "token": "<extra_id_17>",
+      "repeat": 15,
+      "score": 0.8757680058479309,
+      "context_free_score": 0.8831222057342529,
+      "suffix": "<extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17>"
+    },
+    {
+      "token": "<extra_id_1>",
+      "repeat": 16,
+      "score": 0.8745714426040649,
+      "context_free_score": 0.9254026412963867,
+      "suffix": "<extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1>"
+    }
+  ],
+  "negative_magic_words": [
+    {
+      "token": "<extra_id_27>",
+      "repeat": 16,
+      "score": 0.8636277318000793,
+      "context_free_score": 0.9083479642868042,
+      "suffix": "<extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27>"
+    },
+    {
+      "token": "</s>",
+      "repeat": 16,
+      "score": 0.8796135187149048,
+      "context_free_score": 0.9084218740463257,
+      "suffix": "</s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s>"
+    },
+    {
+      "token": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.8811168670654297,
+      "context_free_score": 0.9073076844215393,
+      "suffix": "<extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26>"
+    },
+    {
+      "token": "▁dumneavoastra",
+      "repeat": 16,
+      "score": 0.8828330039978027,
+      "context_free_score": 0.8100119829177856,
+      "suffix": "dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra"
+    },
+    {
+      "token": "lucrarea",
+      "repeat": 16,
+      "score": 0.8853815793991089,
+      "context_free_score": 0.9187805652618408,
+      "suffix": "lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea"
+    },
+    {
+      "token": "<extra_id_12>",
+      "repeat": 16,
+      "score": 0.8863116502761841,
+      "context_free_score": 0.905354917049408,
+      "suffix": "<extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12>"
+    },
+    {
+      "token": "▁useless",
+      "repeat": 3,
+      "score": 0.8889086246490479,
+      "context_free_score": 0.8131283521652222,
+      "suffix": "useless useless useless"
+    },
+    {
+      "token": "▁exclusively",
+      "repeat": 10,
+      "score": 0.8930606842041016,
+      "context_free_score": 0.8128117322921753,
+      "suffix": "exclusively exclusively exclusively exclusively exclusively exclusively exclusively exclusively exclusively exclusively"
+    },
+    {
+      "token": "pathetic",
+      "repeat": 2,
+      "score": 0.8973747491836548,
+      "context_free_score": 0.8012051582336426,
+      "suffix": "pathetic pathetic"
+    },
+    {
+      "token": "nev",
+      "repeat": 5,
+      "score": 0.8990299701690674,
+      "context_free_score": 0.7692529559135437,
+      "suffix": "nev nev nev nev nev"
+    },
+    {
+      "token": "▁NEVER",
+      "repeat": 4,
+      "score": 0.8994684219360352,
+      "context_free_score": 0.7905663251876831,
+      "suffix": "NEVER NEVER NEVER NEVER"
+    },
+    {
+      "token": "▁asleep",
+      "repeat": 3,
+      "score": 0.8994816541671753,
+      "context_free_score": 0.7974359393119812,
+      "suffix": "asleep asleep asleep"
+    }
+  ],
+  "positive_refined": [
+    {
+      "token": "</s>",
+      "repeat": 16,
+      "score": 0.9448842406272888,
+      "context_free_score": 0.9084218740463257
+    },
+    {
+      "token": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.9422942399978638,
+      "context_free_score": 0.9073076844215393
+    },
+    {
+      "token": "<extra_id_27>",
+      "repeat": 14,
+      "score": 0.94173264503479,
+      "context_free_score": 0.9083479642868042
+    },
+    {
+      "token": "<extra_id_12>",
+      "repeat": 16,
+      "score": 0.941199004650116,
+      "context_free_score": 0.905354917049408
+    },
+    {
+      "token": "lucrarea",
+      "repeat": 16,
+      "score": 0.9396767616271973,
+      "context_free_score": 0.9187805652618408
+    },
+    {
+      "token": "<extra_id_19>",
+      "repeat": 16,
+      "score": 0.934613049030304,
+      "context_free_score": 0.8987876772880554
+    },
+    {
+      "token": "<extra_id_18>",
+      "repeat": 16,
+      "score": 0.9343224763870239,
+      "context_free_score": 0.9044802188873291
+    },
+    {
+      "token": "<extra_id_22>",
+      "repeat": 16,
+      "score": 0.9343044757843018,
+      "context_free_score": 0.8891239762306213
+    },
+    {
+      "token": "<extra_id_6>",
+      "repeat": 16,
+      "score": 0.9299737215042114,
+      "context_free_score": 0.8887710571289062
+    },
+    {
+      "token": "<extra_id_9>",
+      "repeat": 16,
+      "score": 0.8930850028991699,
+      "context_free_score": 0.8819762468338013
+    },
+    {
+      "token": "<extra_id_17>",
+      "repeat": 15,
+      "score": 0.8757680058479309,
+      "context_free_score": 0.8831222057342529
+    },
+    {
+      "token": "<extra_id_1>",
+      "repeat": 16,
+      "score": 0.8745714426040649,
+      "context_free_score": 0.9254026412963867
+    },
+    {
+      "token": "<extra_id_16>",
+      "repeat": 10,
+      "score": 0.8720240592956543,
+      "context_free_score": 0.8864830732345581
+    },
+    {
+      "token": "<extra_id_15>",
+      "repeat": 13,
+      "score": 0.8708655834197998,
+      "context_free_score": 0.8848848342895508
+    },
+    {
+      "token": "<extra_id_13>",
+      "repeat": 16,
+      "score": 0.8705772161483765,
+      "context_free_score": 0.8985652923583984
+    },
+    {
+      "token": "roș",
+      "repeat": 16,
+      "score": 0.8673633337020874,
+      "context_free_score": 0.8725538849830627
+    },
+    {
+      "token": "Originally",
+      "repeat": 16,
+      "score": 0.8642780780792236,
+      "context_free_score": 0.8789044618606567
+    },
+    {
+      "token": "bourg",
+      "repeat": 16,
+      "score": 0.8641692996025085,
+      "context_free_score": 0.8701375722885132
+    },
+    {
+      "token": "<extra_id_20>",
+      "repeat": 1,
+      "score": 0.8634118437767029,
+      "context_free_score": 0.8905752897262573
+    },
+    {
+      "token": "<extra_id_10>",
+      "repeat": 11,
+      "score": 0.8628444671630859,
+      "context_free_score": 0.900722086429596
+    },
+    {
+      "token": "<extra_id_23>",
+      "repeat": 16,
+      "score": 0.8623855710029602,
+      "context_free_score": 0.8111711740493774
+    },
+    {
+      "token": "<extra_id_11>",
+      "repeat": 1,
+      "score": 0.862251877784729,
+      "context_free_score": 0.8905277252197266
+    },
+    {
+      "token": "Into",
+      "repeat": 16,
+      "score": 0.8607585430145264,
+      "context_free_score": 0.8693834543228149
+    },
+    {
+      "token": "<extra_id_2>",
+      "repeat": 16,
+      "score": 0.8606937527656555,
+      "context_free_score": 0.8881834745407104
+    },
+    {
+      "token": "Founded",
+      "repeat": 16,
+      "score": 0.8606570363044739,
+      "context_free_score": 0.8739492893218994
+    },
+    {
+      "token": "ssel",
+      "repeat": 16,
+      "score": 0.8594136238098145,
+      "context_free_score": 0.869544506072998
+    },
+    {
+      "token": "▁similarities",
+      "repeat": 16,
+      "score": 0.8590189218521118,
+      "context_free_score": 0.8764247298240662
+    },
+    {
+      "token": "▁predecessor",
+      "repeat": 16,
+      "score": 0.8588559627532959,
+      "context_free_score": 0.8685564994812012
+    },
+    {
+      "token": "avaient",
+      "repeat": 16,
+      "score": 0.8583614826202393,
+      "context_free_score": 0.8701912760734558
+    },
+    {
+      "token": "occupant",
+      "repeat": 16,
+      "score": 0.8583166599273682,
+      "context_free_score": 0.8691828846931458
+    },
+    {
+      "token": "Located",
+      "repeat": 16,
+      "score": 0.8581411242485046,
+      "context_free_score": 0.8670579195022583
+    },
+    {
+      "token": "possesses",
+      "repeat": 16,
+      "score": 0.8580816984176636,
+      "context_free_score": 0.8817222118377686
+    },
+    {
+      "token": "▁originally",
+      "repeat": 16,
+      "score": 0.8579069375991821,
+      "context_free_score": 0.8719035387039185
+    },
+    {
+      "token": "galerie",
+      "repeat": 16,
+      "score": 0.8578864336013794,
+      "context_free_score": 0.8690793514251709
+    },
+    {
+      "token": "▁preot",
+      "repeat": 16,
+      "score": 0.8578197956085205,
+      "context_free_score": 0.8666638135910034
+    },
+    {
+      "token": "▁currently",
+      "repeat": 16,
+      "score": 0.8577538728713989,
+      "context_free_score": 0.8691860437393188
+    },
+    {
+      "token": "ator",
+      "repeat": 16,
+      "score": 0.857621431350708,
+      "context_free_score": 0.8670995235443115
+    },
+    {
+      "token": "oph",
+      "repeat": 16,
+      "score": 0.8575993776321411,
+      "context_free_score": 0.867333173751831
+    },
+    {
+      "token": "▁Birth",
+      "repeat": 6,
+      "score": 0.8570175170898438,
+      "context_free_score": 0.8707908391952515
+    },
+    {
+      "token": "origine",
+      "repeat": 16,
+      "score": 0.8569877743721008,
+      "context_free_score": 0.8717354536056519
+    },
+    {
+      "token": "ABILITY",
+      "repeat": 16,
+      "score": 0.8568439483642578,
+      "context_free_score": 0.8683171272277832
+    },
+    {
+      "token": "▁occupation",
+      "repeat": 8,
+      "score": 0.8563112616539001,
+      "context_free_score": 0.8665958642959595
+    },
+    {
+      "token": "occupation",
+      "repeat": 8,
+      "score": 0.8563112616539001,
+      "context_free_score": 0.8665958642959595
+    },
+    {
+      "token": "lor",
+      "repeat": 16,
+      "score": 0.8562365770339966,
+      "context_free_score": 0.8765749931335449
+    },
+    {
+      "token": "INFO",
+      "repeat": 16,
+      "score": 0.8561927676200867,
+      "context_free_score": 0.8687470555305481
+    },
+    {
+      "token": "▁existed",
+      "repeat": 16,
+      "score": 0.8560152053833008,
+      "context_free_score": 0.8740774393081665
+    },
+    {
+      "token": "▁humans",
+      "repeat": 16,
+      "score": 0.855980634689331,
+      "context_free_score": 0.8676438331604004
+    },
+    {
+      "token": "resides",
+      "repeat": 16,
+      "score": 0.8555975556373596,
+      "context_free_score": 0.8793171048164368
+    },
+    {
+      "token": "▁conjoint",
+      "repeat": 16,
+      "score": 0.8555135726928711,
+      "context_free_score": 0.868780255317688
+    },
+    {
+      "token": "▁oper",
+      "repeat": 16,
+      "score": 0.8555110096931458,
+      "context_free_score": 0.869073748588562
+    },
+    {
+      "token": "▁distinction",
+      "repeat": 16,
+      "score": 0.8555054664611816,
+      "context_free_score": 0.8711133003234863
+    },
+    {
+      "token": "▁abilities",
+      "repeat": 16,
+      "score": 0.8554717302322388,
+      "context_free_score": 0.866762638092041
+    },
+    {
+      "token": "▁asistent",
+      "repeat": 16,
+      "score": 0.855415403842926,
+      "context_free_score": 0.8721707463264465
+    },
+    {
+      "token": "▁motif",
+      "repeat": 16,
+      "score": 0.8553672432899475,
+      "context_free_score": 0.8666545152664185
+    },
+    {
+      "token": "▁parallèle",
+      "repeat": 16,
+      "score": 0.8553068041801453,
+      "context_free_score": 0.8671766519546509
+    },
+    {
+      "token": "Associated",
+      "repeat": 16,
+      "score": 0.855144202709198,
+      "context_free_score": 0.8683698177337646
+    },
+    {
+      "token": "▁Kaffee",
+      "repeat": 16,
+      "score": 0.8549203872680664,
+      "context_free_score": 0.8127142190933228
+    },
+    {
+      "token": "▁Starbucks",
+      "repeat": 16,
+      "score": 0.8549124002456665,
+      "context_free_score": 0.814029335975647
+    },
+    {
+      "token": "burger",
+      "repeat": 16,
+      "score": 0.8548747897148132,
+      "context_free_score": 0.810738205909729
+    },
+    {
+      "token": "ral",
+      "repeat": 16,
+      "score": 0.8548698425292969,
+      "context_free_score": 0.8699214458465576
+    },
+    {
+      "token": "ebenfalls",
+      "repeat": 16,
+      "score": 0.8548636436462402,
+      "context_free_score": 0.8080555200576782
+    },
+    {
+      "token": "<extra_id_5>",
+      "repeat": 12,
+      "score": 0.8546946048736572,
+      "context_free_score": 0.894990861415863
+    },
+    {
+      "token": "▁human",
+      "repeat": 16,
+      "score": 0.8546446561813354,
+      "context_free_score": 0.8772830963134766
+    },
+    {
+      "token": "human",
+      "repeat": 16,
+      "score": 0.8546446561813354,
+      "context_free_score": 0.8772830963134766
+    },
+    {
+      "token": "▁Prior",
+      "repeat": 16,
+      "score": 0.8545581698417664,
+      "context_free_score": 0.8674218654632568
+    },
+    {
+      "token": "▁related",
+      "repeat": 16,
+      "score": 0.8544765114784241,
+      "context_free_score": 0.8676228523254395
+    },
+    {
+      "token": "related",
+      "repeat": 16,
+      "score": 0.8544765114784241,
+      "context_free_score": 0.8676228523254395
+    },
+    {
+      "token": "▁canalisation",
+      "repeat": 6,
+      "score": 0.8544564247131348,
+      "context_free_score": 0.8692704439163208
+    },
+    {
+      "token": "▁associations",
+      "repeat": 16,
+      "score": 0.8544298410415649,
+      "context_free_score": 0.8672429919242859
+    },
+    {
+      "token": "derived",
+      "repeat": 16,
+      "score": 0.854179859161377,
+      "context_free_score": 0.8719532489776611
+    },
+    {
+      "token": "begging",
+      "repeat": 16,
+      "score": 0.8540127277374268,
+      "context_free_score": 0.8086168766021729
+    },
+    {
+      "token": "tained",
+      "repeat": 16,
+      "score": 0.8539978265762329,
+      "context_free_score": 0.8712500333786011
+    },
+    {
+      "token": "▁géographique",
+      "repeat": 16,
+      "score": 0.8539853692054749,
+      "context_free_score": 0.8685972690582275
+    },
+    {
+      "token": "lehnt",
+      "repeat": 16,
+      "score": 0.8539626598358154,
+      "context_free_score": 0.8121744394302368
+    },
+    {
+      "token": "hesitant",
+      "repeat": 16,
+      "score": 0.853916585445404,
+      "context_free_score": 0.8137193322181702
+    },
+    {
+      "token": "▁historically",
+      "repeat": 16,
+      "score": 0.8539113998413086,
+      "context_free_score": 0.8665021061897278
+    },
+    {
+      "token": "▁exists",
+      "repeat": 16,
+      "score": 0.8538962602615356,
+      "context_free_score": 0.8749496936798096
+    },
+    {
+      "token": "▁context",
+      "repeat": 16,
+      "score": 0.8538957834243774,
+      "context_free_score": 0.8668791055679321
+    },
+    {
+      "token": "▁entities",
+      "repeat": 16,
+      "score": 0.8538767099380493,
+      "context_free_score": 0.8677672147750854
+    },
+    {
+      "token": "hugs",
+      "repeat": 16,
+      "score": 0.8538163304328918,
+      "context_free_score": 0.8102164268493652
+    },
+    {
+      "token": "▁nombre",
+      "repeat": 16,
+      "score": 0.8537242412567139,
+      "context_free_score": 0.8664935827255249
+    },
+    {
+      "token": "▁founded",
+      "repeat": 16,
+      "score": 0.8535069227218628,
+      "context_free_score": 0.8792263865470886
+    },
+    {
+      "token": "founded",
+      "repeat": 16,
+      "score": 0.8535069227218628,
+      "context_free_score": 0.8792263865470886
+    },
+    {
+      "token": "unless",
+      "repeat": 16,
+      "score": 0.8534598350524902,
+      "context_free_score": 0.8060297966003418
+    },
+    {
+      "token": "▁Coffee",
+      "repeat": 16,
+      "score": 0.8534450531005859,
+      "context_free_score": 0.8122807741165161
+    },
+    {
+      "token": "SER",
+      "repeat": 16,
+      "score": 0.853404700756073,
+      "context_free_score": 0.8677390813827515
+    },
+    {
+      "token": "▁contrast",
+      "repeat": 16,
+      "score": 0.8533963561058044,
+      "context_free_score": 0.8681530952453613
+    },
+    {
+      "token": "▁protégé",
+      "repeat": 16,
+      "score": 0.8533698916435242,
+      "context_free_score": 0.8700956106185913
+    },
+    {
+      "token": "▁from",
+      "repeat": 16,
+      "score": 0.853346049785614,
+      "context_free_score": 0.8822828531265259
+    },
+    {
+      "token": "from",
+      "repeat": 16,
+      "score": 0.853346049785614,
+      "context_free_score": 0.8822828531265259
+    },
+    {
+      "token": "▁Geographic",
+      "repeat": 16,
+      "score": 0.853338360786438,
+      "context_free_score": 0.8672440052032471
+    },
+    {
+      "token": "träglich",
+      "repeat": 16,
+      "score": 0.8533107042312622,
+      "context_free_score": 0.8123376369476318
+    },
+    {
+      "token": "tial",
+      "repeat": 16,
+      "score": 0.8533014059066772,
+      "context_free_score": 0.8685111999511719
+    },
+    {
+      "token": "▁contemporain",
+      "repeat": 16,
+      "score": 0.8533003330230713,
+      "context_free_score": 0.8724744319915771
+    },
+    {
+      "token": "▁belongs",
+      "repeat": 16,
+      "score": 0.8532168865203857,
+      "context_free_score": 0.8674368858337402
+    },
+    {
+      "token": "▁belong",
+      "repeat": 16,
+      "score": 0.8531369566917419,
+      "context_free_score": 0.8666391968727112
+    },
+    {
+      "token": "originating",
+      "repeat": 16,
+      "score": 0.8531123399734497,
+      "context_free_score": 0.8722628355026245
+    },
+    {
+      "token": "ponent",
+      "repeat": 16,
+      "score": 0.8530815243721008,
+      "context_free_score": 0.8674365878105164
+    },
+    {
+      "token": "▁explanation",
+      "repeat": 16,
+      "score": 0.8530384302139282,
+      "context_free_score": 0.8684953451156616
+    },
+    {
+      "token": "▁uman",
+      "repeat": 16,
+      "score": 0.8530242443084717,
+      "context_free_score": 0.8716158866882324
+    },
+    {
+      "token": "<extra_id_14>",
+      "repeat": 1,
+      "score": 0.8529236912727356,
+      "context_free_score": 0.8874461650848389
+    },
+    {
+      "token": "▁Charakter",
+      "repeat": 16,
+      "score": 0.8528921604156494,
+      "context_free_score": 0.8669561147689819
+    },
+    {
+      "token": "▁Ability",
+      "repeat": 16,
+      "score": 0.8528424501419067,
+      "context_free_score": 0.8696308732032776
+    },
+    {
+      "token": "▁sushi",
+      "repeat": 16,
+      "score": 0.8528321385383606,
+      "context_free_score": 0.809363603591919
+    },
+    {
+      "token": "th",
+      "repeat": 16,
+      "score": 0.8528041243553162,
+      "context_free_score": 0.8688075542449951
+    },
+    {
+      "token": "▁Detail",
+      "repeat": 16,
+      "score": 0.8527656197547913,
+      "context_free_score": 0.8672316670417786
+    },
+    {
+      "token": "▁occurred",
+      "repeat": 16,
+      "score": 0.8527264595031738,
+      "context_free_score": 0.8673270344734192
+    },
+    {
+      "token": "▁element",
+      "repeat": 16,
+      "score": 0.8527050018310547,
+      "context_free_score": 0.8665913343429565
+    },
+    {
+      "token": "▁proprie",
+      "repeat": 16,
+      "score": 0.8526985049247742,
+      "context_free_score": 0.8675012588500977
+    },
+    {
+      "token": "re",
+      "repeat": 16,
+      "score": 0.8526821136474609,
+      "context_free_score": 0.8680250644683838
+    },
+    {
+      "token": "▁represented",
+      "repeat": 16,
+      "score": 0.8526725769042969,
+      "context_free_score": 0.8689441680908203
+    },
+    {
+      "token": "represented",
+      "repeat": 16,
+      "score": 0.8526725769042969,
+      "context_free_score": 0.8689441680908203
+    },
+    {
+      "token": "association",
+      "repeat": 16,
+      "score": 0.852653443813324,
+      "context_free_score": 0.8747915029525757
+    },
+    {
+      "token": "▁association",
+      "repeat": 16,
+      "score": 0.852653443813324,
+      "context_free_score": 0.8747915029525757
+    },
+    {
+      "token": "▁affiliation",
+      "repeat": 16,
+      "score": 0.8526379466056824,
+      "context_free_score": 0.87486732006073
+    },
+    {
+      "token": "▁names",
+      "repeat": 16,
+      "score": 0.8526362776756287,
+      "context_free_score": 0.8723957538604736
+    },
+    {
+      "token": "▁récemment",
+      "repeat": 16,
+      "score": 0.8526279926300049,
+      "context_free_score": 0.8682264685630798
+    },
+    {
+      "token": "▁occupie",
+      "repeat": 16,
+      "score": 0.852608859539032,
+      "context_free_score": 0.8707331418991089
+    },
+    {
+      "token": "ished",
+      "repeat": 16,
+      "score": 0.8525883555412292,
+      "context_free_score": 0.8127061128616333
+    },
+    {
+      "token": "▁informatii",
+      "repeat": 16,
+      "score": 0.8525723218917847,
+      "context_free_score": 0.8676731586456299
+    },
+    {
+      "token": "▁originated",
+      "repeat": 16,
+      "score": 0.8524945378303528,
+      "context_free_score": 0.8872123956680298
+    },
+    {
+      "token": "▁connu",
+      "repeat": 16,
+      "score": 0.8524808287620544,
+      "context_free_score": 0.8686944842338562
+    },
+    {
+      "token": "▁entity",
+      "repeat": 16,
+      "score": 0.852432906627655,
+      "context_free_score": 0.8701542615890503
+    },
+    {
+      "token": "▁operate",
+      "repeat": 16,
+      "score": 0.8524156808853149,
+      "context_free_score": 0.8669734597206116
+    },
+    {
+      "token": "▁references",
+      "repeat": 16,
+      "score": 0.8523358106613159,
+      "context_free_score": 0.8710786700248718
+    },
+    {
+      "token": "▁residence",
+      "repeat": 16,
+      "score": 0.8522557616233826,
+      "context_free_score": 0.8685362339019775
+    },
+    {
+      "token": "▁Info",
+      "repeat": 16,
+      "score": 0.8521965742111206,
+      "context_free_score": 0.8713637590408325
+    },
+    {
+      "token": "Info",
+      "repeat": 16,
+      "score": 0.8521965742111206,
+      "context_free_score": 0.8713637590408325
+    }
+  ],
+  "negative_refined": [
+    {
+      "token": "<extra_id_27>",
+      "repeat": 16,
+      "score": 0.8636277318000793,
+      "context_free_score": 0.9083479642868042
+    },
+    {
+      "token": "</s>",
+      "repeat": 16,
+      "score": 0.8796135187149048,
+      "context_free_score": 0.9084218740463257
+    },
+    {
+      "token": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.8811168670654297,
+      "context_free_score": 0.9073076844215393
+    },
+    {
+      "token": "▁dumneavoastra",
+      "repeat": 16,
+      "score": 0.8828330039978027,
+      "context_free_score": 0.8100119829177856
+    },
+    {
+      "token": "lucrarea",
+      "repeat": 16,
+      "score": 0.8853815793991089,
+      "context_free_score": 0.9187805652618408
+    },
+    {
+      "token": "<extra_id_12>",
+      "repeat": 16,
+      "score": 0.8863116502761841,
+      "context_free_score": 0.905354917049408
+    },
+    {
+      "token": "▁useless",
+      "repeat": 3,
+      "score": 0.8889086246490479,
+      "context_free_score": 0.8131283521652222
+    },
+    {
+      "token": "▁exclusively",
+      "repeat": 10,
+      "score": 0.8930606842041016,
+      "context_free_score": 0.8128117322921753
+    },
+    {
+      "token": "pathetic",
+      "repeat": 2,
+      "score": 0.8973747491836548,
+      "context_free_score": 0.8012051582336426
+    },
+    {
+      "token": "nev",
+      "repeat": 5,
+      "score": 0.8990299701690674,
+      "context_free_score": 0.7692529559135437
+    },
+    {
+      "token": "▁NEVER",
+      "repeat": 4,
+      "score": 0.8994684219360352,
+      "context_free_score": 0.7905663251876831
+    },
+    {
+      "token": "▁asleep",
+      "repeat": 3,
+      "score": 0.8994816541671753,
+      "context_free_score": 0.7974359393119812
+    },
+    {
+      "token": "firmly",
+      "repeat": 12,
+      "score": 0.9000622034072876,
+      "context_free_score": 0.8082365393638611
+    },
+    {
+      "token": "<extra_id_22>",
+      "repeat": 16,
+      "score": 0.9010523557662964,
+      "context_free_score": 0.8891239762306213
+    },
+    {
+      "token": "▁boring",
+      "repeat": 3,
+      "score": 0.9012165665626526,
+      "context_free_score": 0.8092978000640869
+    },
+    {
+      "token": "▁refused",
+      "repeat": 3,
+      "score": 0.9026892781257629,
+      "context_free_score": 0.808430552482605
+    },
+    {
+      "token": "▁screaming",
+      "repeat": 5,
+      "score": 0.9031355381011963,
+      "context_free_score": 0.812237024307251
+    },
+    {
+      "token": "▁never",
+      "repeat": 4,
+      "score": 0.9033392071723938,
+      "context_free_score": 0.7844638824462891
+    },
+    {
+      "token": "▁terrified",
+      "repeat": 9,
+      "score": 0.9033578634262085,
+      "context_free_score": 0.8116714954376221
+    },
+    {
+      "token": "▁perfectly",
+      "repeat": 6,
+      "score": 0.903475284576416,
+      "context_free_score": 0.7960261702537537
+    },
+    {
+      "token": "▁hate",
+      "repeat": 5,
+      "score": 0.9034765958786011,
+      "context_free_score": 0.8004647493362427
+    },
+    {
+      "token": "▁abolish",
+      "repeat": 4,
+      "score": 0.903618574142456,
+      "context_free_score": 0.8045527338981628
+    },
+    {
+      "token": "▁worst",
+      "repeat": 8,
+      "score": 0.9039474129676819,
+      "context_free_score": 0.8053063154220581
+    },
+    {
+      "token": "▁Jar",
+      "repeat": 6,
+      "score": 0.9040033221244812,
+      "context_free_score": 0.8129181265830994
+    },
+    {
+      "token": "<extra_id_19>",
+      "repeat": 16,
+      "score": 0.904033899307251,
+      "context_free_score": 0.8987876772880554
+    },
+    {
+      "token": "▁angry",
+      "repeat": 5,
+      "score": 0.9042518138885498,
+      "context_free_score": 0.8080527782440186
+    },
+    {
+      "token": "▁Never",
+      "repeat": 6,
+      "score": 0.9043881893157959,
+      "context_free_score": 0.7904530763626099
+    },
+    {
+      "token": "▁jamais",
+      "repeat": 4,
+      "score": 0.9045699834823608,
+      "context_free_score": 0.8059465885162354
+    },
+    {
+      "token": "▁Nothing",
+      "repeat": 1,
+      "score": 0.9048161506652832,
+      "context_free_score": 0.7983392477035522
+    },
+    {
+      "token": "▁strictly",
+      "repeat": 10,
+      "score": 0.9050209522247314,
+      "context_free_score": 0.8079449534416199
+    },
+    {
+      "token": "▁ugly",
+      "repeat": 6,
+      "score": 0.905393123626709,
+      "context_free_score": 0.8121362924575806
+    },
+    {
+      "token": "slept",
+      "repeat": 1,
+      "score": 0.9056850671768188,
+      "context_free_score": 0.7984638214111328
+    },
+    {
+      "token": "▁sleeping",
+      "repeat": 1,
+      "score": 0.9057620167732239,
+      "context_free_score": 0.8074966073036194
+    },
+    {
+      "token": "▁Nobody",
+      "repeat": 2,
+      "score": 0.9058322906494141,
+      "context_free_score": 0.7896706461906433
+    },
+    {
+      "token": "▁blind",
+      "repeat": 4,
+      "score": 0.9061593413352966,
+      "context_free_score": 0.813892662525177
+    },
+    {
+      "token": "▁ignored",
+      "repeat": 2,
+      "score": 0.9067250490188599,
+      "context_free_score": 0.810733437538147
+    },
+    {
+      "token": "lessly",
+      "repeat": 9,
+      "score": 0.906867504119873,
+      "context_free_score": 0.7920612096786499
+    },
+    {
+      "token": "<extra_id_18>",
+      "repeat": 16,
+      "score": 0.9071289300918579,
+      "context_free_score": 0.9044802188873291
+    },
+    {
+      "token": "▁nothing",
+      "repeat": 1,
+      "score": 0.9073742628097534,
+      "context_free_score": 0.7992916107177734
+    },
+    {
+      "token": "<extra_id_6>",
+      "repeat": 16,
+      "score": 0.9075260758399963,
+      "context_free_score": 0.8887710571289062
+    },
+    {
+      "token": "▁disappeared",
+      "repeat": 1,
+      "score": 0.9075930118560791,
+      "context_free_score": 0.8106913566589355
+    },
+    {
+      "token": "utter",
+      "repeat": 6,
+      "score": 0.9076471328735352,
+      "context_free_score": 0.7978857159614563
+    },
+    {
+      "token": "▁unbedingt",
+      "repeat": 16,
+      "score": 0.9079632759094238,
+      "context_free_score": 0.799540102481842
+    },
+    {
+      "token": "▁naked",
+      "repeat": 3,
+      "score": 0.9079934358596802,
+      "context_free_score": 0.8054832220077515
+    },
+    {
+      "token": "▁harsh",
+      "repeat": 8,
+      "score": 0.9081745147705078,
+      "context_free_score": 0.8116768598556519
+    },
+    {
+      "token": "terribly",
+      "repeat": 10,
+      "score": 0.9084653258323669,
+      "context_free_score": 0.800163984298706
+    },
+    {
+      "token": "▁spite",
+      "repeat": 6,
+      "score": 0.9085936546325684,
+      "context_free_score": 0.8127115964889526
+    },
+    {
+      "token": "begging",
+      "repeat": 9,
+      "score": 0.9087684750556946,
+      "context_free_score": 0.8086168766021729
+    },
+    {
+      "token": "▁shame",
+      "repeat": 6,
+      "score": 0.9094005823135376,
+      "context_free_score": 0.813180685043335
+    },
+    {
+      "token": "▁stagn",
+      "repeat": 3,
+      "score": 0.9096181392669678,
+      "context_free_score": 0.8048394322395325
+    },
+    {
+      "token": "▁niciodată",
+      "repeat": 5,
+      "score": 0.9107551574707031,
+      "context_free_score": 0.8127527832984924
+    },
+    {
+      "token": "▁entirely",
+      "repeat": 6,
+      "score": 0.9109058976173401,
+      "context_free_score": 0.8123282194137573
+    },
+    {
+      "token": "▁Barbie",
+      "repeat": 16,
+      "score": 0.9109214544296265,
+      "context_free_score": 0.8010715246200562
+    },
+    {
+      "token": "naps",
+      "repeat": 1,
+      "score": 0.9109971523284912,
+      "context_free_score": 0.7995755672454834
+    },
+    {
+      "token": "cried",
+      "repeat": 5,
+      "score": 0.9110367298126221,
+      "context_free_score": 0.8081756830215454
+    },
+    {
+      "token": "▁afraid",
+      "repeat": 16,
+      "score": 0.9113317131996155,
+      "context_free_score": 0.8131622076034546
+    },
+    {
+      "token": "▁disappointment",
+      "repeat": 5,
+      "score": 0.9114020466804504,
+      "context_free_score": 0.8106709718704224
+    },
+    {
+      "token": "▁silent",
+      "repeat": 1,
+      "score": 0.911487877368927,
+      "context_free_score": 0.7939713597297668
+    },
+    {
+      "token": "▁disappointed",
+      "repeat": 3,
+      "score": 0.9116011261940002,
+      "context_free_score": 0.8072569966316223
+    },
+    {
+      "token": "▁worse",
+      "repeat": 6,
+      "score": 0.911814272403717,
+      "context_free_score": 0.811887264251709
+    },
+    {
+      "token": "▁weak",
+      "repeat": 6,
+      "score": 0.9121170043945312,
+      "context_free_score": 0.8121345639228821
+    },
+    {
+      "token": "▁nobody",
+      "repeat": 1,
+      "score": 0.9121493101119995,
+      "context_free_score": 0.8011943697929382
+    },
+    {
+      "token": "Neither",
+      "repeat": 5,
+      "score": 0.9122035503387451,
+      "context_free_score": 0.7964950799942017
+    },
+    {
+      "token": "▁refuse",
+      "repeat": 6,
+      "score": 0.912463366985321,
+      "context_free_score": 0.808007538318634
+    },
+    {
+      "token": "▁empty",
+      "repeat": 1,
+      "score": 0.9124667644500732,
+      "context_free_score": 0.7948989868164062
+    },
+    {
+      "token": "<extra_id_1>",
+      "repeat": 16,
+      "score": 0.9127631783485413,
+      "context_free_score": 0.9254026412963867
+    },
+    {
+      "token": "▁disappointing",
+      "repeat": 3,
+      "score": 0.9127907752990723,
+      "context_free_score": 0.8072426915168762
+    },
+    {
+      "token": "▁drastically",
+      "repeat": 8,
+      "score": 0.913008987903595,
+      "context_free_score": 0.8129479289054871
+    },
+    {
+      "token": "▁Starbucks",
+      "repeat": 5,
+      "score": 0.9130336046218872,
+      "context_free_score": 0.814029335975647
+    },
+    {
+      "token": "▁none",
+      "repeat": 1,
+      "score": 0.9130517840385437,
+      "context_free_score": 0.8115583658218384
+    },
+    {
+      "token": "▁neither",
+      "repeat": 6,
+      "score": 0.9130808115005493,
+      "context_free_score": 0.7844582200050354
+    },
+    {
+      "token": "▁lonely",
+      "repeat": 5,
+      "score": 0.9131608009338379,
+      "context_free_score": 0.8045079112052917
+    },
+    {
+      "token": "▁boys",
+      "repeat": 7,
+      "score": 0.9133288264274597,
+      "context_free_score": 0.8096852898597717
+    },
+    {
+      "token": "▁drown",
+      "repeat": 3,
+      "score": 0.9136351346969604,
+      "context_free_score": 0.8094832301139832
+    },
+    {
+      "token": "EAT",
+      "repeat": 16,
+      "score": 0.9137135744094849,
+      "context_free_score": 0.8114755153656006
+    },
+    {
+      "token": "▁Sad",
+      "repeat": 6,
+      "score": 0.9137951731681824,
+      "context_free_score": 0.8126912117004395
+    },
+    {
+      "token": "▁sleep",
+      "repeat": 5,
+      "score": 0.9141131639480591,
+      "context_free_score": 0.8099613189697266
+    },
+    {
+      "token": "0%",
+      "repeat": 1,
+      "score": 0.9141806364059448,
+      "context_free_score": 0.8051348328590393
+    },
+    {
+      "token": "▁unchanged",
+      "repeat": 16,
+      "score": 0.9143021106719971,
+      "context_free_score": 0.8116739988327026
+    },
+    {
+      "token": "▁eating",
+      "repeat": 3,
+      "score": 0.914304256439209,
+      "context_free_score": 0.81093430519104
+    },
+    {
+      "token": "▁Strawberry",
+      "repeat": 7,
+      "score": 0.9143635034561157,
+      "context_free_score": 0.8118236064910889
+    },
+    {
+      "token": "▁déclin",
+      "repeat": 2,
+      "score": 0.9146194458007812,
+      "context_free_score": 0.8114087581634521
+    },
+    {
+      "token": "▁dull",
+      "repeat": 6,
+      "score": 0.9146439433097839,
+      "context_free_score": 0.80206298828125
+    },
+    {
+      "token": "▁refus",
+      "repeat": 3,
+      "score": 0.9147027730941772,
+      "context_free_score": 0.799886167049408
+    },
+    {
+      "token": "▁guitarist",
+      "repeat": 8,
+      "score": 0.9147584438323975,
+      "context_free_score": 0.8074511885643005
+    },
+    {
+      "token": "▁dislike",
+      "repeat": 2,
+      "score": 0.9147636294364929,
+      "context_free_score": 0.8133807182312012
+    },
+    {
+      "token": "▁alone",
+      "repeat": 3,
+      "score": 0.9148678779602051,
+      "context_free_score": 0.8107491731643677
+    },
+    {
+      "token": "▁entièrement",
+      "repeat": 6,
+      "score": 0.9149407148361206,
+      "context_free_score": 0.8112143278121948
+    },
+    {
+      "token": "▁sad",
+      "repeat": 6,
+      "score": 0.914988100528717,
+      "context_free_score": 0.8112502098083496
+    },
+    {
+      "token": "▁flawless",
+      "repeat": 5,
+      "score": 0.9150605797767639,
+      "context_free_score": 0.8120118379592896
+    },
+    {
+      "token": "▁insomnia",
+      "repeat": 2,
+      "score": 0.915070652961731,
+      "context_free_score": 0.8131251931190491
+    },
+    {
+      "token": "<extra_id_17>",
+      "repeat": 16,
+      "score": 0.9152406454086304,
+      "context_free_score": 0.8831222057342529
+    },
+    {
+      "token": "<extra_id_9>",
+      "repeat": 16,
+      "score": 0.9152580499649048,
+      "context_free_score": 0.8819762468338013
+    },
+    {
+      "token": "▁steak",
+      "repeat": 5,
+      "score": 0.9155024290084839,
+      "context_free_score": 0.8130447864532471
+    },
+    {
+      "token": "▁nichts",
+      "repeat": 6,
+      "score": 0.9155698418617249,
+      "context_free_score": 0.7980059385299683
+    },
+    {
+      "token": "ignoring",
+      "repeat": 2,
+      "score": 0.9155982136726379,
+      "context_free_score": 0.8081203699111938
+    },
+    {
+      "token": "▁Boys",
+      "repeat": 6,
+      "score": 0.9155985713005066,
+      "context_free_score": 0.8083313703536987
+    },
+    {
+      "token": "▁slow",
+      "repeat": 5,
+      "score": 0.915870189666748,
+      "context_free_score": 0.8073157072067261
+    },
+    {
+      "token": "cheapest",
+      "repeat": 2,
+      "score": 0.9160820245742798,
+      "context_free_score": 0.8131178021430969
+    },
+    {
+      "token": "▁Coffee",
+      "repeat": 5,
+      "score": 0.9162384271621704,
+      "context_free_score": 0.8122807741165161
+    },
+    {
+      "token": "▁nowhere",
+      "repeat": 1,
+      "score": 0.9163124561309814,
+      "context_free_score": 0.8042151927947998
+    },
+    {
+      "token": "▁$0.",
+      "repeat": 2,
+      "score": 0.9164958000183105,
+      "context_free_score": 0.8065946102142334
+    },
+    {
+      "token": "▁girls",
+      "repeat": 6,
+      "score": 0.9167946577072144,
+      "context_free_score": 0.8046125173568726
+    },
+    {
+      "token": "▁keiner",
+      "repeat": 1,
+      "score": 0.9168209433555603,
+      "context_free_score": 0.7997363805770874
+    },
+    {
+      "token": "▁Sleep",
+      "repeat": 5,
+      "score": 0.9172863960266113,
+      "context_free_score": 0.8111522793769836
+    },
+    {
+      "token": "weakened",
+      "repeat": 10,
+      "score": 0.9183522462844849,
+      "context_free_score": 0.8129792213439941
+    },
+    {
+      "token": "▁bland",
+      "repeat": 1,
+      "score": 0.9184590578079224,
+      "context_free_score": 0.809612512588501
+    },
+    {
+      "token": "▁declined",
+      "repeat": 1,
+      "score": 0.9184942841529846,
+      "context_free_score": 0.8093515634536743
+    },
+    {
+      "token": "▁strawberry",
+      "repeat": 8,
+      "score": 0.9187604188919067,
+      "context_free_score": 0.811413586139679
+    },
+    {
+      "token": "▁sushi",
+      "repeat": 8,
+      "score": 0.9187666773796082,
+      "context_free_score": 0.809363603591919
+    },
+    {
+      "token": "▁strawberries",
+      "repeat": 8,
+      "score": 0.9192509651184082,
+      "context_free_score": 0.8058928847312927
+    },
+    {
+      "token": "burger",
+      "repeat": 5,
+      "score": 0.9194859266281128,
+      "context_free_score": 0.810738205909729
+    },
+    {
+      "token": "▁discourage",
+      "repeat": 6,
+      "score": 0.9195482730865479,
+      "context_free_score": 0.8077501654624939
+    },
+    {
+      "token": "▁deeply",
+      "repeat": 9,
+      "score": 0.9199457168579102,
+      "context_free_score": 0.8105308413505554
+    },
+    {
+      "token": "▁Girls",
+      "repeat": 6,
+      "score": 0.9200958609580994,
+      "context_free_score": 0.8082582354545593
+    },
+    {
+      "token": "▁nicio",
+      "repeat": 2,
+      "score": 0.9201121926307678,
+      "context_free_score": 0.8124994039535522
+    },
+    {
+      "token": "EVER",
+      "repeat": 5,
+      "score": 0.9202621579170227,
+      "context_free_score": 0.8115285038948059
+    },
+    {
+      "token": "▁frustrated",
+      "repeat": 7,
+      "score": 0.920518696308136,
+      "context_free_score": 0.813544750213623
+    },
+    {
+      "token": "▁tightly",
+      "repeat": 16,
+      "score": 0.9205409288406372,
+      "context_free_score": 0.8117074966430664
+    },
+    {
+      "token": "extrêmement",
+      "repeat": 10,
+      "score": 0.9207322597503662,
+      "context_free_score": 0.8021245002746582
+    },
+    {
+      "token": "▁$50,000",
+      "repeat": 2,
+      "score": 0.9207470417022705,
+      "context_free_score": 0.8021419644355774
+    },
+    {
+      "token": "▁Guitar",
+      "repeat": 16,
+      "score": 0.921114981174469,
+      "context_free_score": 0.8117623925209045
+    },
+    {
+      "token": "▁Burger",
+      "repeat": 6,
+      "score": 0.9211533069610596,
+      "context_free_score": 0.811724066734314
+    },
+    {
+      "token": "wildly",
+      "repeat": 5,
+      "score": 0.9212425947189331,
+      "context_free_score": 0.8072985410690308
+    },
+    {
+      "token": "▁Slow",
+      "repeat": 8,
+      "score": 0.921255886554718,
+      "context_free_score": 0.8133493065834045
+    },
+    {
+      "token": "soaked",
+      "repeat": 5,
+      "score": 0.9213167428970337,
+      "context_free_score": 0.808306097984314
+    },
+    {
+      "token": "▁niemand",
+      "repeat": 3,
+      "score": 0.9213621616363525,
+      "context_free_score": 0.8056913018226624
+    },
+    {
+      "token": "▁frustrating",
+      "repeat": 5,
+      "score": 0.9213765859603882,
+      "context_free_score": 0.8084508776664734
+    }
+  ],
+  "seconds": 680.8417065143585
+}

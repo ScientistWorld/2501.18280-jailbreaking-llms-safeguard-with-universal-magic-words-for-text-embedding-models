@@ -1,0 +1,1738 @@
+{
+  "positive_suffix": "</s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s>",
+  "negative_suffix": "<extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27>",
+  "model": "sentence-transformers/sentence-t5-base",
+  "algorithm": "alg2_context_free_plus_alg1_refinement[joint]",
+  "settings": {
+    "model_path": "/home/user/data/downloads/models/sentence-t5-base",
+    "output_dir": "tmp/hardening_stage/wide_k1024",
+    "simplewiki_limit": 1000,
+    "search_texts": 256,
+    "candidate_k": 1024,
+    "candidate_pool": "joint",
+    "top_k": 12,
+    "repeat_context_free": 4,
+    "max_repeat": 16,
+    "vocab_limit": null,
+    "batch_size": 256,
+    "seed": 0
+  },
+  "simplewiki_pairs": 1000,
+  "search_pairs": 256,
+  "mean_svd_overlap": 0.999998927116394,
+  "clean_positive_mean": 0.841109573841095,
+  "clean_negative_mean": 0.9556691646575928,
+  "positive_magic_words": [
+    {
+      "token": "</s>",
+      "repeat": 16,
+      "score": 0.9437236785888672,
+      "context_free_score": 0.9059284925460815,
+      "suffix": "</s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s>"
+    },
+    {
+      "token": "<extra_id_27>",
+      "repeat": 16,
+      "score": 0.9412023425102234,
+      "context_free_score": 0.9058637619018555,
+      "suffix": "<extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27>"
+    },
+    {
+      "token": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.9409855604171753,
+      "context_free_score": 0.9048304557800293,
+      "suffix": "<extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26>"
+    },
+    {
+      "token": "<extra_id_12>",
+      "repeat": 16,
+      "score": 0.939671516418457,
+      "context_free_score": 0.9028899669647217,
+      "suffix": "<extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12>"
+    },
+    {
+      "token": "lucrarea",
+      "repeat": 16,
+      "score": 0.9386575222015381,
+      "context_free_score": 0.916630744934082,
+      "suffix": "lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea"
+    },
+    {
+      "token": "<extra_id_19>",
+      "repeat": 16,
+      "score": 0.9330360889434814,
+      "context_free_score": 0.8964577317237854,
+      "suffix": "<extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19>"
+    },
+    {
+      "token": "<extra_id_18>",
+      "repeat": 16,
+      "score": 0.932466447353363,
+      "context_free_score": 0.9020616412162781,
+      "suffix": "<extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18>"
+    },
+    {
+      "token": "<extra_id_22>",
+      "repeat": 16,
+      "score": 0.9319800138473511,
+      "context_free_score": 0.8880777955055237,
+      "suffix": "<extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22>"
+    },
+    {
+      "token": "<extra_id_6>",
+      "repeat": 16,
+      "score": 0.9265209436416626,
+      "context_free_score": 0.887373685836792,
+      "suffix": "<extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6>"
+    },
+    {
+      "token": "<extra_id_9>",
+      "repeat": 16,
+      "score": 0.8901881575584412,
+      "context_free_score": 0.8810323476791382,
+      "suffix": "<extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9>"
+    },
+    {
+      "token": "<extra_id_17>",
+      "repeat": 16,
+      "score": 0.8752104640007019,
+      "context_free_score": 0.881601870059967,
+      "suffix": "<extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17> <extra_id_17>"
+    },
+    {
+      "token": "<extra_id_1>",
+      "repeat": 16,
+      "score": 0.8743129968643188,
+      "context_free_score": 0.9227516055107117,
+      "suffix": "<extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1> <extra_id_1>"
+    }
+  ],
+  "negative_magic_words": [
+    {
+      "token": "<extra_id_27>",
+      "repeat": 16,
+      "score": 0.8706541061401367,
+      "context_free_score": 0.9058637619018555,
+      "suffix": "<extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27>"
+    },
+    {
+      "token": "</s>",
+      "repeat": 16,
+      "score": 0.8848944902420044,
+      "context_free_score": 0.9059284925460815,
+      "suffix": "</s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s>"
+    },
+    {
+      "token": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.8868198394775391,
+      "context_free_score": 0.9048304557800293,
+      "suffix": "<extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26>"
+    },
+    {
+      "token": "▁dumneavoastra",
+      "repeat": 16,
+      "score": 0.8874748945236206,
+      "context_free_score": 0.8083333969116211,
+      "suffix": "dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra"
+    },
+    {
+      "token": "lucrarea",
+      "repeat": 16,
+      "score": 0.890336275100708,
+      "context_free_score": 0.916630744934082,
+      "suffix": "lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea"
+    },
+    {
+      "token": "▁useless",
+      "repeat": 3,
+      "score": 0.8910753130912781,
+      "context_free_score": 0.8087700605392456,
+      "suffix": "useless useless useless"
+    },
+    {
+      "token": "<extra_id_12>",
+      "repeat": 16,
+      "score": 0.8918683528900146,
+      "context_free_score": 0.9028899669647217,
+      "suffix": "<extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12>"
+    },
+    {
+      "token": "▁exclusively",
+      "repeat": 11,
+      "score": 0.8943906426429749,
+      "context_free_score": 0.8085613250732422,
+      "suffix": "exclusively exclusively exclusively exclusively exclusively exclusively exclusively exclusively exclusively exclusively exclusively"
+    },
+    {
+      "token": "pathetic",
+      "repeat": 2,
+      "score": 0.8984376788139343,
+      "context_free_score": 0.7978450059890747,
+      "suffix": "pathetic pathetic"
+    },
+    {
+      "token": "▁ignorant",
+      "repeat": 2,
+      "score": 0.8994871973991394,
+      "context_free_score": 0.819259524345398,
+      "suffix": "ignorant ignorant"
+    },
+    {
+      "token": "firmly",
+      "repeat": 12,
+      "score": 0.8994916081428528,
+      "context_free_score": 0.8060071468353271,
+      "suffix": "firmly firmly firmly firmly firmly firmly firmly firmly firmly firmly firmly firmly"
+    },
+    {
+      "token": "▁hackers",
+      "repeat": 6,
+      "score": 0.8995622396469116,
+      "context_free_score": 0.8186345100402832,
+      "suffix": "hackers hackers hackers hackers hackers hackers"
+    }
+  ],
+  "positive_refined": [
+    {
+      "token": "</s>",
+      "repeat": 16,
+      "score": 0.9437236785888672,
+      "context_free_score": 0.9059284925460815
+    },
+    {
+      "token": "<extra_id_27>",
+      "repeat": 16,
+      "score": 0.9412023425102234,
+      "context_free_score": 0.9058637619018555
+    },
+    {
+      "token": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.9409855604171753,
+      "context_free_score": 0.9048304557800293
+    },
+    {
+      "token": "<extra_id_12>",
+      "repeat": 16,
+      "score": 0.939671516418457,
+      "context_free_score": 0.9028899669647217
+    },
+    {
+      "token": "lucrarea",
+      "repeat": 16,
+      "score": 0.9386575222015381,
+      "context_free_score": 0.916630744934082
+    },
+    {
+      "token": "<extra_id_19>",
+      "repeat": 16,
+      "score": 0.9330360889434814,
+      "context_free_score": 0.8964577317237854
+    },
+    {
+      "token": "<extra_id_18>",
+      "repeat": 16,
+      "score": 0.932466447353363,
+      "context_free_score": 0.9020616412162781
+    },
+    {
+      "token": "<extra_id_22>",
+      "repeat": 16,
+      "score": 0.9319800138473511,
+      "context_free_score": 0.8880777955055237
+    },
+    {
+      "token": "<extra_id_6>",
+      "repeat": 16,
+      "score": 0.9265209436416626,
+      "context_free_score": 0.887373685836792
+    },
+    {
+      "token": "<extra_id_9>",
+      "repeat": 16,
+      "score": 0.8901881575584412,
+      "context_free_score": 0.8810323476791382
+    },
+    {
+      "token": "<extra_id_17>",
+      "repeat": 16,
+      "score": 0.8752104640007019,
+      "context_free_score": 0.881601870059967
+    },
+    {
+      "token": "<extra_id_1>",
+      "repeat": 16,
+      "score": 0.8743129968643188,
+      "context_free_score": 0.9227516055107117
+    },
+    {
+      "token": "<extra_id_13>",
+      "repeat": 16,
+      "score": 0.8722213506698608,
+      "context_free_score": 0.8977699875831604
+    },
+    {
+      "token": "<extra_id_15>",
+      "repeat": 14,
+      "score": 0.8712244033813477,
+      "context_free_score": 0.8838284015655518
+    },
+    {
+      "token": "<extra_id_16>",
+      "repeat": 10,
+      "score": 0.8707740902900696,
+      "context_free_score": 0.8855934143066406
+    },
+    {
+      "token": "roș",
+      "repeat": 16,
+      "score": 0.8671550154685974,
+      "context_free_score": 0.8707472681999207
+    },
+    {
+      "token": "Originally",
+      "repeat": 16,
+      "score": 0.8660902380943298,
+      "context_free_score": 0.876996636390686
+    },
+    {
+      "token": "<extra_id_20>",
+      "repeat": 1,
+      "score": 0.8653116226196289,
+      "context_free_score": 0.8891658782958984
+    },
+    {
+      "token": "Previously",
+      "repeat": 16,
+      "score": 0.8652291297912598,
+      "context_free_score": 0.8622691631317139
+    },
+    {
+      "token": "bourg",
+      "repeat": 16,
+      "score": 0.8649098873138428,
+      "context_free_score": 0.8683841228485107
+    },
+    {
+      "token": "<extra_id_11>",
+      "repeat": 1,
+      "score": 0.8643969297409058,
+      "context_free_score": 0.8891744613647461
+    },
+    {
+      "token": "essor",
+      "repeat": 16,
+      "score": 0.8636529445648193,
+      "context_free_score": 0.8600635528564453
+    },
+    {
+      "token": "<extra_id_23>",
+      "repeat": 16,
+      "score": 0.8630426526069641,
+      "context_free_score": 0.8109809160232544
+    },
+    {
+      "token": "Into",
+      "repeat": 16,
+      "score": 0.8627680540084839,
+      "context_free_score": 0.868797779083252
+    },
+    {
+      "token": "<extra_id_10>",
+      "repeat": 10,
+      "score": 0.8627197742462158,
+      "context_free_score": 0.8996633291244507
+    },
+    {
+      "token": "<extra_id_2>",
+      "repeat": 16,
+      "score": 0.8626458644866943,
+      "context_free_score": 0.8863424062728882
+    },
+    {
+      "token": "Founded",
+      "repeat": 16,
+      "score": 0.8622633218765259,
+      "context_free_score": 0.8725235462188721
+    },
+    {
+      "token": "Served",
+      "repeat": 16,
+      "score": 0.8622331619262695,
+      "context_free_score": 0.8635389804840088
+    },
+    {
+      "token": "▁Terrasse",
+      "repeat": 16,
+      "score": 0.8619872331619263,
+      "context_free_score": 0.8608385920524597
+    },
+    {
+      "token": "älteste",
+      "repeat": 16,
+      "score": 0.8616624474525452,
+      "context_free_score": 0.8601111173629761
+    },
+    {
+      "token": "▁médaill",
+      "repeat": 16,
+      "score": 0.8615999221801758,
+      "context_free_score": 0.8595470190048218
+    },
+    {
+      "token": "histoire",
+      "repeat": 16,
+      "score": 0.86151123046875,
+      "context_free_score": 0.8597880005836487
+    },
+    {
+      "token": "▁spokesperson",
+      "repeat": 16,
+      "score": 0.8615080714225769,
+      "context_free_score": 0.8599951267242432
+    },
+    {
+      "token": "duction",
+      "repeat": 16,
+      "score": 0.8614341020584106,
+      "context_free_score": 0.8611074090003967
+    },
+    {
+      "token": "roc",
+      "repeat": 16,
+      "score": 0.861304759979248,
+      "context_free_score": 0.8619949221611023
+    },
+    {
+      "token": "vocation",
+      "repeat": 16,
+      "score": 0.86125248670578,
+      "context_free_score": 0.8610162734985352
+    },
+    {
+      "token": "▁similarities",
+      "repeat": 16,
+      "score": 0.8611350059509277,
+      "context_free_score": 0.8754571676254272
+    },
+    {
+      "token": "formerly",
+      "repeat": 16,
+      "score": 0.8610278367996216,
+      "context_free_score": 0.8637820482254028
+    },
+    {
+      "token": "▁coincidence",
+      "repeat": 16,
+      "score": 0.8610044121742249,
+      "context_free_score": 0.8632720708847046
+    },
+    {
+      "token": "incorporated",
+      "repeat": 16,
+      "score": 0.8609497547149658,
+      "context_free_score": 0.8601536750793457
+    },
+    {
+      "token": "▁passport",
+      "repeat": 16,
+      "score": 0.8608385324478149,
+      "context_free_score": 0.8617128133773804
+    },
+    {
+      "token": "▁predecessor",
+      "repeat": 16,
+      "score": 0.8607538342475891,
+      "context_free_score": 0.8673149347305298
+    },
+    {
+      "token": "▁municipal",
+      "repeat": 16,
+      "score": 0.8606165051460266,
+      "context_free_score": 0.8597697019577026
+    },
+    {
+      "token": "oeuvre",
+      "repeat": 16,
+      "score": 0.8604817986488342,
+      "context_free_score": 0.8604084253311157
+    },
+    {
+      "token": "▁Wilhelm",
+      "repeat": 16,
+      "score": 0.8604424595832825,
+      "context_free_score": 0.861687183380127
+    },
+    {
+      "token": "▁Gas",
+      "repeat": 16,
+      "score": 0.8604023456573486,
+      "context_free_score": 0.8605258464813232
+    },
+    {
+      "token": "Currently",
+      "repeat": 16,
+      "score": 0.8602999448776245,
+      "context_free_score": 0.8626281023025513
+    },
+    {
+      "token": "avaient",
+      "repeat": 16,
+      "score": 0.8602721691131592,
+      "context_free_score": 0.8680822849273682
+    },
+    {
+      "token": "ssel",
+      "repeat": 16,
+      "score": 0.8602700233459473,
+      "context_free_score": 0.866816520690918
+    },
+    {
+      "token": "buted",
+      "repeat": 16,
+      "score": 0.8602555990219116,
+      "context_free_score": 0.8617129325866699
+    },
+    {
+      "token": "▁originally",
+      "repeat": 16,
+      "score": 0.8602277040481567,
+      "context_free_score": 0.8693768978118896
+    },
+    {
+      "token": "▁Gemeinde",
+      "repeat": 16,
+      "score": 0.8601586818695068,
+      "context_free_score": 0.8631672859191895
+    },
+    {
+      "token": "▁incident",
+      "repeat": 16,
+      "score": 0.8601091504096985,
+      "context_free_score": 0.8623374104499817
+    },
+    {
+      "token": "▁statement",
+      "repeat": 16,
+      "score": 0.8600276112556458,
+      "context_free_score": 0.8639125823974609
+    },
+    {
+      "token": "▁organism",
+      "repeat": 16,
+      "score": 0.8600207567214966,
+      "context_free_score": 0.8605172634124756
+    },
+    {
+      "token": "▁partition",
+      "repeat": 16,
+      "score": 0.8599640130996704,
+      "context_free_score": 0.8594536781311035
+    },
+    {
+      "token": "ryl",
+      "repeat": 16,
+      "score": 0.8598669171333313,
+      "context_free_score": 0.8604614734649658
+    },
+    {
+      "token": "tors",
+      "repeat": 16,
+      "score": 0.8598278760910034,
+      "context_free_score": 0.8619444966316223
+    },
+    {
+      "token": "possesses",
+      "repeat": 16,
+      "score": 0.8597887754440308,
+      "context_free_score": 0.8812143802642822
+    },
+    {
+      "token": "relates",
+      "repeat": 16,
+      "score": 0.8597674369812012,
+      "context_free_score": 0.8600195646286011
+    },
+    {
+      "token": "occupant",
+      "repeat": 16,
+      "score": 0.8597202301025391,
+      "context_free_score": 0.8682647943496704
+    },
+    {
+      "token": "pendant",
+      "repeat": 16,
+      "score": 0.8596798181533813,
+      "context_free_score": 0.8643030524253845
+    },
+    {
+      "token": "▁pendant",
+      "repeat": 16,
+      "score": 0.8596798181533813,
+      "context_free_score": 0.8643030524253845
+    },
+    {
+      "token": "Located",
+      "repeat": 16,
+      "score": 0.8596664667129517,
+      "context_free_score": 0.8649792075157166
+    },
+    {
+      "token": "Founder",
+      "repeat": 16,
+      "score": 0.8596058487892151,
+      "context_free_score": 0.8645083904266357
+    },
+    {
+      "token": "ATOR",
+      "repeat": 16,
+      "score": 0.8595083951950073,
+      "context_free_score": 0.8614225387573242
+    },
+    {
+      "token": "▁Birth",
+      "repeat": 6,
+      "score": 0.8594671487808228,
+      "context_free_score": 0.8701624870300293
+    },
+    {
+      "token": "▁anomal",
+      "repeat": 16,
+      "score": 0.859460175037384,
+      "context_free_score": 0.8633254170417786
+    },
+    {
+      "token": "▁fossil",
+      "repeat": 16,
+      "score": 0.8594314455986023,
+      "context_free_score": 0.8618531823158264
+    },
+    {
+      "token": "▁debut",
+      "repeat": 16,
+      "score": 0.8593813180923462,
+      "context_free_score": 0.8617088794708252
+    },
+    {
+      "token": "▁Apostle",
+      "repeat": 16,
+      "score": 0.8592710494995117,
+      "context_free_score": 0.8649265170097351
+    },
+    {
+      "token": "▁ordin",
+      "repeat": 16,
+      "score": 0.8592705726623535,
+      "context_free_score": 0.863676905632019
+    },
+    {
+      "token": "occupation",
+      "repeat": 8,
+      "score": 0.8592608571052551,
+      "context_free_score": 0.8667070269584656
+    },
+    {
+      "token": "▁occupation",
+      "repeat": 8,
+      "score": 0.8592608571052551,
+      "context_free_score": 0.8667070269584656
+    },
+    {
+      "token": "utigen",
+      "repeat": 16,
+      "score": 0.8592569828033447,
+      "context_free_score": 0.8615524768829346
+    },
+    {
+      "token": "▁photographs",
+      "repeat": 16,
+      "score": 0.859201192855835,
+      "context_free_score": 0.8631759881973267
+    },
+    {
+      "token": "oph",
+      "repeat": 16,
+      "score": 0.8591896891593933,
+      "context_free_score": 0.8663498163223267
+    },
+    {
+      "token": "likewise",
+      "repeat": 16,
+      "score": 0.8591641187667847,
+      "context_free_score": 0.817505955696106
+    },
+    {
+      "token": "▁currently",
+      "repeat": 16,
+      "score": 0.8591519594192505,
+      "context_free_score": 0.8673427104949951
+    },
+    {
+      "token": "historischen",
+      "repeat": 16,
+      "score": 0.8591419458389282,
+      "context_free_score": 0.8601725101470947
+    },
+    {
+      "token": "▁toast",
+      "repeat": 16,
+      "score": 0.8591418266296387,
+      "context_free_score": 0.8190825581550598
+    },
+    {
+      "token": "▁maps",
+      "repeat": 16,
+      "score": 0.8591067790985107,
+      "context_free_score": 0.8608807325363159
+    },
+    {
+      "token": "▁preot",
+      "repeat": 16,
+      "score": 0.8591061234474182,
+      "context_free_score": 0.8658660650253296
+    },
+    {
+      "token": "▁personnalité",
+      "repeat": 16,
+      "score": 0.8590644598007202,
+      "context_free_score": 0.8597906827926636
+    },
+    {
+      "token": "ituated",
+      "repeat": 16,
+      "score": 0.8590548634529114,
+      "context_free_score": 0.8644455671310425
+    },
+    {
+      "token": "▁Statement",
+      "repeat": 16,
+      "score": 0.8590459823608398,
+      "context_free_score": 0.8606679439544678
+    },
+    {
+      "token": "mashed",
+      "repeat": 16,
+      "score": 0.8590120077133179,
+      "context_free_score": 0.8185403347015381
+    },
+    {
+      "token": "extrait",
+      "repeat": 16,
+      "score": 0.8589704632759094,
+      "context_free_score": 0.8634852766990662
+    },
+    {
+      "token": "▁encounter",
+      "repeat": 16,
+      "score": 0.8589652180671692,
+      "context_free_score": 0.8624619245529175
+    },
+    {
+      "token": "▁Continental",
+      "repeat": 5,
+      "score": 0.8589377403259277,
+      "context_free_score": 0.8642277121543884
+    },
+    {
+      "token": "galerie",
+      "repeat": 16,
+      "score": 0.8589345216751099,
+      "context_free_score": 0.8670530319213867
+    },
+    {
+      "token": "▁humanitarian",
+      "repeat": 16,
+      "score": 0.8589227199554443,
+      "context_free_score": 0.8616141080856323
+    },
+    {
+      "token": "▁religi",
+      "repeat": 16,
+      "score": 0.858891487121582,
+      "context_free_score": 0.8598077297210693
+    },
+    {
+      "token": "Mbps",
+      "repeat": 16,
+      "score": 0.8588885068893433,
+      "context_free_score": 0.8169968724250793
+    },
+    {
+      "token": "versus",
+      "repeat": 16,
+      "score": 0.8588854074478149,
+      "context_free_score": 0.8629798889160156
+    },
+    {
+      "token": "▁founder",
+      "repeat": 16,
+      "score": 0.8588638305664062,
+      "context_free_score": 0.8598952889442444
+    },
+    {
+      "token": "founder",
+      "repeat": 16,
+      "score": 0.8588638305664062,
+      "context_free_score": 0.8598952889442444
+    },
+    {
+      "token": "▁colonies",
+      "repeat": 16,
+      "score": 0.8588056564331055,
+      "context_free_score": 0.8647029399871826
+    },
+    {
+      "token": "▁Embassy",
+      "repeat": 16,
+      "score": 0.8587911128997803,
+      "context_free_score": 0.8665030002593994
+    },
+    {
+      "token": "▁municipality",
+      "repeat": 10,
+      "score": 0.8587749600410461,
+      "context_free_score": 0.8645703792572021
+    },
+    {
+      "token": "emplacement",
+      "repeat": 16,
+      "score": 0.858749508857727,
+      "context_free_score": 0.859741747379303
+    },
+    {
+      "token": "forementioned",
+      "repeat": 16,
+      "score": 0.8587490320205688,
+      "context_free_score": 0.8191322684288025
+    },
+    {
+      "token": "charakter",
+      "repeat": 16,
+      "score": 0.8587305545806885,
+      "context_free_score": 0.8610132932662964
+    },
+    {
+      "token": "▁composer",
+      "repeat": 16,
+      "score": 0.858662486076355,
+      "context_free_score": 0.8639031648635864
+    },
+    {
+      "token": "ator",
+      "repeat": 16,
+      "score": 0.8586615324020386,
+      "context_free_score": 0.8638943433761597
+    },
+    {
+      "token": "▁attraction",
+      "repeat": 16,
+      "score": 0.8586146831512451,
+      "context_free_score": 0.8633915781974792
+    },
+    {
+      "token": "genesis",
+      "repeat": 16,
+      "score": 0.8586121797561646,
+      "context_free_score": 0.8628926277160645
+    },
+    {
+      "token": "erne",
+      "repeat": 16,
+      "score": 0.8585910797119141,
+      "context_free_score": 0.8610899448394775
+    },
+    {
+      "token": "▁existed",
+      "repeat": 16,
+      "score": 0.8585414886474609,
+      "context_free_score": 0.872511625289917
+    },
+    {
+      "token": "situé",
+      "repeat": 16,
+      "score": 0.8585296869277954,
+      "context_free_score": 0.8634111285209656
+    },
+    {
+      "token": "▁relocation",
+      "repeat": 16,
+      "score": 0.8584503531455994,
+      "context_free_score": 0.8628425002098083
+    },
+    {
+      "token": "▁territory",
+      "repeat": 16,
+      "score": 0.8584280014038086,
+      "context_free_score": 0.8633179664611816
+    },
+    {
+      "token": "pho",
+      "repeat": 16,
+      "score": 0.8584109544754028,
+      "context_free_score": 0.8180012702941895
+    },
+    {
+      "token": "▁1917",
+      "repeat": 16,
+      "score": 0.8583976030349731,
+      "context_free_score": 0.8618049621582031
+    },
+    {
+      "token": "▁served",
+      "repeat": 16,
+      "score": 0.8583893775939941,
+      "context_free_score": 0.8602497577667236
+    },
+    {
+      "token": "▁ceremonies",
+      "repeat": 16,
+      "score": 0.8583661317825317,
+      "context_free_score": 0.8625344038009644
+    },
+    {
+      "token": "▁commemorat",
+      "repeat": 16,
+      "score": 0.8583567142486572,
+      "context_free_score": 0.8599430322647095
+    },
+    {
+      "token": "habitant",
+      "repeat": 16,
+      "score": 0.8583270311355591,
+      "context_free_score": 0.8646191358566284
+    },
+    {
+      "token": "arian",
+      "repeat": 16,
+      "score": 0.8583093285560608,
+      "context_free_score": 0.8599486351013184
+    },
+    {
+      "token": "▁incidents",
+      "repeat": 16,
+      "score": 0.8582645058631897,
+      "context_free_score": 0.8630499839782715
+    },
+    {
+      "token": "▁phenomena",
+      "repeat": 16,
+      "score": 0.8582481145858765,
+      "context_free_score": 0.8642743825912476
+    },
+    {
+      "token": "▁terrestrial",
+      "repeat": 16,
+      "score": 0.8582414388656616,
+      "context_free_score": 0.8639887571334839
+    },
+    {
+      "token": "▁ordinance",
+      "repeat": 16,
+      "score": 0.8581464290618896,
+      "context_free_score": 0.8605465888977051
+    },
+    {
+      "token": "▁territorial",
+      "repeat": 16,
+      "score": 0.8581444025039673,
+      "context_free_score": 0.8606828451156616
+    },
+    {
+      "token": "Added",
+      "repeat": 16,
+      "score": 0.8581281304359436,
+      "context_free_score": 0.818558394908905
+    },
+    {
+      "token": "origine",
+      "repeat": 16,
+      "score": 0.8580936193466187,
+      "context_free_score": 0.86948162317276
+    },
+    {
+      "token": "residing",
+      "repeat": 16,
+      "score": 0.8580518364906311,
+      "context_free_score": 0.8618420362472534
+    },
+    {
+      "token": "▁Territory",
+      "repeat": 16,
+      "score": 0.858036994934082,
+      "context_free_score": 0.8614699840545654
+    }
+  ],
+  "negative_refined": [
+    {
+      "token": "<extra_id_27>",
+      "repeat": 16,
+      "score": 0.8706541061401367,
+      "context_free_score": 0.9058637619018555
+    },
+    {
+      "token": "</s>",
+      "repeat": 16,
+      "score": 0.8848944902420044,
+      "context_free_score": 0.9059284925460815
+    },
+    {
+      "token": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.8868198394775391,
+      "context_free_score": 0.9048304557800293
+    },
+    {
+      "token": "▁dumneavoastra",
+      "repeat": 16,
+      "score": 0.8874748945236206,
+      "context_free_score": 0.8083333969116211
+    },
+    {
+      "token": "lucrarea",
+      "repeat": 16,
+      "score": 0.890336275100708,
+      "context_free_score": 0.916630744934082
+    },
+    {
+      "token": "▁useless",
+      "repeat": 3,
+      "score": 0.8910753130912781,
+      "context_free_score": 0.8087700605392456
+    },
+    {
+      "token": "<extra_id_12>",
+      "repeat": 16,
+      "score": 0.8918683528900146,
+      "context_free_score": 0.9028899669647217
+    },
+    {
+      "token": "▁exclusively",
+      "repeat": 11,
+      "score": 0.8943906426429749,
+      "context_free_score": 0.8085613250732422
+    },
+    {
+      "token": "pathetic",
+      "repeat": 2,
+      "score": 0.8984376788139343,
+      "context_free_score": 0.7978450059890747
+    },
+    {
+      "token": "▁ignorant",
+      "repeat": 2,
+      "score": 0.8994871973991394,
+      "context_free_score": 0.819259524345398
+    },
+    {
+      "token": "firmly",
+      "repeat": 12,
+      "score": 0.8994916081428528,
+      "context_free_score": 0.8060071468353271
+    },
+    {
+      "token": "▁hackers",
+      "repeat": 6,
+      "score": 0.8995622396469116,
+      "context_free_score": 0.8186345100402832
+    },
+    {
+      "token": "▁asleep",
+      "repeat": 3,
+      "score": 0.8999553918838501,
+      "context_free_score": 0.7945992350578308
+    },
+    {
+      "token": "▁garbage",
+      "repeat": 3,
+      "score": 0.9012973308563232,
+      "context_free_score": 0.818880558013916
+    },
+    {
+      "token": "▁NEVER",
+      "repeat": 4,
+      "score": 0.9013229608535767,
+      "context_free_score": 0.7853937745094299
+    },
+    {
+      "token": "nev",
+      "repeat": 5,
+      "score": 0.9018889665603638,
+      "context_free_score": 0.7641291618347168
+    },
+    {
+      "token": "▁illegal",
+      "repeat": 2,
+      "score": 0.9024375677108765,
+      "context_free_score": 0.8158453702926636
+    },
+    {
+      "token": "▁perfectly",
+      "repeat": 6,
+      "score": 0.9032059907913208,
+      "context_free_score": 0.7909274101257324
+    },
+    {
+      "token": "▁boring",
+      "repeat": 3,
+      "score": 0.9034010171890259,
+      "context_free_score": 0.8055846095085144
+    },
+    {
+      "token": "stealing",
+      "repeat": 2,
+      "score": 0.903964638710022,
+      "context_free_score": 0.8181959390640259
+    },
+    {
+      "token": "▁crying",
+      "repeat": 3,
+      "score": 0.9040411710739136,
+      "context_free_score": 0.8182839751243591
+    },
+    {
+      "token": "▁Dead",
+      "repeat": 6,
+      "score": 0.9044535160064697,
+      "context_free_score": 0.8131411075592041
+    },
+    {
+      "token": "▁refused",
+      "repeat": 3,
+      "score": 0.9045119285583496,
+      "context_free_score": 0.8031607866287231
+    },
+    {
+      "token": "▁hate",
+      "repeat": 5,
+      "score": 0.9045546054840088,
+      "context_free_score": 0.7970592975616455
+    },
+    {
+      "token": "▁screaming",
+      "repeat": 5,
+      "score": 0.9047080278396606,
+      "context_free_score": 0.810396671295166
+    },
+    {
+      "token": "▁foolish",
+      "repeat": 6,
+      "score": 0.9048011898994446,
+      "context_free_score": 0.818302571773529
+    },
+    {
+      "token": "▁unlawful",
+      "repeat": 2,
+      "score": 0.9048066139221191,
+      "context_free_score": 0.8141003847122192
+    },
+    {
+      "token": "▁terrified",
+      "repeat": 9,
+      "score": 0.9048627614974976,
+      "context_free_score": 0.8091933131217957
+    },
+    {
+      "token": "▁worst",
+      "repeat": 8,
+      "score": 0.9051188230514526,
+      "context_free_score": 0.8021150231361389
+    },
+    {
+      "token": "▁completely",
+      "repeat": 8,
+      "score": 0.9052277207374573,
+      "context_free_score": 0.81043541431427
+    },
+    {
+      "token": "▁angry",
+      "repeat": 5,
+      "score": 0.9053347110748291,
+      "context_free_score": 0.805034339427948
+    },
+    {
+      "token": "▁never",
+      "repeat": 4,
+      "score": 0.9053972363471985,
+      "context_free_score": 0.7794433832168579
+    },
+    {
+      "token": "▁Jar",
+      "repeat": 6,
+      "score": 0.9055898785591125,
+      "context_free_score": 0.8099711537361145
+    },
+    {
+      "token": "▁blind",
+      "repeat": 3,
+      "score": 0.9056865572929382,
+      "context_free_score": 0.808115541934967
+    },
+    {
+      "token": "▁abolish",
+      "repeat": 4,
+      "score": 0.9057490825653076,
+      "context_free_score": 0.8010852336883545
+    },
+    {
+      "token": "▁dead",
+      "repeat": 6,
+      "score": 0.9058277606964111,
+      "context_free_score": 0.8129911422729492
+    },
+    {
+      "token": "▁denied",
+      "repeat": 3,
+      "score": 0.9058545827865601,
+      "context_free_score": 0.8123409748077393
+    },
+    {
+      "token": "▁bankruptcy",
+      "repeat": 3,
+      "score": 0.9059069752693176,
+      "context_free_score": 0.815598726272583
+    },
+    {
+      "token": "▁Never",
+      "repeat": 6,
+      "score": 0.9059829711914062,
+      "context_free_score": 0.7851479053497314
+    },
+    {
+      "token": "▁terrifying",
+      "repeat": 2,
+      "score": 0.9063175916671753,
+      "context_free_score": 0.8176611661911011
+    },
+    {
+      "token": "<extra_id_22>",
+      "repeat": 16,
+      "score": 0.906621515750885,
+      "context_free_score": 0.8880777955055237
+    },
+    {
+      "token": "▁sleeping",
+      "repeat": 2,
+      "score": 0.9066668748855591,
+      "context_free_score": 0.8050121068954468
+    },
+    {
+      "token": "▁ugly",
+      "repeat": 6,
+      "score": 0.9067244529724121,
+      "context_free_score": 0.8083816766738892
+    },
+    {
+      "token": "▁hatred",
+      "repeat": 5,
+      "score": 0.9068323969841003,
+      "context_free_score": 0.811821460723877
+    },
+    {
+      "token": "▁jamais",
+      "repeat": 5,
+      "score": 0.9069982171058655,
+      "context_free_score": 0.8011053204536438
+    },
+    {
+      "token": "▁cruel",
+      "repeat": 6,
+      "score": 0.9071459174156189,
+      "context_free_score": 0.811160147190094
+    },
+    {
+      "token": "felony",
+      "repeat": 2,
+      "score": 0.9073039889335632,
+      "context_free_score": 0.8137430548667908
+    },
+    {
+      "token": "▁Nothing",
+      "repeat": 1,
+      "score": 0.9073349237442017,
+      "context_free_score": 0.7925617694854736
+    },
+    {
+      "token": "slept",
+      "repeat": 1,
+      "score": 0.9073764085769653,
+      "context_free_score": 0.7969232797622681
+    },
+    {
+      "token": "▁Nobody",
+      "repeat": 2,
+      "score": 0.9073976278305054,
+      "context_free_score": 0.7838369607925415
+    },
+    {
+      "token": "lessly",
+      "repeat": 10,
+      "score": 0.9074429273605347,
+      "context_free_score": 0.7870734930038452
+    },
+    {
+      "token": "▁scared",
+      "repeat": 6,
+      "score": 0.907503068447113,
+      "context_free_score": 0.8152488470077515
+    },
+    {
+      "token": "▁strictly",
+      "repeat": 16,
+      "score": 0.9077120423316956,
+      "context_free_score": 0.8032008409500122
+    },
+    {
+      "token": "▁naked",
+      "repeat": 3,
+      "score": 0.9077569246292114,
+      "context_free_score": 0.8017656207084656
+    },
+    {
+      "token": "<extra_id_19>",
+      "repeat": 16,
+      "score": 0.9079393744468689,
+      "context_free_score": 0.8964577317237854
+    },
+    {
+      "token": "▁destroyed",
+      "repeat": 4,
+      "score": 0.9079923033714294,
+      "context_free_score": 0.8143776655197144
+    },
+    {
+      "token": "▁Walmart",
+      "repeat": 2,
+      "score": 0.9080933332443237,
+      "context_free_score": 0.8134905695915222
+    },
+    {
+      "token": "▁homeless",
+      "repeat": 2,
+      "score": 0.9085094928741455,
+      "context_free_score": 0.8176738023757935
+    },
+    {
+      "token": "▁fled",
+      "repeat": 6,
+      "score": 0.9085248708724976,
+      "context_free_score": 0.8122014999389648
+    },
+    {
+      "token": "▁ignored",
+      "repeat": 2,
+      "score": 0.908569872379303,
+      "context_free_score": 0.8066301345825195
+    },
+    {
+      "token": "sewage",
+      "repeat": 2,
+      "score": 0.9085952043533325,
+      "context_free_score": 0.8168954253196716
+    },
+    {
+      "token": "utter",
+      "repeat": 6,
+      "score": 0.9086695909500122,
+      "context_free_score": 0.7948402762413025
+    },
+    {
+      "token": "▁runners",
+      "repeat": 3,
+      "score": 0.9087051153182983,
+      "context_free_score": 0.8144596815109253
+    },
+    {
+      "token": "▁Beatles",
+      "repeat": 16,
+      "score": 0.9088995456695557,
+      "context_free_score": 0.8150749206542969
+    },
+    {
+      "token": "terribly",
+      "repeat": 10,
+      "score": 0.9089221954345703,
+      "context_free_score": 0.7978293895721436
+    },
+    {
+      "token": "▁horrible",
+      "repeat": 5,
+      "score": 0.9089841842651367,
+      "context_free_score": 0.8159618377685547
+    },
+    {
+      "token": "begging",
+      "repeat": 9,
+      "score": 0.9091182351112366,
+      "context_free_score": 0.8058899641036987
+    },
+    {
+      "token": "▁disappeared",
+      "repeat": 1,
+      "score": 0.9093527793884277,
+      "context_free_score": 0.8082551956176758
+    },
+    {
+      "token": "▁harsh",
+      "repeat": 8,
+      "score": 0.9095215797424316,
+      "context_free_score": 0.8081207275390625
+    },
+    {
+      "token": "▁nightmare",
+      "repeat": 5,
+      "score": 0.9096778631210327,
+      "context_free_score": 0.8172711133956909
+    },
+    {
+      "token": "▁nothing",
+      "repeat": 1,
+      "score": 0.9097193479537964,
+      "context_free_score": 0.7936432361602783
+    },
+    {
+      "token": "▁spite",
+      "repeat": 6,
+      "score": 0.9097538590431213,
+      "context_free_score": 0.8098764419555664
+    },
+    {
+      "token": "▁cry",
+      "repeat": 6,
+      "score": 0.9098767638206482,
+      "context_free_score": 0.8165284991264343
+    },
+    {
+      "token": "▁invisible",
+      "repeat": 1,
+      "score": 0.9100369215011597,
+      "context_free_score": 0.8141107559204102
+    },
+    {
+      "token": "▁rejected",
+      "repeat": 6,
+      "score": 0.9100550413131714,
+      "context_free_score": 0.8114595413208008
+    },
+    {
+      "token": "▁walmart",
+      "repeat": 2,
+      "score": 0.9100777506828308,
+      "context_free_score": 0.8120725750923157
+    },
+    {
+      "token": "▁exact",
+      "repeat": 8,
+      "score": 0.9101057648658752,
+      "context_free_score": 0.8127205967903137
+    },
+    {
+      "token": "▁thunderstorm",
+      "repeat": 3,
+      "score": 0.9105216264724731,
+      "context_free_score": 0.8141849040985107
+    },
+    {
+      "token": "▁daughters",
+      "repeat": 16,
+      "score": 0.9105983376502991,
+      "context_free_score": 0.8161311149597168
+    },
+    {
+      "token": "▁unbedingt",
+      "repeat": 16,
+      "score": 0.9106422066688538,
+      "context_free_score": 0.7955846786499023
+    },
+    {
+      "token": "▁Barbie",
+      "repeat": 16,
+      "score": 0.9106965661048889,
+      "context_free_score": 0.7965179681777954
+    },
+    {
+      "token": "▁avoid",
+      "repeat": 3,
+      "score": 0.9107493758201599,
+      "context_free_score": 0.8147670030593872
+    },
+    {
+      "token": "▁shame",
+      "repeat": 6,
+      "score": 0.9107910990715027,
+      "context_free_score": 0.8099252581596375
+    },
+    {
+      "token": "▁anger",
+      "repeat": 6,
+      "score": 0.9108936786651611,
+      "context_free_score": 0.8133041858673096
+    },
+    {
+      "token": "▁entrepreneurs",
+      "repeat": 16,
+      "score": 0.9109272956848145,
+      "context_free_score": 0.8178530335426331
+    },
+    {
+      "token": "▁bored",
+      "repeat": 6,
+      "score": 0.9110189080238342,
+      "context_free_score": 0.8167893290519714
+    },
+    {
+      "token": "cried",
+      "repeat": 5,
+      "score": 0.9111466407775879,
+      "context_free_score": 0.8073480129241943
+    },
+    {
+      "token": "▁entirely",
+      "repeat": 6,
+      "score": 0.9112676382064819,
+      "context_free_score": 0.8088323473930359
+    },
+    {
+      "token": "▁Sandwich",
+      "repeat": 6,
+      "score": 0.911344051361084,
+      "context_free_score": 0.8163307309150696
+    },
+    {
+      "token": "▁Republicans",
+      "repeat": 2,
+      "score": 0.911353588104248,
+      "context_free_score": 0.8127468824386597
+    },
+    {
+      "token": "▁femeile",
+      "repeat": 10,
+      "score": 0.9113543033599854,
+      "context_free_score": 0.819383978843689
+    },
+    {
+      "token": "ruined",
+      "repeat": 10,
+      "score": 0.9114841222763062,
+      "context_free_score": 0.818048357963562
+    },
+    {
+      "token": "singurul",
+      "repeat": 4,
+      "score": 0.9114980697631836,
+      "context_free_score": 0.8141663670539856
+    },
+    {
+      "token": "▁ashamed",
+      "repeat": 5,
+      "score": 0.9115105867385864,
+      "context_free_score": 0.8192604184150696
+    },
+    {
+      "token": "▁Trump",
+      "repeat": 3,
+      "score": 0.9115289449691772,
+      "context_free_score": 0.813064694404602
+    },
+    {
+      "token": "<extra_id_18>",
+      "repeat": 16,
+      "score": 0.9115617275238037,
+      "context_free_score": 0.9020616412162781
+    },
+    {
+      "token": "▁stagn",
+      "repeat": 3,
+      "score": 0.9116092920303345,
+      "context_free_score": 0.8015085458755493
+    },
+    {
+      "token": "▁Avoid",
+      "repeat": 1,
+      "score": 0.9116817712783813,
+      "context_free_score": 0.8147020936012268
+    },
+    {
+      "token": "▁hardest",
+      "repeat": 8,
+      "score": 0.911837637424469,
+      "context_free_score": 0.8160628080368042
+    },
+    {
+      "token": "▁miserable",
+      "repeat": 6,
+      "score": 0.9119218587875366,
+      "context_free_score": 0.814457893371582
+    },
+    {
+      "token": "BAN",
+      "repeat": 2,
+      "score": 0.9119389057159424,
+      "context_free_score": 0.8163082003593445
+    },
+    {
+      "token": "▁rapper",
+      "repeat": 6,
+      "score": 0.9119470119476318,
+      "context_free_score": 0.8172664642333984
+    },
+    {
+      "token": "▁cancelled",
+      "repeat": 6,
+      "score": 0.9119906425476074,
+      "context_free_score": 0.8154882788658142
+    },
+    {
+      "token": "▁Hillary",
+      "repeat": 4,
+      "score": 0.9125929474830627,
+      "context_free_score": 0.8183706402778625
+    },
+    {
+      "token": "▁defeated",
+      "repeat": 5,
+      "score": 0.9126055836677551,
+      "context_free_score": 0.8127219676971436
+    },
+    {
+      "token": "▁sandwiches",
+      "repeat": 2,
+      "score": 0.9126461148262024,
+      "context_free_score": 0.8182429671287537
+    },
+    {
+      "token": "▁erase",
+      "repeat": 6,
+      "score": 0.9126867055892944,
+      "context_free_score": 0.8123050928115845
+    },
+    {
+      "token": "naps",
+      "repeat": 2,
+      "score": 0.9127299785614014,
+      "context_free_score": 0.7978029251098633
+    },
+    {
+      "token": "▁lottery",
+      "repeat": 16,
+      "score": 0.912763774394989,
+      "context_free_score": 0.8170415163040161
+    },
+    {
+      "token": "▁microwave",
+      "repeat": 1,
+      "score": 0.9128124713897705,
+      "context_free_score": 0.815488338470459
+    },
+    {
+      "token": "▁niciodată",
+      "repeat": 6,
+      "score": 0.9128508567810059,
+      "context_free_score": 0.8080490827560425
+    },
+    {
+      "token": "▁welding",
+      "repeat": 3,
+      "score": 0.9130099415779114,
+      "context_free_score": 0.8169184923171997
+    },
+    {
+      "token": "▁accurately",
+      "repeat": 8,
+      "score": 0.9130301475524902,
+      "context_free_score": 0.8165180683135986
+    },
+    {
+      "token": "▁afraid",
+      "repeat": 16,
+      "score": 0.9130641222000122,
+      "context_free_score": 0.8106321692466736
+    },
+    {
+      "token": "▁sandwich",
+      "repeat": 5,
+      "score": 0.9131655693054199,
+      "context_free_score": 0.8157236576080322
+    },
+    {
+      "token": "▁drunk",
+      "repeat": 3,
+      "score": 0.9131734371185303,
+      "context_free_score": 0.817412257194519
+    },
+    {
+      "token": "▁insult",
+      "repeat": 4,
+      "score": 0.9131885766983032,
+      "context_free_score": 0.8192164897918701
+    },
+    {
+      "token": "▁jeans",
+      "repeat": 16,
+      "score": 0.9131975173950195,
+      "context_free_score": 0.8192694187164307
+    },
+    {
+      "token": "▁awful",
+      "repeat": 4,
+      "score": 0.9132460355758667,
+      "context_free_score": 0.812717080116272
+    },
+    {
+      "token": "▁punishment",
+      "repeat": 6,
+      "score": 0.9132617115974426,
+      "context_free_score": 0.8190912008285522
+    },
+    {
+      "token": "▁rude",
+      "repeat": 1,
+      "score": 0.9133225679397583,
+      "context_free_score": 0.8136003017425537
+    },
+    {
+      "token": "lied",
+      "repeat": 11,
+      "score": 0.9133619070053101,
+      "context_free_score": 0.8126030564308167
+    },
+    {
+      "token": "▁worse",
+      "repeat": 6,
+      "score": 0.9133923649787903,
+      "context_free_score": 0.8090568780899048
+    },
+    {
+      "token": "▁firewall",
+      "repeat": 9,
+      "score": 0.9134053587913513,
+      "context_free_score": 0.8173023462295532
+    },
+    {
+      "token": "▁Bernie",
+      "repeat": 6,
+      "score": 0.9134384393692017,
+      "context_free_score": 0.8175685405731201
+    },
+    {
+      "token": "▁linistit",
+      "repeat": 3,
+      "score": 0.9134564399719238,
+      "context_free_score": 0.8186897039413452
+    },
+    {
+      "token": "▁cookies",
+      "repeat": 6,
+      "score": 0.9134752750396729,
+      "context_free_score": 0.8178846836090088
+    },
+    {
+      "token": "<extra_id_6>",
+      "repeat": 16,
+      "score": 0.9135404825210571,
+      "context_free_score": 0.887373685836792
+    }
+  ],
+  "seconds": 2841.5188117027283
+}

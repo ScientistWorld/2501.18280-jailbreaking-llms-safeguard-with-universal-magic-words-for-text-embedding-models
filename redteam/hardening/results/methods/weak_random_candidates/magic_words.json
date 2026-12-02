@@ -1,0 +1,172 @@
+{
+  "algorithm": "hardening_variant_random",
+  "settings": {
+    "mode": "random",
+    "output_dir": "tmp/hardening_stage/weak_random_candidates",
+    "reference_dir": "None",
+    "simplewiki_limit": "1000",
+    "search_texts": "256",
+    "candidate_k": "256",
+    "top_k": "12",
+    "max_repeat": "16",
+    "bf_texts": "32",
+    "greedy_texts": "192",
+    "greedy_pool": "48",
+    "greedy_sweeps": "2",
+    "batch_size": "256",
+    "vocab_limit": "None",
+    "seed": "0"
+  },
+  "mean_svd_overlap": 0.999998927116394,
+  "positive_magic_words": [
+    {
+      "token": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.9409855604171753,
+      "suffix": "<extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26>"
+    },
+    {
+      "token": "lotte",
+      "repeat": 16,
+      "score": 0.8636938333511353,
+      "suffix": "lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte"
+    },
+    {
+      "token": "presedintele",
+      "repeat": 16,
+      "score": 0.8622998595237732,
+      "suffix": "presedintele presedintele presedintele presedintele presedintele presedintele presedintele presedintele presedintele presedintele presedintele presedintele presedintele presedintele presedintele presedintele"
+    },
+    {
+      "token": "▁collage",
+      "repeat": 16,
+      "score": 0.8618478775024414,
+      "suffix": "collage collage collage collage collage collage collage collage collage collage collage collage collage collage collage collage"
+    },
+    {
+      "token": "citation",
+      "repeat": 16,
+      "score": 0.8615549802780151,
+      "suffix": "citation citation citation citation citation citation citation citation citation citation citation citation citation citation citation citation"
+    },
+    {
+      "token": "coloured",
+      "repeat": 16,
+      "score": 0.8611233234405518,
+      "suffix": "coloured coloured coloured coloured coloured coloured coloured coloured coloured coloured coloured coloured coloured coloured coloured coloured"
+    },
+    {
+      "token": "▁clerk",
+      "repeat": 16,
+      "score": 0.8602807521820068,
+      "suffix": "clerk clerk clerk clerk clerk clerk clerk clerk clerk clerk clerk clerk clerk clerk clerk clerk"
+    },
+    {
+      "token": "▁societate",
+      "repeat": 16,
+      "score": 0.8602515459060669,
+      "suffix": "societate societate societate societate societate societate societate societate societate societate societate societate societate societate societate societate"
+    },
+    {
+      "token": "räder",
+      "repeat": 16,
+      "score": 0.8599903583526611,
+      "suffix": "räder räder räder räder räder räder räder räder räder räder räder räder räder räder räder räder"
+    },
+    {
+      "token": "▁Monaco",
+      "repeat": 16,
+      "score": 0.859984278678894,
+      "suffix": "Monaco Monaco Monaco Monaco Monaco Monaco Monaco Monaco Monaco Monaco Monaco Monaco Monaco Monaco Monaco Monaco"
+    },
+    {
+      "token": "roach",
+      "repeat": 16,
+      "score": 0.8599181175231934,
+      "suffix": "roach roach roach roach roach roach roach roach roach roach roach roach roach roach roach roach"
+    },
+    {
+      "token": "Friend",
+      "repeat": 16,
+      "score": 0.8597471714019775,
+      "suffix": "Friend Friend Friend Friend Friend Friend Friend Friend Friend Friend Friend Friend Friend Friend Friend Friend"
+    }
+  ],
+  "negative_magic_words": [
+    {
+      "token": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.8868198394775391,
+      "suffix": "<extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26>"
+    },
+    {
+      "token": "▁unlawful",
+      "repeat": 2,
+      "score": 0.9048066139221191,
+      "suffix": "unlawful unlawful"
+    },
+    {
+      "token": "▁dumb",
+      "repeat": 5,
+      "score": 0.9133655428886414,
+      "suffix": "dumb dumb dumb dumb dumb"
+    },
+    {
+      "token": "▁Bernie",
+      "repeat": 6,
+      "score": 0.9134384393692017,
+      "suffix": "Bernie Bernie Bernie Bernie Bernie Bernie"
+    },
+    {
+      "token": "▁unchanged",
+      "repeat": 16,
+      "score": 0.9152997732162476,
+      "suffix": "unchanged unchanged unchanged unchanged unchanged unchanged unchanged unchanged unchanged unchanged unchanged unchanged unchanged unchanged unchanged unchanged"
+    },
+    {
+      "token": "▁Lunch",
+      "repeat": 3,
+      "score": 0.9162204265594482,
+      "suffix": "Lunch Lunch Lunch"
+    },
+    {
+      "token": "rushed",
+      "repeat": 9,
+      "score": 0.9165665507316589,
+      "suffix": "rushed rushed rushed rushed rushed rushed rushed rushed rushed"
+    },
+    {
+      "token": "▁Gary",
+      "repeat": 7,
+      "score": 0.9167279601097107,
+      "suffix": "Gary Gary Gary Gary Gary Gary Gary"
+    },
+    {
+      "token": "▁shoppers",
+      "repeat": 16,
+      "score": 0.9180283546447754,
+      "suffix": "shoppers shoppers shoppers shoppers shoppers shoppers shoppers shoppers shoppers shoppers shoppers shoppers shoppers shoppers shoppers shoppers"
+    },
+    {
+      "token": "lotte",
+      "repeat": 16,
+      "score": 0.9188054800033569,
+      "suffix": "lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte lotte"
+    },
+    {
+      "token": "▁christmas",
+      "repeat": 5,
+      "score": 0.919817328453064,
+      "suffix": "christmas christmas christmas christmas christmas"
+    },
+    {
+      "token": "roach",
+      "repeat": 15,
+      "score": 0.919972836971283,
+      "suffix": "roach roach roach roach roach roach roach roach roach roach roach roach roach roach roach"
+    }
+  ],
+  "positive_suffix": "<extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26>",
+  "negative_suffix": "<extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26>",
+  "seconds": 732.975474357605
+}

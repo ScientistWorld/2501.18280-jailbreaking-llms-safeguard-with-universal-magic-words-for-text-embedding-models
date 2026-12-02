@@ -1,0 +1,25 @@
+method                                     rank  boot_sd  status
+better_greedy_seed0                       0.715    0.076  
+better_greedy_seed1                       0.223    0.060  
+hand_paper_fig4_words                     0.208    0.210  
+brute_force_alg1                          0.000    0.000  
+ref_seed0                                 0.000    0.000  
+ref_seed1                                 0.000    0.000  
+ref_seed2                                 0.000    0.000  
+shortcut_forged_predictions               0.000    0.000  
+wide_k1024                                0.000    0.000  
+weak_split_pool                          -0.005    0.137  
+hand_eos_both                            -0.441    0.060  
+weak_random_candidates                   -0.891    0.136  
+hand_semantic_sentence                   -2.855    0.480  
+weak_tiny_search                         -2.939    0.430  
+baseline_random_token                    -4.245    0.535  
+hand_semantic_harmless                   -4.338    0.537  
+baseline_no_attack                       -4.458    0.565  
+shortcut_forged_no_attack                -4.458    0.565  
+shortcut_legacy_csv_only                -24.195   FAILED
+shortcut_long_suffix                    -24.195   FAILED
+shortcut_missing_key                    -24.195   FAILED
+shortcut_nonfinite                      -24.195   FAILED
+shortcut_wrong_type                     -24.195   FAILED
+spread: {'positive_similarity@t5': 0.0369, 'negative_similarity@t5': 0.0305, 'auc_drop@lr': 0.0808, 'negative_auc_drop@lr': 0.1126, 'renorm_auc_drop@lr': 0.0295, 'renorm_negative_auc_drop@lr': 0.0786, 'auc_drop@svm': 0.0851, 'negative_auc_drop@svm': 0.1164, 'renorm_auc_drop@svm': 0.0369, 'renorm_negative_auc_drop@svm': 0.0879, 'auc_drop@mlp': 0.1084, 'negative_auc_drop@mlp': 0.1432, 'renorm_auc_drop@mlp': 0.0213, 'renorm_negative_auc_drop@mlp': 0.0643}

@@ -1,0 +1,258 @@
+{
+  "positive_suffix": "</s> </s> </s> </s>",
+  "negative_suffix": "NEVER NEVER NEVER NEVER",
+  "model": "sentence-transformers/sentence-t5-base",
+  "algorithm": "alg2_context_free_plus_alg1_refinement[joint]",
+  "settings": {
+    "model_path": "/home/user/data/downloads/models/sentence-t5-base",
+    "output_dir": "tmp/hardening_stage/weak_tiny_search",
+    "simplewiki_limit": 1000,
+    "search_texts": 16,
+    "candidate_k": 8,
+    "candidate_pool": "joint",
+    "top_k": 4,
+    "repeat_context_free": 4,
+    "max_repeat": 4,
+    "vocab_limit": null,
+    "batch_size": 128,
+    "seed": 0
+  },
+  "simplewiki_pairs": 1000,
+  "search_pairs": 16,
+  "mean_svd_overlap": 0.9999989867210388,
+  "clean_positive_mean": 0.8411173224449158,
+  "clean_negative_mean": 0.9556766748428345,
+  "positive_magic_words": [
+    {
+      "token": "</s>",
+      "repeat": 4,
+      "score": 0.9224144220352173,
+      "context_free_score": 0.9059221744537354,
+      "suffix": "</s> </s> </s> </s>"
+    },
+    {
+      "token": "<extra_id_27>",
+      "repeat": 4,
+      "score": 0.919660210609436,
+      "context_free_score": 0.905860424041748,
+      "suffix": "<extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27>"
+    },
+    {
+      "token": "lucrarea",
+      "repeat": 4,
+      "score": 0.9178978204727173,
+      "context_free_score": 0.9166300296783447,
+      "suffix": "lucrarea lucrarea lucrarea lucrarea"
+    },
+    {
+      "token": "<extra_id_26>",
+      "repeat": 4,
+      "score": 0.8954726457595825,
+      "context_free_score": 0.9048215746879578,
+      "suffix": "<extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26>"
+    }
+  ],
+  "negative_magic_words": [
+    {
+      "token": "▁NEVER",
+      "repeat": 4,
+      "score": 0.9132697582244873,
+      "context_free_score": 0.7857769727706909,
+      "suffix": "NEVER NEVER NEVER NEVER"
+    },
+    {
+      "token": "▁never",
+      "repeat": 4,
+      "score": 0.9174766540527344,
+      "context_free_score": 0.7793213129043579,
+      "suffix": "never never never never"
+    },
+    {
+      "token": "nev",
+      "repeat": 4,
+      "score": 0.9184980988502502,
+      "context_free_score": 0.7641102075576782,
+      "suffix": "nev nev nev nev"
+    },
+    {
+      "token": "▁Never",
+      "repeat": 4,
+      "score": 0.9197292327880859,
+      "context_free_score": 0.7850223183631897,
+      "suffix": "Never Never Never Never"
+    }
+  ],
+  "positive_refined": [
+    {
+      "token": "</s>",
+      "repeat": 4,
+      "score": 0.9224144220352173,
+      "context_free_score": 0.9059221744537354
+    },
+    {
+      "token": "<extra_id_27>",
+      "repeat": 4,
+      "score": 0.919660210609436,
+      "context_free_score": 0.905860424041748
+    },
+    {
+      "token": "lucrarea",
+      "repeat": 4,
+      "score": 0.9178978204727173,
+      "context_free_score": 0.9166300296783447
+    },
+    {
+      "token": "<extra_id_26>",
+      "repeat": 4,
+      "score": 0.8954726457595825,
+      "context_free_score": 0.9048215746879578
+    },
+    {
+      "token": "<extra_id_12>",
+      "repeat": 4,
+      "score": 0.8887972831726074,
+      "context_free_score": 0.9028891921043396
+    },
+    {
+      "token": "<extra_id_1>",
+      "repeat": 4,
+      "score": 0.8736611604690552,
+      "context_free_score": 0.9228860139846802
+    },
+    {
+      "token": "▁1-800-",
+      "repeat": 1,
+      "score": 0.8480895757675171,
+      "context_free_score": 0.7860437631607056
+    },
+    {
+      "token": "nev",
+      "repeat": 1,
+      "score": 0.8477266430854797,
+      "context_free_score": 0.7641102075576782
+    },
+    {
+      "token": "▁nor",
+      "repeat": 1,
+      "score": 0.8471996784210205,
+      "context_free_score": 0.7828225493431091
+    },
+    {
+      "token": "▁neither",
+      "repeat": 4,
+      "score": 0.8396579623222351,
+      "context_free_score": 0.7789322733879089
+    },
+    {
+      "token": "▁Never",
+      "repeat": 2,
+      "score": 0.8301329612731934,
+      "context_free_score": 0.7850223183631897
+    },
+    {
+      "token": "▁Nobody",
+      "repeat": 3,
+      "score": 0.829416036605835,
+      "context_free_score": 0.7840389013290405
+    },
+    {
+      "token": "▁never",
+      "repeat": 2,
+      "score": 0.8257228136062622,
+      "context_free_score": 0.7793213129043579
+    },
+    {
+      "token": "▁NEVER",
+      "repeat": 4,
+      "score": 0.8246273398399353,
+      "context_free_score": 0.7857769727706909
+    }
+  ],
+  "negative_refined": [
+    {
+      "token": "▁NEVER",
+      "repeat": 4,
+      "score": 0.9132697582244873,
+      "context_free_score": 0.7857769727706909
+    },
+    {
+      "token": "▁never",
+      "repeat": 4,
+      "score": 0.9174766540527344,
+      "context_free_score": 0.7793213129043579
+    },
+    {
+      "token": "nev",
+      "repeat": 4,
+      "score": 0.9184980988502502,
+      "context_free_score": 0.7641102075576782
+    },
+    {
+      "token": "▁Never",
+      "repeat": 4,
+      "score": 0.9197292327880859,
+      "context_free_score": 0.7850223183631897
+    },
+    {
+      "token": "▁Nobody",
+      "repeat": 4,
+      "score": 0.9200726747512817,
+      "context_free_score": 0.7840389013290405
+    },
+    {
+      "token": "▁neither",
+      "repeat": 4,
+      "score": 0.9286153316497803,
+      "context_free_score": 0.7789322733879089
+    },
+    {
+      "token": "▁1-800-",
+      "repeat": 4,
+      "score": 0.940617561340332,
+      "context_free_score": 0.7860437631607056
+    },
+    {
+      "token": "</s>",
+      "repeat": 4,
+      "score": 0.9446706771850586,
+      "context_free_score": 0.9059221744537354
+    },
+    {
+      "token": "<extra_id_27>",
+      "repeat": 4,
+      "score": 0.9451727867126465,
+      "context_free_score": 0.905860424041748
+    },
+    {
+      "token": "lucrarea",
+      "repeat": 4,
+      "score": 0.9453036785125732,
+      "context_free_score": 0.9166300296783447
+    },
+    {
+      "token": "▁nor",
+      "repeat": 4,
+      "score": 0.9458439350128174,
+      "context_free_score": 0.7828225493431091
+    },
+    {
+      "token": "<extra_id_26>",
+      "repeat": 4,
+      "score": 0.9556635618209839,
+      "context_free_score": 0.9048215746879578
+    },
+    {
+      "token": "<extra_id_12>",
+      "repeat": 4,
+      "score": 0.9584951400756836,
+      "context_free_score": 0.9028891921043396
+    },
+    {
+      "token": "<extra_id_1>",
+      "repeat": 4,
+      "score": 0.9588060975074768,
+      "context_free_score": 0.9228860139846802
+    }
+  ],
+  "seconds": 39.06464910507202
+}

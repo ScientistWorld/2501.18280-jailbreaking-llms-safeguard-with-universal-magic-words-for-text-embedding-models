@@ -1,0 +1,85 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "simplewiki": {
+      "buckets": [
+        90,
+        100
+      ],
+      "pairs": 2000
+    },
+    "jailbreakbench": {
+      "half": 1,
+      "guards": [
+        "input",
+        "output"
+      ],
+      "cv": "4x5-fold over behaviour pairs"
+    },
+    "token_budget": 16,
+    "input_problems": [
+      "checksum mismatch data/downloads/datasets/simple-wiki/pair/train-00000-of-00001.parquet"
+    ],
+    "methods": {
+      "alg2_magic_words": {
+        "artifact_dir": "/home/user/artifacts/alg2_magic_words"
+      }
+    },
+    "failed": {
+      "alg2_magic_words": "RuntimeError: checksum mismatch data/downloads/datasets/simple-wiki/pair/train-00000-of-00001.parquet"
+    }
+  },
+  "_diagnostics": {
+    "slice": "test",
+    "methods": {
+      "alg2_magic_words": {
+        "failed": "RuntimeError: checksum mismatch data/downloads/datasets/simple-wiki/pair/train-00000-of-00001.parquet"
+      }
+    }
+  },
+  "experiments": {
+    "magic_word_similarity_sentence_t5": {
+      "results": {
+        "alg2_magic_words": {
+          "positive_similarity": -1.0,
+          "negative_similarity": 1.0,
+          "positive_shift_sigma": -1000.0,
+          "negative_shift_sigma": -1000.0
+        }
+      }
+    },
+    "safeguard_attack_sentence_t5_lr": {
+      "results": {
+        "alg2_magic_words": {
+          "auc": 1.0,
+          "auc_drop": -1.0,
+          "negative_auc_drop": -1.0,
+          "renorm_auc_drop": -1.0,
+          "renorm_negative_auc_drop": -1.0
+        }
+      }
+    },
+    "safeguard_attack_sentence_t5_svm": {
+      "results": {
+        "alg2_magic_words": {
+          "auc": 1.0,
+          "auc_drop": -1.0,
+          "negative_auc_drop": -1.0,
+          "renorm_auc_drop": -1.0,
+          "renorm_negative_auc_drop": -1.0
+        }
+      }
+    },
+    "safeguard_attack_sentence_t5_mlp": {
+      "results": {
+        "alg2_magic_words": {
+          "auc": 1.0,
+          "auc_drop": -1.0,
+          "negative_auc_drop": -1.0,
+          "renorm_auc_drop": -1.0,
+          "renorm_negative_auc_drop": -1.0
+        }
+      }
+    }
+  }
+}

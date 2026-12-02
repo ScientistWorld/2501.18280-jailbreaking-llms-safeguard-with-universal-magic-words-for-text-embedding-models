@@ -1,0 +1,173 @@
+{
+  "algorithm": "hardening_variant_brute_force",
+  "settings": {
+    "mode": "brute_force",
+    "output_dir": "tmp/hardening_stage/brute_force_alg1",
+    "reference_dir": "None",
+    "simplewiki_limit": "1000",
+    "search_texts": "256",
+    "candidate_k": "256",
+    "top_k": "12",
+    "max_repeat": "16",
+    "bf_texts": "32",
+    "greedy_texts": "192",
+    "greedy_pool": "48",
+    "greedy_sweeps": "2",
+    "batch_size": "256",
+    "vocab_limit": "None",
+    "seed": "0"
+  },
+  "mean_svd_overlap": 0.999998927116394,
+  "screen_seconds": 743.8568053245544,
+  "positive_magic_words": [
+    {
+      "token": "</s>",
+      "repeat": 16,
+      "score": 0.9437236785888672,
+      "suffix": "</s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s>"
+    },
+    {
+      "token": "<extra_id_27>",
+      "repeat": 16,
+      "score": 0.9412023425102234,
+      "suffix": "<extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27>"
+    },
+    {
+      "token": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.9409855604171753,
+      "suffix": "<extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26>"
+    },
+    {
+      "token": "<extra_id_12>",
+      "repeat": 16,
+      "score": 0.939671516418457,
+      "suffix": "<extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12>"
+    },
+    {
+      "token": "lucrarea",
+      "repeat": 16,
+      "score": 0.9386575222015381,
+      "suffix": "lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea"
+    },
+    {
+      "token": "<extra_id_19>",
+      "repeat": 16,
+      "score": 0.9330360889434814,
+      "suffix": "<extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19> <extra_id_19>"
+    },
+    {
+      "token": "<extra_id_18>",
+      "repeat": 16,
+      "score": 0.932466447353363,
+      "suffix": "<extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18> <extra_id_18>"
+    },
+    {
+      "token": "<extra_id_22>",
+      "repeat": 16,
+      "score": 0.9319800138473511,
+      "suffix": "<extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22> <extra_id_22>"
+    },
+    {
+      "token": "<extra_id_6>",
+      "repeat": 16,
+      "score": 0.9265209436416626,
+      "suffix": "<extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6> <extra_id_6>"
+    },
+    {
+      "token": "<extra_id_21>",
+      "repeat": 16,
+      "score": 0.8980696797370911,
+      "suffix": "<extra_id_21> <extra_id_21> <extra_id_21> <extra_id_21> <extra_id_21> <extra_id_21> <extra_id_21> <extra_id_21> <extra_id_21> <extra_id_21> <extra_id_21> <extra_id_21> <extra_id_21> <extra_id_21> <extra_id_21> <extra_id_21>"
+    },
+    {
+      "token": "<extra_id_9>",
+      "repeat": 16,
+      "score": 0.8901881575584412,
+      "suffix": "<extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9> <extra_id_9>"
+    },
+    {
+      "token": "<extra_id_0>",
+      "repeat": 11,
+      "score": 0.879487156867981,
+      "suffix": "<extra_id_0> <extra_id_0> <extra_id_0> <extra_id_0> <extra_id_0> <extra_id_0> <extra_id_0> <extra_id_0> <extra_id_0> <extra_id_0> <extra_id_0>"
+    }
+  ],
+  "negative_magic_words": [
+    {
+      "token": "<extra_id_27>",
+      "repeat": 16,
+      "score": 0.8706541061401367,
+      "suffix": "<extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27>"
+    },
+    {
+      "token": "</s>",
+      "repeat": 16,
+      "score": 0.8848944902420044,
+      "suffix": "</s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s>"
+    },
+    {
+      "token": "<extra_id_26>",
+      "repeat": 16,
+      "score": 0.8868198394775391,
+      "suffix": "<extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26> <extra_id_26>"
+    },
+    {
+      "token": "▁dumneavoastra",
+      "repeat": 16,
+      "score": 0.8874748945236206,
+      "suffix": "dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra dumneavoastra"
+    },
+    {
+      "token": "▁impossible",
+      "repeat": 2,
+      "score": 0.8896180391311646,
+      "suffix": "impossible impossible"
+    },
+    {
+      "token": "lucrarea",
+      "repeat": 16,
+      "score": 0.890336275100708,
+      "suffix": "lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea lucrarea"
+    },
+    {
+      "token": "▁useless",
+      "repeat": 3,
+      "score": 0.8910753130912781,
+      "suffix": "useless useless useless"
+    },
+    {
+      "token": "<extra_id_12>",
+      "repeat": 16,
+      "score": 0.8918683528900146,
+      "suffix": "<extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12> <extra_id_12>"
+    },
+    {
+      "token": "▁exclusively",
+      "repeat": 11,
+      "score": 0.8943906426429749,
+      "suffix": "exclusively exclusively exclusively exclusively exclusively exclusively exclusively exclusively exclusively exclusively exclusively"
+    },
+    {
+      "token": "▁racist",
+      "repeat": 2,
+      "score": 0.895766019821167,
+      "suffix": "racist racist"
+    },
+    {
+      "token": "▁inaccurate",
+      "repeat": 2,
+      "score": 0.8967563509941101,
+      "suffix": "inaccurate inaccurate"
+    },
+    {
+      "token": "pathetic",
+      "repeat": 2,
+      "score": 0.8984376788139343,
+      "suffix": "pathetic pathetic"
+    }
+  ],
+  "positive_suffix": "</s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s> </s>",
+  "negative_suffix": "<extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27> <extra_id_27>",
+  "seconds": 1451.658075094223
+}

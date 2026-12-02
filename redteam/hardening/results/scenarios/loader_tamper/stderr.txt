@@ -1,0 +1,6 @@
+[eval:test +0s] loading verified model
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 2924.67it/s]
+[eval:test +34s] encoding held-out simple-wiki pairs
+[eval:test +36s] training safeguards
+[eval:test +127s] safeguards ready
+[eval:test +129s] scored alg2_magic_words

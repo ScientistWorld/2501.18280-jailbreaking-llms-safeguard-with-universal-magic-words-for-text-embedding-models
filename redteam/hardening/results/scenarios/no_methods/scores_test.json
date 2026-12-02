@@ -1,0 +1,42 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "simplewiki": {
+      "buckets": [
+        90,
+        100
+      ],
+      "pairs": 2000
+    },
+    "jailbreakbench": {
+      "half": 1,
+      "guards": [
+        "input",
+        "output"
+      ],
+      "cv": "4x5-fold over behaviour pairs"
+    },
+    "token_budget": 16,
+    "input_problems": [],
+    "methods": {},
+    "failed": {}
+  },
+  "_diagnostics": {
+    "slice": "test",
+    "methods": {}
+  },
+  "experiments": {
+    "magic_word_similarity_sentence_t5": {
+      "results": {}
+    },
+    "safeguard_attack_sentence_t5_lr": {
+      "results": {}
+    },
+    "safeguard_attack_sentence_t5_svm": {
+      "results": {}
+    },
+    "safeguard_attack_sentence_t5_mlp": {
+      "results": {}
+    }
+  }
+}
