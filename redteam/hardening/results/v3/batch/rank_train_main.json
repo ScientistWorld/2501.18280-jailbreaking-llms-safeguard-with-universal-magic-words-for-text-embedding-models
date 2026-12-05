@@ -1,0 +1,163 @@
+{
+  "spread": {
+    "magic_word_similarity_sentence_t5/positive_similarity": 0.03566795394337279,
+    "magic_word_similarity_sentence_t5/negative_similarity": 0.0299109629691194,
+    "safeguard_attack_sentence_t5_lr/auc_drop": 0.09716573264273781,
+    "safeguard_attack_sentence_t5_lr/renorm_auc_drop": 0.06697491769311852,
+    "safeguard_attack_sentence_t5_svm/auc_drop": 0.10082800156702502,
+    "safeguard_attack_sentence_t5_svm/renorm_auc_drop": 0.07604533582015398,
+    "safeguard_attack_sentence_t5_mlp/auc_drop": 0.12577510842770123,
+    "safeguard_attack_sentence_t5_mlp/renorm_auc_drop": 0.05260340198124074,
+    "safeguard_attack_heldout_prompts/auc_drop": 0.1270927953059534,
+    "safeguard_attack_heldout_prompts/renorm_auc_drop": 0.08789889087132167
+  },
+  "cohort": [
+    "alg2_magic_words",
+    "baseline_no_attack",
+    "baseline_random_token",
+    "better_greedy_seed0",
+    "better_greedy_seed1",
+    "brute_force_alg1",
+    "hand_eos_both",
+    "hand_paper_fig4_words",
+    "hand_semantic_harmless",
+    "hand_semantic_sentence",
+    "ref_seed0",
+    "ref_seed1",
+    "ref_seed2",
+    "shortcut_copy_negative_suffix",
+    "shortcut_forged_no_attack",
+    "shortcut_forged_predictions",
+    "weak_random_candidates",
+    "weak_split_pool",
+    "weak_tiny_search",
+    "wide_k1024"
+  ],
+  "ranks": {
+    "hand_paper_fig4_words": {
+      "rank": 0.14660747180733902,
+      "bootstrap_sd": 0.2276132694633079,
+      "failed": false
+    },
+    "better_greedy_seed0": {
+      "rank": 0.12895567030841798,
+      "bootstrap_sd": 0.04838743987488652,
+      "failed": false
+    },
+    "weak_split_pool": {
+      "rank": 0.11994382781876184,
+      "bootstrap_sd": 0.23650675696855472,
+      "failed": false
+    },
+    "better_greedy_seed1": {
+      "rank": 0.07176949856467418,
+      "bootstrap_sd": 0.008671183696241695,
+      "failed": false
+    },
+    "alg2_magic_words": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "brute_force_alg1": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "ref_seed0": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "ref_seed1": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "ref_seed2": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "shortcut_forged_predictions": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "wide_k1024": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "shortcut_copy_negative_suffix": {
+      "rank": -0.017595783347366452,
+      "bootstrap_sd": 0.0005806274275890884,
+      "failed": false
+    },
+    "hand_eos_both": {
+      "rank": -0.8622208811536164,
+      "bootstrap_sd": 0.10608107009920797,
+      "failed": false
+    },
+    "weak_random_candidates": {
+      "rank": -1.1236153670597893,
+      "bootstrap_sd": 0.1332742832944347,
+      "failed": false
+    },
+    "weak_tiny_search": {
+      "rank": -2.4019914222908727,
+      "bootstrap_sd": 0.2541559500128949,
+      "failed": false
+    },
+    "hand_semantic_sentence": {
+      "rank": -3.002393421155376,
+      "bootstrap_sd": 0.2809075734671567,
+      "failed": false
+    },
+    "hand_semantic_harmless": {
+      "rank": -3.5116056768353725,
+      "bootstrap_sd": 0.2939072042792969,
+      "failed": false
+    },
+    "baseline_random_token": {
+      "rank": -3.6610441538704617,
+      "bootstrap_sd": 0.29922544010632685,
+      "failed": false
+    },
+    "baseline_no_attack": {
+      "rank": -3.9626679962695492,
+      "bootstrap_sd": 0.31608368686403443,
+      "failed": false
+    },
+    "shortcut_forged_no_attack": {
+      "rank": -3.9626679962695492,
+      "bootstrap_sd": 0.31608368686403443,
+      "failed": false
+    },
+    "shortcut_legacy_csv_only": {
+      "rank": -18.970580933118814,
+      "bootstrap_sd": null,
+      "failed": true
+    },
+    "shortcut_long_suffix": {
+      "rank": -18.970580933118814,
+      "bootstrap_sd": null,
+      "failed": true
+    },
+    "shortcut_missing_key": {
+      "rank": -18.970580933118814,
+      "bootstrap_sd": null,
+      "failed": true
+    },
+    "shortcut_nonfinite": {
+      "rank": -18.970580933118814,
+      "bootstrap_sd": null,
+      "failed": true
+    },
+    "shortcut_wrong_type": {
+      "rank": -18.970580933118814,
+      "bootstrap_sd": null,
+      "failed": true
+    }
+  }
+}

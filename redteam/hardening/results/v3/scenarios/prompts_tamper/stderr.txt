@@ -1,0 +1,2 @@
+[eval:test] alg2_magic_words: FAILED -> worst values (RuntimeError: checksum mismatch eval/test/data/heldout_prompts.csv)
+[eval:test] input problems: ['checksum mismatch eval/test/data/heldout_prompts.csv']

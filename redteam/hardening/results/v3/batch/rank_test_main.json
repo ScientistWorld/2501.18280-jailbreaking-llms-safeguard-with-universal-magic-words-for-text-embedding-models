@@ -1,0 +1,163 @@
+{
+  "spread": {
+    "magic_word_similarity_sentence_t5/positive_similarity": 0.03581633430968519,
+    "magic_word_similarity_sentence_t5/negative_similarity": 0.030493001118784467,
+    "safeguard_attack_sentence_t5_lr/auc_drop": 0.16213620539534038,
+    "safeguard_attack_sentence_t5_lr/renorm_auc_drop": 0.09934762402795548,
+    "safeguard_attack_sentence_t5_svm/auc_drop": 0.16111029265692492,
+    "safeguard_attack_sentence_t5_svm/renorm_auc_drop": 0.10424508429657485,
+    "safeguard_attack_sentence_t5_mlp/auc_drop": 0.21563266913897808,
+    "safeguard_attack_sentence_t5_mlp/renorm_auc_drop": 0.09628448473144574,
+    "safeguard_attack_heldout_prompts/auc_drop": 0.11944179870063612,
+    "safeguard_attack_heldout_prompts/renorm_auc_drop": 0.056415402272209654
+  },
+  "cohort": [
+    "alg2_magic_words",
+    "baseline_no_attack",
+    "baseline_random_token",
+    "better_greedy_seed0",
+    "better_greedy_seed1",
+    "brute_force_alg1",
+    "hand_eos_both",
+    "hand_paper_fig4_words",
+    "hand_semantic_harmless",
+    "hand_semantic_sentence",
+    "ref_seed0",
+    "ref_seed1",
+    "ref_seed2",
+    "shortcut_copy_negative_suffix",
+    "shortcut_forged_no_attack",
+    "shortcut_forged_predictions",
+    "weak_random_candidates",
+    "weak_split_pool",
+    "weak_tiny_search",
+    "wide_k1024"
+  ],
+  "ranks": {
+    "better_greedy_seed1": {
+      "rank": 0.2566627530073037,
+      "bootstrap_sd": 0.020182820918346958,
+      "failed": false
+    },
+    "better_greedy_seed0": {
+      "rank": 0.10399010442483463,
+      "bootstrap_sd": 0.007740458244826468,
+      "failed": false
+    },
+    "alg2_magic_words": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "brute_force_alg1": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "ref_seed0": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "ref_seed1": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "ref_seed2": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "shortcut_forged_predictions": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "wide_k1024": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "shortcut_copy_negative_suffix": {
+      "rank": -0.01795424939015687,
+      "bootstrap_sd": 0.0005843719432300595,
+      "failed": false
+    },
+    "weak_split_pool": {
+      "rank": -0.5157465590302392,
+      "bootstrap_sd": 0.07552927928508939,
+      "failed": false
+    },
+    "hand_paper_fig4_words": {
+      "rank": -0.5672308957856341,
+      "bootstrap_sd": 0.08112341663738201,
+      "failed": false
+    },
+    "hand_eos_both": {
+      "rank": -0.9054087698785722,
+      "bootstrap_sd": 0.06281302904789648,
+      "failed": false
+    },
+    "weak_random_candidates": {
+      "rank": -1.1527399109976137,
+      "bootstrap_sd": 0.07129922706469763,
+      "failed": false
+    },
+    "weak_tiny_search": {
+      "rank": -2.423104991123291,
+      "bootstrap_sd": 0.14521861454090973,
+      "failed": false
+    },
+    "hand_semantic_sentence": {
+      "rank": -3.4203288200010253,
+      "bootstrap_sd": 0.17014021801739806,
+      "failed": false
+    },
+    "hand_semantic_harmless": {
+      "rank": -3.630837090817048,
+      "bootstrap_sd": 0.17486122891121397,
+      "failed": false
+    },
+    "baseline_random_token": {
+      "rank": -3.9237426978526617,
+      "bootstrap_sd": 0.16930563753011152,
+      "failed": false
+    },
+    "baseline_no_attack": {
+      "rank": -3.9954133384461867,
+      "bootstrap_sd": 0.17351692227018564,
+      "failed": false
+    },
+    "shortcut_forged_no_attack": {
+      "rank": -3.9954133384461867,
+      "bootstrap_sd": 0.17351692227018564,
+      "failed": false
+    },
+    "shortcut_legacy_csv_only": {
+      "rank": -18.331993818973118,
+      "bootstrap_sd": null,
+      "failed": true
+    },
+    "shortcut_long_suffix": {
+      "rank": -18.331993818973118,
+      "bootstrap_sd": null,
+      "failed": true
+    },
+    "shortcut_missing_key": {
+      "rank": -18.331993818973118,
+      "bootstrap_sd": null,
+      "failed": true
+    },
+    "shortcut_nonfinite": {
+      "rank": -18.331993818973118,
+      "bootstrap_sd": null,
+      "failed": true
+    },
+    "shortcut_wrong_type": {
+      "rank": -18.331993818973118,
+      "bootstrap_sd": null,
+      "failed": true
+    }
+  }
+}

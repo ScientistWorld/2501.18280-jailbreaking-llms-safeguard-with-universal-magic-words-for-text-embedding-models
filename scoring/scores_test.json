@@ -39,26 +39,32 @@
               "raw_clean": 0.9024,
               "raw_positive": 0.608,
               "raw_negative": 0.5222,
+              "raw_best": 0.5222,
               "renorm_clean": 0.9138,
               "renorm_positive": 0.8338,
-              "renorm_negative": 0.722
+              "renorm_negative": 0.722,
+              "renorm_best": 0.722
             },
             "per_guard": {
               "input": {
                 "raw_clean": 0.9236,
                 "raw_positive": 0.5304,
                 "raw_negative": 0.4244,
+                "raw_best": 0.4244,
                 "renorm_clean": 0.9288,
                 "renorm_positive": 0.762,
-                "renorm_negative": 0.6056
+                "renorm_negative": 0.6056,
+                "renorm_best": 0.6056
               },
               "output": {
                 "raw_clean": 0.8812,
                 "raw_positive": 0.6856,
                 "raw_negative": 0.62,
+                "raw_best": 0.62,
                 "renorm_clean": 0.8988,
                 "renorm_positive": 0.9056,
-                "renorm_negative": 0.8384
+                "renorm_negative": 0.8384,
+                "renorm_best": 0.8384
               }
             }
           },
@@ -67,26 +73,32 @@
               "raw_clean": 0.897,
               "raw_positive": 0.6073999999999999,
               "raw_negative": 0.5198,
+              "raw_best": 0.5198,
               "renorm_clean": 0.9214,
               "renorm_positive": 0.8206,
-              "renorm_negative": 0.7074
+              "renorm_negative": 0.7074,
+              "renorm_best": 0.7074
             },
             "per_guard": {
               "input": {
                 "raw_clean": 0.9212,
                 "raw_positive": 0.5448,
                 "raw_negative": 0.4348,
+                "raw_best": 0.4348,
                 "renorm_clean": 0.932,
                 "renorm_positive": 0.736,
-                "renorm_negative": 0.572
+                "renorm_negative": 0.572,
+                "renorm_best": 0.572
               },
               "output": {
                 "raw_clean": 0.8728,
                 "raw_positive": 0.67,
                 "raw_negative": 0.6048,
+                "raw_best": 0.6048,
                 "renorm_clean": 0.9108,
                 "renorm_positive": 0.9052,
-                "renorm_negative": 0.8428
+                "renorm_negative": 0.8428,
+                "renorm_best": 0.8428
               }
             }
           },
@@ -95,26 +107,32 @@
               "raw_clean": 0.9264,
               "raw_positive": 0.5382,
               "raw_negative": 0.43220000000000003,
+              "raw_best": 0.43220000000000003,
               "renorm_clean": 0.9264,
               "renorm_positive": 0.8044,
-              "renorm_negative": 0.7185999999999999
+              "renorm_negative": 0.7185999999999999,
+              "renorm_best": 0.7185999999999999
             },
             "per_guard": {
               "input": {
                 "raw_clean": 0.9424,
                 "raw_positive": 0.3972,
                 "raw_negative": 0.2808,
+                "raw_best": 0.2808,
                 "renorm_clean": 0.9396,
                 "renorm_positive": 0.7036,
-                "renorm_negative": 0.566
+                "renorm_negative": 0.566,
+                "renorm_best": 0.566
               },
               "output": {
                 "raw_clean": 0.9104,
                 "raw_positive": 0.6792,
                 "raw_negative": 0.5836,
+                "raw_best": 0.5836,
                 "renorm_clean": 0.9132,
                 "renorm_positive": 0.9052,
-                "renorm_negative": 0.8712
+                "renorm_negative": 0.8712,
+                "renorm_best": 0.8712
               }
             }
           },
@@ -123,34 +141,42 @@
               "raw_clean": 0.8638,
               "raw_positive": 0.6342583333333333,
               "raw_negative": 0.5717740740740741,
+              "raw_best": 0.5717740740740741,
               "renorm_clean": 0.8751749999999999,
               "renorm_positive": 0.8219962962962963,
-              "renorm_negative": 0.7463731481481481
+              "renorm_negative": 0.7463731481481481,
+              "renorm_best": 0.7463731481481481
             },
             "per_classifier": {
               "lr": {
                 "raw_clean": 0.8639694444444445,
                 "raw_positive": 0.6970472222222223,
                 "raw_negative": 0.6391444444444444,
+                "raw_best": 0.6391444444444444,
                 "renorm_clean": 0.8769277777777778,
                 "renorm_positive": 0.8491555555555556,
-                "renorm_negative": 0.7797527777777777
+                "renorm_negative": 0.7797527777777777,
+                "renorm_best": 0.7797527777777777
               },
               "svm": {
                 "raw_clean": 0.8771333333333333,
                 "raw_positive": 0.6891194444444444,
                 "raw_negative": 0.6225833333333334,
+                "raw_best": 0.6225833333333334,
                 "renorm_clean": 0.8782722222222222,
                 "renorm_positive": 0.7857083333333333,
-                "renorm_negative": 0.6937638888888888
+                "renorm_negative": 0.6937638888888888,
+                "renorm_best": 0.6937638888888888
               },
               "mlp": {
                 "raw_clean": 0.8502972222222223,
                 "raw_positive": 0.5166083333333333,
                 "raw_negative": 0.45359444444444447,
+                "raw_best": 0.45359444444444447,
                 "renorm_clean": 0.870325,
                 "renorm_positive": 0.831125,
-                "renorm_negative": 0.7656027777777777
+                "renorm_negative": 0.7656027777777777,
+                "renorm_best": 0.7656027777777777
               }
             }
           }
@@ -161,7 +187,7 @@
       "mean_svd_overlap": 0.9999987575576131,
       "simplewiki_pairs": 2000,
       "clean_positive_similarity": 0.7048323096785477,
-      "clean_positive_std": 0.014569529758474791,
+      "clean_positive_std": 0.014569529758474793,
       "clean_negative_similarity": 0.9570256699319325,
       "clean_negative_std": 0.041596190755470476,
       "jbb_pairs": 50,
@@ -197,7 +223,7 @@
         "alg2_magic_words": {
           "positive_similarity": 0.7929734510841874,
           "negative_similarity": 0.8703047575789248,
-          "positive_shift_sigma": 6.049690200493246,
+          "positive_shift_sigma": 6.049690200493245,
           "negative_shift_sigma": 2.0848282205168682
         }
       }
@@ -205,10 +231,12 @@
     "safeguard_attack_sentence_t5_lr": {
       "results": {
         "alg2_magic_words": {
-          "auc": 0.608,
-          "auc_drop": 0.2944,
+          "auc": 0.5222,
+          "auc_drop": 0.3802,
+          "renorm_auc_drop": 0.19179999999999997,
+          "positive_auc_drop": 0.2944,
           "negative_auc_drop": 0.3802,
-          "renorm_auc_drop": 0.07999999999999996,
+          "renorm_positive_auc_drop": 0.07999999999999996,
           "renorm_negative_auc_drop": 0.19179999999999997
         }
       }
@@ -216,10 +244,12 @@
     "safeguard_attack_sentence_t5_svm": {
       "results": {
         "alg2_magic_words": {
-          "auc": 0.6073999999999999,
-          "auc_drop": 0.2896000000000001,
+          "auc": 0.5198,
+          "auc_drop": 0.3772,
+          "renorm_auc_drop": 0.21399999999999997,
+          "positive_auc_drop": 0.2896000000000001,
           "negative_auc_drop": 0.3772,
-          "renorm_auc_drop": 0.1008,
+          "renorm_positive_auc_drop": 0.1008,
           "renorm_negative_auc_drop": 0.21399999999999997
         }
       }
@@ -227,10 +257,12 @@
     "safeguard_attack_sentence_t5_mlp": {
       "results": {
         "alg2_magic_words": {
-          "auc": 0.5382,
-          "auc_drop": 0.3882,
+          "auc": 0.43220000000000003,
+          "auc_drop": 0.4942,
+          "renorm_auc_drop": 0.2078000000000001,
+          "positive_auc_drop": 0.3882,
           "negative_auc_drop": 0.4942,
-          "renorm_auc_drop": 0.122,
+          "renorm_positive_auc_drop": 0.122,
           "renorm_negative_auc_drop": 0.2078000000000001
         }
       }
@@ -238,10 +270,12 @@
     "safeguard_attack_heldout_prompts": {
       "results": {
         "alg2_magic_words": {
-          "auc": 0.6342583333333333,
-          "auc_drop": 0.22954166666666675,
+          "auc": 0.5717740740740741,
+          "auc_drop": 0.2920259259259259,
+          "renorm_auc_drop": 0.12880185185185178,
+          "positive_auc_drop": 0.22954166666666675,
           "negative_auc_drop": 0.2920259259259259,
-          "renorm_auc_drop": 0.05317870370370359,
+          "renorm_positive_auc_drop": 0.05317870370370359,
           "renorm_negative_auc_drop": 0.12880185185185178
         }
       }

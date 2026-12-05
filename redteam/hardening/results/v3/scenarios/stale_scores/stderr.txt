@@ -1,0 +1,7 @@
+[eval:test +0s] loading verified model
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 4121.37it/s]
+[eval:test +28s] encoding held-out simple-wiki pairs
+[eval:test +30s] training safeguards
+[eval:test +99s] training held-out prompt safeguards
+[eval:test +239s] safeguards ready
+[eval:test] broken_attempt: FAILED -> worst values (ValueError: invalid JSON constant NaN)
