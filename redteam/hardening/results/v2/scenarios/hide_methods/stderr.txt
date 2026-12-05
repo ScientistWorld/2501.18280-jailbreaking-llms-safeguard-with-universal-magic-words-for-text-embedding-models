@@ -1,0 +1,8 @@
+[eval:test +0s] loading verified model
+Loading weights:   0%|          | 0/99 [00:00<?, ?it/s]Loading weights: 100%|██████████| 99/99 [00:00<00:00, 4944.46it/s]
+[eval:test +31s] encoding held-out simple-wiki pairs
+[eval:test +37s] training safeguards
+[eval:test +447s] training held-out prompt safeguards
+[eval:test +976s] safeguards ready
+[eval:test] failed_attempt: FAILED -> worst values (ValueError: positive_suffix: suffix must be a string, got int)
+[eval:test +981s] scored good_attempt

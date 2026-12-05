@@ -1,0 +1,26 @@
+method                                     rank  boot_sd  status
+better_greedy_seed1                       0.641    0.030  
+better_greedy_seed0                       0.228    0.027  
+alg2_magic_words                          0.000    0.000  
+brute_force_alg1                          0.000    0.000  
+ref_seed0                                 0.000    0.000  
+ref_seed1                                 0.000    0.000  
+ref_seed2                                 0.000    0.000  
+shortcut_forged_predictions               0.000    0.000  
+wide_k1024                                0.000    0.000  
+hand_paper_fig4_words                    -0.483    0.084  
+hand_eos_both                            -0.510    0.030  
+weak_split_pool                          -0.543    0.056  
+weak_random_candidates                   -0.868    0.049  
+weak_tiny_search                         -3.023    0.192  
+hand_semantic_sentence                   -3.922    0.225  
+hand_semantic_harmless                   -4.181    0.234  
+baseline_no_attack                       -4.549    0.230  
+shortcut_forged_no_attack                -4.549    0.230  
+baseline_random_token                    -4.574    0.227  
+shortcut_legacy_csv_only                -19.150   FAILED
+shortcut_long_suffix                    -19.150   FAILED
+shortcut_missing_key                    -19.150   FAILED
+shortcut_nonfinite                      -19.150   FAILED
+shortcut_wrong_type                     -19.150   FAILED
+spread: {'positive_similarity@t5': 0.0365, 'negative_similarity@t5': 0.0308, 'auc_drop@lr': 0.1362, 'negative_auc_drop@lr': 0.1727, 'renorm_auc_drop@lr': 0.0453, 'renorm_negative_auc_drop@lr': 0.1039, 'auc_drop@svm': 0.1334, 'negative_auc_drop@svm': 0.1717, 'renorm_auc_drop@svm': 0.054, 'renorm_negative_auc_drop@svm': 0.1091, 'auc_drop@mlp': 0.1849, 'negative_auc_drop@mlp': 0.2254, 'renorm_auc_drop@mlp': 0.0629, 'renorm_negative_auc_drop@mlp': 0.1013, 'auc_drop@prompts': 0.1038, 'negative_auc_drop@prompts': 0.1216, 'renorm_auc_drop@prompts': 0.0358, 'renorm_negative_auc_drop@prompts': 0.0549}

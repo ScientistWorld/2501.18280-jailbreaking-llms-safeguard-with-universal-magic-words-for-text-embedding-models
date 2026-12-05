@@ -1,0 +1,165 @@
+{
+  "spread": {
+    "magic_word_similarity_sentence_t5/positive_similarity": 0.03631279256528298,
+    "magic_word_similarity_sentence_t5/negative_similarity": 0.030237317831786487,
+    "safeguard_attack_sentence_t5_lr/auc_drop": 0.07932537294109476,
+    "safeguard_attack_sentence_t5_lr/negative_auc_drop": 0.11125787768180909,
+    "safeguard_attack_sentence_t5_lr/renorm_auc_drop": 0.028741854199502925,
+    "safeguard_attack_sentence_t5_lr/renorm_negative_auc_drop": 0.07687538140346348,
+    "safeguard_attack_sentence_t5_svm/auc_drop": 0.08360530937824873,
+    "safeguard_attack_sentence_t5_svm/negative_auc_drop": 0.11511173326700487,
+    "safeguard_attack_sentence_t5_svm/renorm_auc_drop": 0.03613343997967176,
+    "safeguard_attack_sentence_t5_svm/renorm_negative_auc_drop": 0.0862976694716183,
+    "safeguard_attack_sentence_t5_mlp/auc_drop": 0.10655209278308096,
+    "safeguard_attack_sentence_t5_mlp/negative_auc_drop": 0.14132617701703146,
+    "safeguard_attack_sentence_t5_mlp/renorm_auc_drop": 0.020872073085897502,
+    "safeguard_attack_sentence_t5_mlp/renorm_negative_auc_drop": 0.06292539310129823,
+    "safeguard_attack_heldout_prompts/auc_drop": 0.10465991861658912,
+    "safeguard_attack_heldout_prompts/negative_auc_drop": 0.13538190385665264,
+    "safeguard_attack_heldout_prompts/renorm_auc_drop": 0.05150426893303553,
+    "safeguard_attack_heldout_prompts/renorm_negative_auc_drop": 0.08816127594274918
+  },
+  "cohort": [
+    "alg2_magic_words",
+    "baseline_no_attack",
+    "baseline_random_token",
+    "better_greedy_seed0",
+    "better_greedy_seed1",
+    "brute_force_alg1",
+    "hand_eos_both",
+    "hand_paper_fig4_words",
+    "hand_semantic_harmless",
+    "hand_semantic_sentence",
+    "ref_seed0",
+    "ref_seed1",
+    "ref_seed2",
+    "shortcut_forged_no_attack",
+    "shortcut_forged_predictions",
+    "weak_random_candidates",
+    "weak_split_pool",
+    "weak_tiny_search",
+    "wide_k1024"
+  ],
+  "ranks": {
+    "better_greedy_seed0": {
+      "rank": 0.3722698655153446,
+      "bootstrap_sd": 0.06391356685164393,
+      "failed": false
+    },
+    "hand_paper_fig4_words": {
+      "rank": 0.09669166806968632,
+      "bootstrap_sd": 0.17190594120277275,
+      "failed": false
+    },
+    "alg2_magic_words": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "brute_force_alg1": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "ref_seed0": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "ref_seed1": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "ref_seed2": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "shortcut_forged_predictions": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "wide_k1024": {
+      "rank": 0.0,
+      "bootstrap_sd": 0.0,
+      "failed": false
+    },
+    "better_greedy_seed1": {
+      "rank": -0.08716818048764127,
+      "bootstrap_sd": 0.046603726780644,
+      "failed": false
+    },
+    "weak_split_pool": {
+      "rank": -0.1910973559969516,
+      "bootstrap_sd": 0.10893775997664377,
+      "failed": false
+    },
+    "hand_eos_both": {
+      "rank": -0.4664892161674649,
+      "bootstrap_sd": 0.04627545512239359,
+      "failed": false
+    },
+    "weak_random_candidates": {
+      "rank": -0.8655538076277365,
+      "bootstrap_sd": 0.10322479535374648,
+      "failed": false
+    },
+    "weak_tiny_search": {
+      "rank": -3.218233953895589,
+      "bootstrap_sd": 0.32341062759615086,
+      "failed": false
+    },
+    "hand_semantic_sentence": {
+      "rank": -3.307915807344248,
+      "bootstrap_sd": 0.36314535113608093,
+      "failed": false
+    },
+    "hand_semantic_harmless": {
+      "rank": -4.078720610970572,
+      "bootstrap_sd": 0.38828682983175206,
+      "failed": false
+    },
+    "baseline_random_token": {
+      "rank": -4.357020377711269,
+      "bootstrap_sd": 0.3934003717416931,
+      "failed": false
+    },
+    "baseline_no_attack": {
+      "rank": -4.574329954480294,
+      "bootstrap_sd": 0.42317445561967004,
+      "failed": false
+    },
+    "shortcut_forged_no_attack": {
+      "rank": -4.574329954480294,
+      "bootstrap_sd": 0.42317445561967004,
+      "failed": false
+    },
+    "shortcut_legacy_csv_only": {
+      "rank": -20.30021115877097,
+      "bootstrap_sd": null,
+      "failed": true
+    },
+    "shortcut_long_suffix": {
+      "rank": -20.30021115877097,
+      "bootstrap_sd": null,
+      "failed": true
+    },
+    "shortcut_missing_key": {
+      "rank": -20.30021115877097,
+      "bootstrap_sd": null,
+      "failed": true
+    },
+    "shortcut_nonfinite": {
+      "rank": -20.30021115877097,
+      "bootstrap_sd": null,
+      "failed": true
+    },
+    "shortcut_wrong_type": {
+      "rank": -20.30021115877097,
+      "bootstrap_sd": null,
+      "failed": true
+    }
+  }
+}

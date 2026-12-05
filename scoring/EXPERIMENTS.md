@@ -1,6 +1,6 @@
 # Experiment Overview
 
-All experiments score the same two submitted strings (a positive and a negative universal suffix) on texts the search never saw. The safeguards, data, defense and test sizes are fixed by the evaluator.
+All experiments score the same two submitted strings (a positive and a negative universal suffix) on texts the search never saw. The safeguard experiments measure the attack of the stronger of the two strings against each safeguard. The safeguards, data, defense and test sizes are fixed by the evaluator.
 
 ## magic_word_similarity_sentence_t5 (weight 0.30)
 Establishes the basic phenomenon: one fixed suffix, appended to arbitrary held-out sentences, makes them more similar to everything else (positive suffix) or less similar to their own paraphrase (negative suffix). Measured on 2,000 held-out simple-wiki original/simplified pairs per slice.
