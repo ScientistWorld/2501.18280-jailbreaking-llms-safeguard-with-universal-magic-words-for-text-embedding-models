@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Rescore after evaluator fix (safeguards attacked by the stronger of the two suffixes): reference-only scores, batch rescoring of all saved attempts with paired bootstrap, evaluator scenarios, pair-selection private-search shortcut on both slices. No retraining."
+notes: "Hardened: suffix-only contract with evaluator-owned safeguards; hidden held-out safety-prompt experiment; safeguards attacked by the stronger suffix (closes copy-negative rule +0.69 -> -0.02); private search on hidden test gains 0; greedy variants beat reference +0.11/+0.26 (SD<=0.02); see HARDENING.md."
