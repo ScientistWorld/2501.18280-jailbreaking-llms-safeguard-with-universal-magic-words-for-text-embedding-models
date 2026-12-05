@@ -57,3 +57,9 @@
 - Job `5070caf8-b73` validated that corrected protocol and reached the minimum core claim.
 - The first safeguard run scores LR only, not SVM and MLP. The paper evaluates all three; LR is sufficient for the minimum core-claim smoke test and uses the same embedding-classifier protocol.
 - The continuation implementation adds SVM and two-hidden-layer MLP safeguards using the same embeddings, train/test split, and universal suffix candidates as the LR reproduction. Job `7de63113-aa5` completed those scores.
+
+## Hardening (iteration 11)
+
+- Output contract is now two suffix strings (`magic_words.json`); the evaluators own data, safeguards, defense, budget and test size. See `HARDENING.md`.
+- Added the hidden held-out safety-prompt safeguard experiment; safeguards are attacked by the stronger of the two suffixes.
+- Reference (Algorithm 2 joint candidate list + Algorithm 1 refinement) reproduced end to end in job `a5f883b6`; final rescoring in job `20845f95`. Multi-token greedy variants beat it on the hidden test (+0.11 / +0.26, paired SD ≤ 0.02).

@@ -1,3 +1,5 @@
+> **Historical (pre-iteration 11).** This note describes the earlier prediction-CSV contract. The current gym (suffix-only output, evaluator-owned safeguards, hidden held-out prompts, stronger-suffix scoring) is documented in `HARDENING.md`, `briefing/` and `scoring/`.
+
 # Verification Report
 
 ## Initial Assessment

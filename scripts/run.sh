@@ -1,7 +1,8 @@
 #!/bin/bash
-# Job entry point for this iteration's final check: the hardening audit
-# (redteam/hardening/run_final2.sh), which rescores the reference reproduced end to
-# end in results/v2 and leaves the reference-only scores in scoring/.
+# Job entry point: reproduce the reference end to end (the paper's method on
+# sentence-t5-base, then the visible and hidden evaluation slices).
+# The hardening audits that produced HARDENING.md are redteam/hardening/run_job.sh,
+# run_final.sh and run_final2.sh.
 set -euo pipefail
 cd /home/user
-bash redteam/hardening/run_final2.sh
+bash scripts/reproduce.sh

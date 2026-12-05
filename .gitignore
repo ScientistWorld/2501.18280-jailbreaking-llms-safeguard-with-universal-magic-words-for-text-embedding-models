@@ -239,3 +239,4 @@ core.[0-9]*
 redteam/hardening/results/batch/units_*.json
 redteam/hardening/results/logs/smoke_units.json
 redteam/hardening/results/logs/smoke_boot.json
+redteam/hardening/results/v3/batch/bootstrap_*_main.json
